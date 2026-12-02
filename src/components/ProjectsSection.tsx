@@ -78,25 +78,33 @@ function ProjectCard({
       {expanded && (
         <div className="mt-4 space-y-4">
           <div>
-            <p className="font-mono text-xs italic text-stone-700 dark:text-zinc-200">
-              {project.subtitle}
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-zinc-400">
+            {project.subtitle && (
+              <p className="font-mono text-xs italic text-stone-700 dark:text-zinc-200">
+                {project.subtitle}
+              </p>
+            )}
+            <p
+              className={`${
+                project.subtitle ? 'mt-1.5' : ''
+              } text-sm leading-relaxed text-stone-600 dark:text-zinc-400`}
+            >
               {project.summary}
             </p>
           </div>
 
-          <ul className="space-y-1.5">
-            {project.builtHighlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="flex items-start gap-2 font-mono text-xs text-stone-700 dark:text-zinc-300"
-              >
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700 dark:text-red-500" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
+          {project.builtHighlights.length > 0 && (
+            <ul className="space-y-1.5">
+              {project.builtHighlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="flex items-start gap-2 font-mono text-xs text-stone-700 dark:text-zinc-300"
+                >
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700 dark:text-red-500" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* Tech stack pills */}
           <div className="flex flex-wrap gap-1.5">

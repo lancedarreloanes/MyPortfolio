@@ -272,8 +272,12 @@ export const EDUCATION_DATA: EducationData = {
   ],
   capstoneTeaserTitle: 'CMI Careband — Hospital Management & Smart Telemetry System',
   capstoneTeaserSummary:
-    'Live hospital management system & IoT patient telemetry platform deployed at cmi-careband-hms.onrender.com (Candaba Municipal Infirmary), bridging ESP32 smartwatches with patient directory, appointments, pharmacy inventory, QR scanner, billing & executive analytics.',
+    'Live Hospital Management System and ESP32 IoT patient telemetry portal built for Candaba Municipal Infirmary, unifying patient records, triage, pharmacy, QR scanning, billing, and analytics.',
   teaserImages: [
+    {
+      src: '/images/cmi/01-login.png',
+      alt: 'CMI Careband Login Splash',
+    },
     {
       src: '/images/cmi/02-dashboard.jpg',
       alt: 'CMI Careband Hospital Command Dashboard',
@@ -281,10 +285,6 @@ export const EDUCATION_DATA: EducationData = {
     {
       src: '/images/cmi/07-watches.jpg',
       alt: 'CMI Careband IoT Telemetry & Watch Management',
-    },
-    {
-      src: '/images/cmi/06-scanner.jpg',
-      alt: 'CMI Careband Instant QR Wristband Scanner',
     },
     {
       src: '/images/cmi/09-reports.jpg',
@@ -355,14 +355,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     statusBadge: 'LIVE // ONRENDER + IOT',
     role: 'CREATOR & SYSTEM DEVELOPER',
     featured: true,
-    subtitle: 'Candaba Municipal Infirmary · ESP32 Wearable Telemetry + Node.js/Express + MySQL + React 19',
+    subtitle: '',
     summary:
-      'CMI Careband is an integrated smart Hospital Management System (HMS) and IoT patient telemetry platform live at cmi-careband-hms.onrender.com. It pairs ESP32-C3 / ESP32 smartwatches (MAX30102 @ 40Hz BPM/SpO2 + SSD1306 OLED) with a full hospital web portal covering floor triage, patients, appointments, pharmacy formulary, QR wristband scanning, billing ledger, analytics, and staff RBAC.',
-    builtHighlights: [
-      'Dual-core FreeRTOS ESP32 firmware (Core 0 Wi-Fi HTTP/SOS; Core 1 40Hz MAX30102 & OLED) + 500mAh flash battery calibration & 2-way sync',
-      'Dual-trigger Emergency SOS (2s hold or 30s no-vitals alarm) linked to global Web Audio siren banner with <4s 2-way Wi-Fi resolution',
-      'Full HMS Portal: Command Dashboard, Patient Directory, Visit Queue, Philippine Pharmacy Formulary, QR Scanner, Watch Management, Billing Ledger, PDF Reports & Staff RBAC',
-    ],
+      'An integrated Hospital Management System and IoT patient telemetry platform built for Candaba Municipal Infirmary. It connects ESP32 wearable monitors with a web portal covering floor triage, patient records, appointments, pharmacy inventory, QR wristband scanning, billing, analytics, and staff access control.',
+    builtHighlights: [],
     stack: [
       'React 19',
       'Node.js / Express',
@@ -374,54 +370,54 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     screenshots: [
       {
+        src: '/images/cmi/01-login.png',
+        alt: 'CMI Careband Candaba Municipal Infirmary Portal Splash Screen',
+        caption: '01 · Login Splash',
+      },
+      {
         src: '/images/cmi/02-dashboard.jpg',
         alt: 'Hospital Command Dashboard & Floor Triage Queue',
-        caption: 'Hospital Command Dashboard',
-      },
-      {
-        src: '/images/cmi/07-watches.jpg',
-        alt: 'Careband IoT Telemetry & Watch Management',
-        caption: 'Watch Management & IoT Telemetry',
-      },
-      {
-        src: '/images/cmi/06-scanner.jpg',
-        alt: 'Instant QR Wristband Scanner',
-        caption: 'Instant QR Wristband Scanner',
+        caption: '02 · Command Dashboard',
       },
       {
         src: '/images/cmi/03-patients.jpg',
         alt: 'Active Patient Directory (Inpatient / Outpatient)',
-        caption: 'Patient Directory',
+        caption: '03 · Patient Directory',
       },
       {
         src: '/images/cmi/04-appointments.jpg',
         alt: 'Appointments & Live Visit Queue',
-        caption: 'Appointments & Visit Queue',
+        caption: '04 · Appointments & Visit Queue',
       },
       {
         src: '/images/cmi/05-pharmacy.jpg',
         alt: 'Pharmacy Inventory & Philippine Hospital Formulary',
-        caption: 'Pharmacy Inventory & Formulary',
+        caption: '05 · Pharmacy Inventory',
+      },
+      {
+        src: '/images/cmi/06-scanner.jpg',
+        alt: 'Instant QR Wristband Scanner',
+        caption: '06 · QR Wristband Scanner',
+      },
+      {
+        src: '/images/cmi/07-watches.jpg',
+        alt: 'Careband IoT Telemetry & Watch Management',
+        caption: '07 · Watch Management & IoT',
       },
       {
         src: '/images/cmi/08-billing.jpg',
         alt: 'Billing & Cashier Ledger with PhilHealth / Senior Citizen Discounts',
-        caption: 'Billing & Cashier Ledger',
+        caption: '08 · Billing & Cashier Ledger',
       },
       {
         src: '/images/cmi/09-reports.jpg',
         alt: 'Reports & Executive Analytics with PDF Export',
-        caption: 'Reports & Executive Analytics',
+        caption: '09 · Reports & Analytics',
       },
       {
         src: '/images/cmi/10-users.jpg',
         alt: 'Staff & Access Management (Doctors, Nurses, Billing, Admin)',
-        caption: 'Staff & Access Management',
-      },
-      {
-        src: '/images/cmi/01-login.png',
-        alt: 'CMI Careband Candaba Municipal Infirmary Portal Splash Screen',
-        caption: 'CMI Careband Login Splash',
+        caption: '10 · Staff & Access Management',
       },
     ],
     demoUrl: 'https://cmi-careband-hms.onrender.com',
@@ -516,7 +512,7 @@ export const CAPSTONE_DATA: CapstoneData = {
   title: 'CMI Careband — Hospital Management & Smart Telemetry System',
   codename: 'CMI_CAREBAND // ARCHIVE_04',
   tagline:
-    'An integrated smart hospital management system (HMS) and IoT patient telemetry platform bridging dual-core ESP32 biosensor wearables with a React 19 dashboard, Express/MySQL API, and ISO/IEC 18004 QR mobile patient portal.',
+    'An integrated Hospital Management System and ESP32 IoT patient telemetry platform for Candaba Municipal Infirmary, unifying wearable vitals monitoring with clinical workflows, QR scanning, billing, and analytics.',
   role: 'System Architect · Telemetry, Data & IoT Systems',
   timeline: '2025 – 2026',
   teamStructure: 'End-to-End ESP32 Firmware + Node.js/MySQL Backend + React 19 Portal',
@@ -528,8 +524,18 @@ export const CAPSTONE_DATA: CapstoneData = {
   repoUrl: 'https://github.com/lancedarreloanes',
   visualGallery: [
     {
+      id: 'cmi-login-live',
+      title: '01 · Candaba Municipal Infirmary Splash Screen',
+      category: 'Live Frontend',
+      caption:
+        'Branded CMI Careband boot & authentication screen for Candaba Municipal Infirmary.',
+      imageUrl: '/images/cmi/01-login.png',
+      alt: 'CMI Careband Candaba Municipal Infirmary Login Screen',
+      tags: ['Candaba Municipal Infirmary', 'Auth'],
+    },
+    {
       id: 'cmi-dashboard-live',
-      title: 'Hospital Command Dashboard & Triage Queue',
+      title: '02 · Hospital Command Dashboard & Triage Queue',
       category: 'Live Frontend',
       caption:
         'Live command view displaying active patients, daily consultations, attending physicians, revenue & unpaid bills, quick actions, and live floor triage queue.',
@@ -538,28 +544,8 @@ export const CAPSTONE_DATA: CapstoneData = {
       tags: ['React 19', 'Command Dashboard', 'Triage Queue'],
     },
     {
-      id: 'cmi-watches-live',
-      title: 'Careband IoT Telemetry & Watch Management',
-      category: 'Live Frontend',
-      caption:
-        'Manages paired ESP32-C3 / ESP32 smartwatches, live Heart Rate & SpO2 metrics, battery charge, patient pairing, Recharts waveforms, and SOS triggers.',
-      imageUrl: '/images/cmi/07-watches.jpg',
-      alt: 'CMI Careband Watch Management & IoT Telemetry page',
-      tags: ['ESP32 IoT', 'Waveforms', '2-Way Sync'],
-    },
-    {
-      id: 'cmi-scanner-live',
-      title: 'Instant QR Wristband Scanner (/scanner)',
-      category: 'Live Frontend',
-      caption:
-        'Camera and USB deep-link wristband scanner supporting /scan/patient/:id, CAREBAND:PATIENT:{id}, and CB-WATCH codes for instant patient routing.',
-      imageUrl: '/images/cmi/06-scanner.jpg',
-      alt: 'CMI Careband Instant QR Wristband Scanner',
-      tags: ['ISO/IEC 18004 QR', 'Camera + USB Scan', 'Deep Links'],
-    },
-    {
       id: 'cmi-patients-live',
-      title: 'Active Patient Directory (IPD / OPD)',
+      title: '03 · Active Patient Directory (IPD / OPD)',
       category: 'Live Frontend',
       caption:
         'Filterable clinical directory separating Inpatient (IPD), Outpatient (OPD), Scheduled, and Returning multi-visit encounters with assigned wards & charts.',
@@ -569,7 +555,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     },
     {
       id: 'cmi-appointments-live',
-      title: 'Appointments & Live Visit Queue',
+      title: '04 · Appointments & Live Visit Queue',
       category: 'Live Frontend',
       caption:
         'Tracks active visit queue, live consultations, completed visits, doctor filters, and chief complaint clinical notes.',
@@ -579,7 +565,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     },
     {
       id: 'cmi-pharmacy-live',
-      title: 'Pharmacy Inventory & Philippine Hospital Formulary',
+      title: '05 · Pharmacy Inventory & Philippine Hospital Formulary',
       category: 'Live Frontend',
       caption:
         'Real-time medication stock control, batch lots, low-stock reorder alerts, therapeutic class filtering, and expiration monitoring.',
@@ -588,8 +574,28 @@ export const CAPSTONE_DATA: CapstoneData = {
       tags: ['Formulary', 'Stock Alerts', 'Expiry Tracking'],
     },
     {
+      id: 'cmi-scanner-live',
+      title: '06 · Instant QR Wristband Scanner (/scanner)',
+      category: 'Live Frontend',
+      caption:
+        'Camera and USB deep-link wristband scanner supporting /scan/patient/:id, CAREBAND:PATIENT:{id}, and CB-WATCH codes for instant patient routing.',
+      imageUrl: '/images/cmi/06-scanner.jpg',
+      alt: 'CMI Careband Instant QR Wristband Scanner',
+      tags: ['ISO/IEC 18004 QR', 'Camera + USB Scan', 'Deep Links'],
+    },
+    {
+      id: 'cmi-watches-live',
+      title: '07 · Careband IoT Telemetry & Watch Management',
+      category: 'Live Frontend',
+      caption:
+        'Manages paired ESP32-C3 / ESP32 smartwatches, live Heart Rate & SpO2 metrics, battery charge, patient pairing, Recharts waveforms, and SOS triggers.',
+      imageUrl: '/images/cmi/07-watches.jpg',
+      alt: 'CMI Careband Watch Management & IoT Telemetry page',
+      tags: ['ESP32 IoT', 'Waveforms', '2-Way Sync'],
+    },
+    {
       id: 'cmi-billing-live',
-      title: 'Billing & Cashier Ledger (PhilHealth / Discounts)',
+      title: '08 · Billing & Cashier Ledger (PhilHealth / Discounts)',
       category: 'Live Frontend',
       caption:
         'Tracks invoices, revenue collected, unpaid receivables, pharmacy vs consultation charges, and printable official receipts.',
@@ -599,7 +605,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     },
     {
       id: 'cmi-reports-live',
-      title: 'Reports & Executive Analytics + PDF Export',
+      title: '09 · Reports & Executive Analytics + PDF Export',
       category: 'Light / Field UI',
       caption:
         'Monthly registration trends, paid vs unpaid billing charts, consultation & demographic splits, and one-click PDF report compilation.',
@@ -609,7 +615,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     },
     {
       id: 'cmi-users-live',
-      title: 'Staff & Role-Based Access Management',
+      title: '10 · Staff & Role-Based Access Management',
       category: 'Live Frontend',
       caption:
         'Role-based clinical access management for Attending Physicians, Nursing Staff, Billing/Cashier, and System Administrators.',
@@ -618,18 +624,8 @@ export const CAPSTONE_DATA: CapstoneData = {
       tags: ['RBAC', 'Doctors / Nurses / Admin'],
     },
     {
-      id: 'cmi-login-live',
-      title: 'Candaba Municipal Infirmary Splash Screen',
-      category: 'Live Frontend',
-      caption:
-        'Branded CMI Careband boot & authentication screen for Candaba Municipal Infirmary.',
-      imageUrl: '/images/cmi/01-login.png',
-      alt: 'CMI Careband Candaba Municipal Infirmary Login Screen',
-      tags: ['Candaba Municipal Infirmary', 'Auth'],
-    },
-    {
       id: 'cmi-esp32-arch',
-      title: 'Dual-Core ESP32 FreeRTOS Architecture & GPIO Wiring',
+      title: '11 · Dual-Core ESP32 FreeRTOS Architecture & GPIO Wiring',
       category: 'Architecture & Mobile',
       caption:
         'Core 0 handles Wi-Fi HTTP sync & SOS dispatch; Core 1 drives SSD1306 OLED & MAX30102 over I2C (GPIO 21/22), with GPIO 26 Deep Sleep and GPIO 27 multi-gesture control.',
