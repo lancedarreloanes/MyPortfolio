@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -11,7 +11,6 @@ import {
   FileText,
   FolderGit2,
   Globe,
-  ImagePlus,
   Images,
   Layers,
   Maximize2,
@@ -21,11 +20,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import {
-  CAPSTONE_DATA,
-  type CapstoneGalleryItem,
-  type CapstoneModule,
-} from '../data/portfolioData';
+import { CAPSTONE_DATA, type CapstoneModule } from '../data/portfolioData';
 
 type ChapterId =
   | 'overview'
@@ -59,20 +54,11 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
   const [selectedNodeId, setSelectedNodeId] = useState(CAPSTONE_DATA.architecture.nodes[0].id);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
 
-  const [galleryItems, setGalleryItems] = useState<CapstoneGalleryItem[]>(
-    CAPSTONE_DATA.visualGallery
-  );
+  const galleryItems = CAPSTONE_DATA.visualGallery;
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<'gallery' | 'live-embed'>('gallery');
-  const [customLiveUrl, setCustomLiveUrl] = useState(CAPSTONE_DATA.liveFrontendEmbedUrl ?? '');
-  const uploadedUrlsRef = useRef<string[]>([]);
-
-  useEffect(() => {
-    return () => {
-      uploadedUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, []);
+  const liveEmbedUrl = CAPSTONE_DATA.liveFrontendEmbedUrl ?? CAPSTONE_DATA.liveDemoUrl;
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -109,31 +95,6 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
     } catch {
       // Clipboard fallback ignored
     }
-  };
-
-  const handleAddScreenshot = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-    const added: CapstoneGalleryItem[] = [];
-    Array.from(files).forEach((file, idx) => {
-      const objectUrl = URL.createObjectURL(file);
-      uploadedUrlsRef.current.push(objectUrl);
-      added.push({
-        id: `custom-${Date.now()}-${idx}`,
-        title: file.name.replace(/\.[^/.]+$/, ''),
-        category: 'Live Frontend',
-        caption: 'Uploaded live frontend / capstone documentation screenshot.',
-        imageUrl: objectUrl,
-        alt: file.name,
-        tags: ['Custom Upload', 'Live Preview'],
-      });
-    });
-    setGalleryItems((prev) => {
-      const next = [...prev, ...added];
-      setSelectedImageIdx(prev.length);
-      return next;
-    });
-    setPreviewTab('gallery');
   };
 
   const shouldRender = (id: ChapterId) => showAllChapters || activeChapter === id;
@@ -235,7 +196,7 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
               LIVE FRONTEND &amp; DOCUMENTATION VISUALS
             </div>
             <p className="mt-1 text-xs text-stone-600 dark:text-zinc-400">
-              Preview screenshots, zoom full-screen, or embed your deployed capstone URL.
+              Browse live CMI Careband screenshots, zoom full-screen, or preview the deployed web app.
             </p>
           </div>
 
@@ -266,18 +227,6 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
                 LIVE EMBED
               </button>
             </div>
-
-            <label className="inline-flex cursor-pointer items-center gap-1.5 border border-red-700/45 bg-red-700/10 px-3 py-2 font-mono text-[11px] font-bold text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/45 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white">
-              <ImagePlus className="h-3.5 w-3.5" />
-              ADD DOC PICS
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                className="sr-only"
-                onChange={handleAddScreenshot}
-              />
-            </label>
           </div>
         </div>
 
@@ -358,47 +307,27 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
           </div>
         ) : (
           <div className="mt-5 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <input
-                type="url"
-                value={customLiveUrl}
-                onChange={(e) => setCustomLiveUrl(e.target.value)}
-                placeholder="Paste your live CMI Careband frontend URL (https://...)"
-                className="min-w-[260px] flex-1 border border-stone-900/20 bg-white px-3.5 py-2 font-mono text-xs text-stone-900 outline-none focus:border-red-700 dark:border-white/20 dark:bg-black/70 dark:text-white dark:focus:border-red-500"
-              />
-              {customLiveUrl && (
-                <a
-                  href={customLiveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-red-700 bg-red-700 px-3.5 py-2 font-mono text-xs font-bold text-white dark:border-red-600 dark:bg-red-600"
-                >
-                  OPEN TAB
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2 border border-stone-900/15 bg-stone-100/70 px-3.5 py-2 font-mono text-xs dark:border-white/15 dark:bg-black/60">
+              <span className="truncate text-stone-700 dark:text-zinc-300">{liveEmbedUrl}</span>
+              <a
+                href={liveEmbedUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 border border-red-700 bg-red-700 px-3 py-1 font-mono text-[11px] font-bold text-white dark:border-red-600 dark:bg-red-600"
+              >
+                OPEN TAB
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
 
-            {customLiveUrl.startsWith('https://') || customLiveUrl.startsWith('http://') ? (
-              <div className="overflow-hidden border border-stone-900/25 bg-white dark:border-white/20 dark:bg-black">
-                <iframe
-                  title="Live Capstone Frontend Preview"
-                  src={customLiveUrl}
-                  className="h-[440px] w-full"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <div className="flex h-56 flex-col items-center justify-center border border-dashed border-stone-900/30 p-6 text-center font-mono dark:border-white/25">
-                <Monitor className="h-7 w-7 text-red-700 dark:text-red-500" />
-                <p className="mt-2.5 text-xs font-bold text-stone-900 dark:text-white">
-                  LIVE FRONTEND EMBED READY
-                </p>
-                <p className="mt-1 max-w-md text-[11px] text-stone-500 dark:text-zinc-400">
-                  Paste a live HTTPS URL above or set liveFrontendEmbedUrl in portfolioData.ts.
-                </p>
-              </div>
-            )}
+            <div className="overflow-hidden border border-stone-900/25 bg-white dark:border-white/20 dark:bg-black">
+              <iframe
+                title="Live CMI Careband Frontend Preview"
+                src={liveEmbedUrl}
+                className="h-[440px] w-full"
+                loading="lazy"
+              />
+            </div>
           </div>
         )}
       </div>
@@ -508,7 +437,7 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
                     <img
                       src={item.imageUrl}
                       alt={item.alt}
-                      className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105"
+                      className="aspect-[2/1] w-full bg-zinc-950 object-contain transition duration-300 group-hover:scale-[1.02]"
                     />
                     <div className="p-3 font-mono text-xs">
                       <div className="text-[10px] text-red-700 dark:text-red-400">
@@ -871,8 +800,7 @@ export function CapstoneDocsSection({ onOpenDocsModal }: { onOpenDocsModal: () =
             CAPSTONE_<span className="text-red-700 dark:text-red-500">DOCS</span>
           </h2>
           <p className="mt-1 font-mono text-xs text-stone-600 dark:text-zinc-400">
-            Structured documentation template ready for CMI Careband — add full capstone writeup
-            anytime
+            CMI Careband — System architecture, dual-core ESP32 telemetry &amp; clinical portal docs
           </p>
         </div>
 

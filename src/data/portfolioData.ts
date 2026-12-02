@@ -259,8 +259,8 @@ export const PROFILE_DATA: ProfileData = {
   socials: {
     github: 'https://github.com/lancedarreloanes',
     githubHandle: 'github.com/lancedarreloanes',
-    linkedin: 'https://linkedin.com/in/',
-    linkedinHandle: 'Add your LinkedIn handle in portfolioData.ts',
+    linkedin: '',
+    linkedinHandle: '',
     email: 'lancedarreloanes27@gmail.com',
     resumeUrl: '#capstone-docs',
   },
@@ -503,62 +503,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
     ],
     demoUrl: 'https://refilla-quickfill.vercel.app',
-    repoUrl: 'https://github.com/lancedarreloanes',
-  },
-  {
-    id: 'my-portfolio',
-    title: 'LIVE PORTFOLIO & CAPSTONE DOCS PLATFORM',
-    category: 'Frontend',
-    year: '2026',
-    statusBadge: 'DEPLOY_READY',
-    role: 'CREATOR & ARCHITECT',
-    subtitle: 'Modern React portfolio with dark/light theme, hover portrait & docs reader',
-    summary:
-      'Custom React 19 + TypeScript portfolio inspired by cyber-terminal editorial layouts, featuring an interactive dual-photo hover portrait, dark/light mode toggle, project showcase, credentials gallery, and Capstone Documentation reader.',
-    builtHighlights: [
-      'Zero-flash dark & light mode persisted in localStorage',
-      'Interactive hover portrait swap + live browser screenshot/photo tester',
-      'Built-in 7-chapter Capstone Documentation viewer and architecture explorer',
-    ],
-    stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite 8', 'Vercel'],
-    screenshots: [
-      {
-        src: '/images/capstone/capstone-frontend-dark.svg',
-        alt: 'Portfolio and docs dark mode view',
-      },
-      {
-        src: '/images/capstone/capstone-frontend-light.svg',
-        alt: 'Portfolio and docs light mode view',
-      },
-    ],
-    repoUrl: 'https://github.com/lancedarreloanes/MyPortfolio',
-    demoUrl: '#top',
-  },
-  {
-    id: 'additional-project-slot',
-    title: 'ADD MORE PROJECTS HERE',
-    category: 'Systems',
-    year: '2025',
-    statusBadge: 'TEMPLATE_SLOT',
-    role: 'YOUR ROLE',
-    subtitle: 'Slot ready for your other school, freelance, or GitHub projects',
-    summary:
-      'Duplicate or edit this entry in src/data/portfolioData.ts to showcase any other web apps, mobile apps, APIs, or class projects you built along with their screenshots.',
-    builtHighlights: [
-      'Supports multi-image screenshot galleries with full-screen zoom lightbox',
-      'Includes direct GitHub Repository and Live Demo action buttons',
-    ],
-    stack: ['React', 'Node.js', 'MySQL / PostgreSQL', 'GitHub'],
-    screenshots: [
-      {
-        src: '/images/projects/project-devpulse.svg',
-        alt: 'Project template preview',
-      },
-      {
-        src: '/images/projects/project-lattice.svg',
-        alt: 'Project template secondary preview',
-      },
-    ],
     repoUrl: 'https://github.com/lancedarreloanes',
   },
 ];

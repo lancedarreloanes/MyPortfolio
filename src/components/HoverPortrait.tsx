@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
-import { Camera, RotateCcw, Upload } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
 
 interface HoverPortraitProps {
   defaultPrimarySrc: string;
@@ -16,23 +15,6 @@ export function HoverPortrait({
 }: HoverPortraitProps) {
   const [isActive, setIsActive] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [showCustomizer, setShowCustomizer] = useState(false);
-
-  const [customPrimary, setCustomPrimary] = useState<string | null>(null);
-  const [customHover, setCustomHover] = useState<string | null>(null);
-
-  const primaryObjectUrl = useRef<string | null>(null);
-  const hoverObjectUrl = useRef<string | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (primaryObjectUrl.current) URL.revokeObjectURL(primaryObjectUrl.current);
-      if (hoverObjectUrl.current) URL.revokeObjectURL(hoverObjectUrl.current);
-    };
-  }, []);
-
-  const primarySrc = customPrimary ?? defaultPrimarySrc;
-  const hoverSrc = customHover ?? defaultHoverSrc;
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -48,30 +30,6 @@ export function HoverPortrait({
   const resetPointer = () => {
     setIsActive(false);
     setTilt({ x: 0, y: 0 });
-  };
-
-  const handleUpload = (slot: 'primary' | 'hover') => (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    if (slot === 'primary') {
-      if (primaryObjectUrl.current) URL.revokeObjectURL(primaryObjectUrl.current);
-      primaryObjectUrl.current = url;
-      setCustomPrimary(url);
-    } else {
-      if (hoverObjectUrl.current) URL.revokeObjectURL(hoverObjectUrl.current);
-      hoverObjectUrl.current = url;
-      setCustomHover(url);
-    }
-  };
-
-  const resetCustomPhotos = () => {
-    if (primaryObjectUrl.current) URL.revokeObjectURL(primaryObjectUrl.current);
-    if (hoverObjectUrl.current) URL.revokeObjectURL(hoverObjectUrl.current);
-    primaryObjectUrl.current = null;
-    hoverObjectUrl.current = null;
-    setCustomPrimary(null);
-    setCustomHover(null);
   };
 
   return (
@@ -107,21 +65,21 @@ export function HoverPortrait({
         <span className="pointer-events-none absolute right-0 bottom-0 z-10 h-3.5 w-3.5 border-r-2 border-b-2 border-red-600 dark:border-red-500" />
 
         <img
-          src={primarySrc}
+          src={defaultPrimarySrc}
           alt={altPrimary}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
-            customPrimary ? 'object-center' : 'object-[50%_100%]'
-          } ${isActive ? 'scale-105 opacity-0' : 'scale-100 opacity-100'}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_100%] transition-all duration-500 ease-out ${
+            isActive ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
+          }`}
         />
 
         <img
-          src={hoverSrc}
+          src={defaultHoverSrc}
           alt={altHover}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
-            customHover ? 'object-center' : 'object-[50%_45%]'
-          } ${isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_45%] transition-all duration-500 ease-out ${
+            isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'
+          }`}
         />
 
         {/* Subtle Sharingan crimson glint flare on hover */}
@@ -137,47 +95,10 @@ export function HoverPortrait({
         <span className="font-mono text-[10px] tracking-wider text-stone-500 dark:text-zinc-500">
           肖像 // DUAL_PORTRAIT
         </span>
-        <button
-          type="button"
-          onClick={() => setShowCustomizer((prev) => !prev)}
-          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-red-700 hover:underline dark:text-red-400"
-        >
-          <Camera className="h-3 w-3" />
-          {showCustomizer ? 'CLOSE TESTER' : 'SWAP YOUR PHOTOS'}
-        </button>
+        <span className="font-mono text-[10px] tracking-wider text-stone-500 dark:text-zinc-500">
+          HOVER / TAP
+        </span>
       </div>
-
-      {showCustomizer && (
-        <div className="anime-panel mt-2 border p-3 font-mono text-[11px]">
-          <p className="mb-2 text-stone-600 dark:text-zinc-400">
-            Test your 2 photos live, or save permanently to{' '}
-            <code className="text-red-700 dark:text-red-400">public/images/avatar-primary.jpg</code> &amp;{' '}
-            <code className="text-red-700 dark:text-red-400">avatar-hover.jpg</code>.
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <label className="flex cursor-pointer items-center justify-center gap-1.5 border border-dashed border-stone-900/30 bg-red-700/5 px-2 py-1.5 font-semibold text-stone-800 hover:border-red-700 dark:border-white/25 dark:text-zinc-200 dark:hover:border-red-500">
-              <Upload className="h-3 w-3 text-red-600 dark:text-red-400" />
-              <span>PRIMARY</span>
-              <input type="file" accept="image/*" className="sr-only" onChange={handleUpload('primary')} />
-            </label>
-            <label className="flex cursor-pointer items-center justify-center gap-1.5 border border-dashed border-stone-900/30 bg-red-700/5 px-2 py-1.5 font-semibold text-stone-800 hover:border-red-700 dark:border-white/25 dark:text-zinc-200 dark:hover:border-red-500">
-              <Upload className="h-3 w-3 text-red-600 dark:text-red-400" />
-              <span>HOVER</span>
-              <input type="file" accept="image/*" className="sr-only" onChange={handleUpload('hover')} />
-            </label>
-          </div>
-          {(customPrimary || customHover) && (
-            <button
-              type="button"
-              onClick={resetCustomPhotos}
-              className="mt-2 flex w-full items-center justify-center gap-1 border border-stone-900/20 py-1 text-[10px] text-stone-600 dark:border-white/20 dark:text-zinc-400"
-            >
-              <RotateCcw className="h-3 w-3" />
-              RESET DEFAULT
-            </button>
-          )}
-        </div>
-      )}
     </div>
   );
 }

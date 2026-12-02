@@ -75,27 +75,29 @@ export function ContactFooter() {
           <ArrowUpRight className="h-4 w-4 text-red-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-red-500" />
         </a>
 
-        <a
-          href={PROFILE_DATA.socials.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          className="anime-panel group flex items-center justify-between border p-4 transition hover:border-red-700 dark:hover:border-red-500"
-        >
-          <div className="flex items-center gap-6">
-            <span className="w-16 font-mono text-xs font-bold text-red-700 dark:text-red-500">
-              IN //
-            </span>
-            <div>
-              <div className="font-mono text-sm font-bold text-stone-950 dark:text-white">
-                {PROFILE_DATA.socials.linkedinHandle}
-              </div>
-              <div className="font-mono text-[11px] text-stone-500 dark:text-zinc-400">
-                Professional network &amp; endorsements
+        {PROFILE_DATA.socials.linkedin && PROFILE_DATA.socials.linkedinHandle && (
+          <a
+            href={PROFILE_DATA.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="anime-panel group flex items-center justify-between border p-4 transition hover:border-red-700 dark:hover:border-red-500"
+          >
+            <div className="flex items-center gap-6">
+              <span className="w-16 font-mono text-xs font-bold text-red-700 dark:text-red-500">
+                IN //
+              </span>
+              <div>
+                <div className="font-mono text-sm font-bold text-stone-950 dark:text-white">
+                  {PROFILE_DATA.socials.linkedinHandle}
+                </div>
+                <div className="font-mono text-[11px] text-stone-500 dark:text-zinc-400">
+                  Professional network &amp; endorsements
+                </div>
               </div>
             </div>
-          </div>
-          <ArrowUpRight className="h-4 w-4 text-red-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-red-500" />
-        </a>
+            <ArrowUpRight className="h-4 w-4 text-red-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-red-500" />
+          </a>
+        )}
 
         <div className="anime-panel flex flex-wrap items-center justify-between gap-3 border p-4">
           <a href={`mailto:${PROFILE_DATA.socials.email}`} className="flex items-center gap-6">
@@ -246,14 +248,16 @@ export function ContactFooter() {
           >
             GITHUB
           </a>
-          <a
-            href={PROFILE_DATA.socials.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:underline"
-          >
-            LINKEDIN
-          </a>
+          {PROFILE_DATA.socials.linkedin && (
+            <a
+              href={PROFILE_DATA.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline"
+            >
+              LINKEDIN
+            </a>
+          )}
           <a href={`mailto:${PROFILE_DATA.socials.email}`} className="hover:underline">
             EMAIL
           </a>
