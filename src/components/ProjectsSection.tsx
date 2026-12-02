@@ -124,7 +124,9 @@ function ProjectCard({
               className={`grid gap-3 ${
                 project.screenshots.length <= 2
                   ? 'sm:grid-cols-2'
-                  : 'sm:grid-cols-2 lg:grid-cols-4'
+                  : project.screenshots.length === 6
+                    ? 'sm:grid-cols-2 lg:grid-cols-3'
+                    : 'sm:grid-cols-2 lg:grid-cols-4'
               }`}
             >
               {project.screenshots.map((shot, idx) => (

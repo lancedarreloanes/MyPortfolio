@@ -459,25 +459,47 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'quickfill',
-    title: 'QUICKFILL (REFILLA-QUICKFILL)',
+    title: 'REFILLA — QUICKFILL E-COMMERCE PLATFORM',
     category: 'Web Apps',
     year: '2026',
     statusBadge: 'LIVE // VERCEL',
     role: 'CREATOR & DEVELOPER',
     featured: false,
-    subtitle: 'Live Vite + React web application deployed on Vercel',
+    subtitle: '',
     summary:
-      'Modern Vite-powered web application deployed to production on Vercel at refilla-quickfill.vercel.app. Built for fast, streamlined user workflows with a responsive React frontend.',
-    builtHighlights: [
-      'Built and bundled with Vite + React for fast load performance',
-      'Deployed live to production on Vercel (refilla-quickfill.vercel.app)',
-    ],
+      'An eco-friendly e-commerce storefront for Refilla (refilla-quickfill.vercel.app) featuring the coin-operated QuickFill Kart dishwashing vending machine in 5 cabinet colors and concentrated Brightwash powder refills. Built to promote zero-waste bottle refills with interactive color previews, product catalogs, order tracking, and seller chat.',
+    builtHighlights: [],
     stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     screenshots: [
       {
-        src: '/images/projects/quickfill.svg',
-        alt: 'QuickFill deployed web app banner',
-        caption: 'QuickFill Live Production Build',
+        src: '/images/quickfill/01-hero.jpg',
+        alt: 'Refilla QuickFill Hero Landing Page with 5-Color Cabinet Preview',
+        caption: '01 · Hero & 5-Color Preview',
+      },
+      {
+        src: '/images/quickfill/02-mission.jpg',
+        alt: 'Refilla Eco Mission & Value Pillars',
+        caption: '02 · Eco Mission & Value Pillars',
+      },
+      {
+        src: '/images/quickfill/03-kart-catalog.jpg',
+        alt: 'QuickFill Kart Vending Machine 5-Color Catalog',
+        caption: '03 · QuickFill Kart Catalog',
+      },
+      {
+        src: '/images/quickfill/04-refills.jpg',
+        alt: 'Brightwash Dishwashing Powder Refills (3 Scents)',
+        caption: '04 · Brightwash Powder Refills',
+      },
+      {
+        src: '/images/quickfill/05-hardware.jpg',
+        alt: 'QuickFill Kart Automated Dispenser Hardware Specifications',
+        caption: '05 · QuickFill Kart Specs',
+      },
+      {
+        src: '/images/quickfill/06-brightwash.jpg',
+        alt: 'Brightwash Concentrated 15L Dishwashing Powder Spotlight',
+        caption: '06 · Brightwash 15L Spotlight',
       },
     ],
     demoUrl: 'https://refilla-quickfill.vercel.app',
