@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="lightChart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgLight)" />
+
+  <!-- Browser Frame -->
+  <rect x="64" y="48" width="1072" height="654" rx="22" fill="#FAF9F6" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="64" y="48" width="1072" height="46" rx="22" fill="#FFFFFF" />
+  <rect x="64" y="76" width="1072" height="18" fill="#FFFFFF" />
+  <line x1="64" y1="94" x2="1136" y2="94" stroke="#E2E8F0" stroke-width="1" />
+
+  <circle cx="96" cy="71" r="6" fill="#EF4444" opacity="0.85" />
+  <circle cx="116" cy="71" r="6" fill="#F59E0B" opacity="0.85" />
+  <circle cx="136" cy="71" r="6" fill="#10B981" opacity="0.85" />
+  <rect x="380" y="59" width="440" height="24" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+  <text x="600" y="75" text-anchor="middle" fill="#475569" font-family="monospace" font-size="12">https://capstone-live.vercel.app/analytics</text>
+
+  <!-- Sidebar -->
+  <rect x="65" y="95" width="210" height="606" fill="#FFFFFF" />
+  <line x1="275" y1="95" x2="275" y2="701" stroke="#E2E8F0" />
+  <rect x="88" y="122" width="28" height="28" rx="8" fill="#DBEAFE" stroke="#2563EB" />
+  <text x="102" y="140" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="12" font-weight="bold">PO</text>
+  <text x="128" y="140" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="700">PulseOps Live</text>
+
+  <text x="116" y="199" fill="#64748B" font-family="sans-serif" font-size="13">Live Triage Board</text>
+  <rect x="86" y="216" width="166" height="36" rx="10" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="116" y="239" fill="#1D4ED8" font-family="sans-serif" font-size="13" font-weight="700">SLA &amp; Analytics</text>
+  <text x="116" y="278" fill="#64748B" font-family="sans-serif" font-size="13">Field Dispatch</text>
+  <text x="116" y="316" fill="#64748B" font-family="sans-serif" font-size="13">Audit Trail</text>
+
+  <!-- Top Controls -->
+  <text x="308" y="138" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="800">Light Mode Field &amp; Admin Console</text>
+  <text x="308" y="160" fill="#64748B" font-family="sans-serif" font-size="13">High-contrast daylight view engineered for field tablets and compliance exports</text>
+  <rect x="976" y="118" width="130" height="32" rx="10" fill="#0F172A" />
+  <text x="1041" y="139" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">Export Report</text>
+
+  <!-- Metric Cards -->
+  <rect x="308" y="184" width="254" height="94" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="328" y="210" fill="#64748B" font-family="monospace" font-size="11">UPTIME &amp; DELIVERY</text>
+  <text x="328" y="250" fill="#0F172A" font-family="sans-serif" font-size="30" font-weight="800">99.98%</text>
+  <text x="444" y="249" fill="#059669" font-family="monospace" font-size="11">Verified</text>
+
+  <rect x="580" y="184" width="254" height="94" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="600" y="210" fill="#64748B" font-family="monospace" font-size="11">API P95 LATENCY</text>
+  <text x="600" y="250" fill="#2563EB" font-family="sans-serif" font-size="30" font-weight="800">18ms</text>
+  <text x="690" y="249" fill="#64748B" font-family="monospace" font-size="11">PostgreSQL</text>
+
+  <rect x="852" y="184" width="254" height="94" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="872" y="210" fill="#64748B" font-family="monospace" font-size="11">COMPLIANCE STATUS</text>
+  <text x="872" y="250" fill="#059669" font-family="sans-serif" font-size="30" font-weight="800">Active</text>
+  <text x="976" y="249" fill="#059669" font-family="monospace" font-size="11">100% Logged</text>
+
+  <!-- Chart Panel -->
+  <rect x="308" y="298" width="798" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="330" y="328" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="700">Resolution Time vs SLA Target (Last 7 Days)</text>
+  <line x1="330" y1="364" x2="1084" y2="364" stroke="#F1F5F9" />
+  <line x1="330" y1="408" x2="1084" y2="408" stroke="#F1F5F9" />
+  <line x1="330" y1="452" x2="1084" y2="452" stroke="#F1F5F9" />
+  <path d="M330 432 C430 400, 500 370, 590 388 C680 406, 750 350, 850 366 C940 380, 1010 340, 1084 334 L1084 472 L330 472 Z" fill="url(#lightChart)" />
+  <path d="M330 432 C430 400, 500 370, 590 388 C680 406, 750 350, 850 366 C940 380, 1010 340, 1084 334" stroke="#2563EB" stroke-width="3" fill="none" />
+
+  <!-- Audit Log Table -->
+  <rect x="308" y="516" width="798" height="162" rx="16" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="330" y="546" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="700">Immutable Audit Log</text>
+  <rect x="328" y="564" width="758" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="346" y="588" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="600">Updated incident #4082 assignee -&gt; Field Team B</text>
+  <rect x="860" y="573" width="76" height="22" rx="11" fill="#DCFCE7" />
+  <text x="898" y="588" text-anchor="middle" fill="#15803D" font-family="monospace" font-size="10">VERIFIED</text>
+  <text x="964" y="588" fill="#64748B" font-family="monospace" font-size="11">2 min ago</text>
+
+  <rect x="328" y="614" width="758" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="346" y="638" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="600">Delta sync cursor #9914 replayed after mobile reconnect</text>
+  <rect x="860" y="623" width="76" height="22" rx="11" fill="#DBEAFE" />
+  <text x="898" y="638" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="10">SYNCED</text>
+  <text x="964" y="638" fill="#64748B" font-family="monospace" font-size="11">5 min ago</text>
+</svg>

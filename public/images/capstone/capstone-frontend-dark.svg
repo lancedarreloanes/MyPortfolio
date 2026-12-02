@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <radialGradient id="aura1" cx="0.2" cy="0.15" r="0.6">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aura2" cx="0.85" cy="0.8" r="0.55">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgDark)" />
+  <rect width="1200" height="750" fill="url(#aura1)" />
+  <rect width="1200" height="750" fill="url(#aura2)" />
+
+  <!-- Browser Frame -->
+  <rect x="64" y="48" width="1072" height="654" rx="22" fill="#111115" stroke="#27272A" stroke-width="2" />
+  <rect x="64" y="48" width="1072" height="46" rx="22" fill="#18181B" />
+  <rect x="64" y="76" width="1072" height="18" fill="#18181B" />
+  <line x1="64" y1="94" x2="1136" y2="94" stroke="#27272A" stroke-width="1" />
+
+  <!-- Traffic Lights & URL bar -->
+  <circle cx="96" cy="71" r="6" fill="#EF4444" opacity="0.85" />
+  <circle cx="116" cy="71" r="6" fill="#F59E0B" opacity="0.85" />
+  <circle cx="136" cy="71" r="6" fill="#10B981" opacity="0.85" />
+  <rect x="380" y="59" width="440" height="24" rx="8" fill="#09090B" stroke="#27272A" />
+  <text x="600" y="75" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="12">https://capstone-live.vercel.app/console</text>
+
+  <!-- Sidebar -->
+  <rect x="65" y="95" width="210" height="606" fill="#0D0D11" />
+  <line x1="275" y1="95" x2="275" y2="701" stroke="#27272A" />
+  <rect x="88" y="122" width="28" height="28" rx="8" fill="#0EA5E9" fill-opacity="0.2" stroke="#38BDF8" />
+  <text x="102" y="140" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="bold">PO</text>
+  <text x="128" y="140" fill="#F4F4F5" font-family="sans-serif" font-size="14" font-weight="700">PulseOps Live</text>
+
+  <rect x="86" y="176" width="166" height="36" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35" />
+  <text x="116" y="199" fill="#38BDF8" font-family="sans-serif" font-size="13" font-weight="600">Live Triage Board</text>
+  <text x="116" y="236" fill="#A1A1AA" font-family="sans-serif" font-size="13">Telemetry Streams</text>
+  <text x="116" y="274" fill="#A1A1AA" font-family="sans-serif" font-size="13">Field Dispatch</text>
+  <text x="116" y="312" fill="#A1A1AA" font-family="sans-serif" font-size="13">Audit &amp; SLA Logs</text>
+  <text x="116" y="350" fill="#A1A1AA" font-family="sans-serif" font-size="13">System Settings</text>
+
+  <!-- Connection Badge -->
+  <rect x="86" y="624" width="166" height="54" rx="12" fill="#09090B" stroke="#27272A" />
+  <circle cx="106" cy="645" r="5" fill="#10B981" />
+  <text x="120" y="649" fill="#E4E4E7" font-family="monospace" font-size="11" font-weight="600">WS SYNC: ONLINE</text>
+  <text x="102" y="666" fill="#71717A" font-family="monospace" font-size="10">Latency: 42ms · 24 nodes</text>
+
+  <!-- Main Content Header -->
+  <text x="308" y="138" fill="#FAFAFA" font-family="sans-serif" font-size="22" font-weight="700">Live Operations Console</text>
+  <text x="308" y="160" fill="#71717A" font-family="sans-serif" font-size="13">Real-time WebSocket incident feed &amp; automated priority routing</text>
+  <rect x="976" y="118" width="130" height="32" rx="10" fill="#0EA5E9" />
+  <text x="1041" y="139" text-anchor="middle" fill="#09090B" font-family="sans-serif" font-size="12" font-weight="700">+ New Incident</text>
+
+  <!-- KPI Cards -->
+  <rect x="308" y="182" width="188" height="92" rx="14" fill="#18181B" stroke="#27272A" />
+  <text x="326" y="208" fill="#A1A1AA" font-family="monospace" font-size="11">ACTIVE INCIDENTS</text>
+  <text x="326" y="246" fill="#FAFAFA" font-family="sans-serif" font-size="28" font-weight="800">12</text>
+  <text x="372" y="245" fill="#34D399" font-family="monospace" font-size="11">-18% vs avg</text>
+
+  <rect x="514" y="182" width="188" height="92" rx="14" fill="#18181B" stroke="#27272A" />
+  <text x="532" y="208" fill="#A1A1AA" font-family="monospace" font-size="11">MEAN ACK TIME</text>
+  <text x="532" y="246" fill="#38BDF8" font-family="sans-serif" font-size="28" font-weight="800">42s</text>
+  <text x="596" y="245" fill="#A1A1AA" font-family="monospace" font-size="11">SLA &lt; 2m</text>
+
+  <rect x="720" y="182" width="188" height="92" rx="14" fill="#18181B" stroke="#27272A" />
+  <text x="738" y="208" fill="#A1A1AA" font-family="monospace" font-size="11">WS ROUND-TRIP</text>
+  <text x="738" y="246" fill="#34D399" font-family="sans-serif" font-size="28" font-weight="800">84ms</text>
+  <text x="814" y="245" fill="#34D399" font-family="monospace" font-size="11">Healthy</text>
+
+  <rect x="926" y="182" width="180" height="92" rx="14" fill="#18181B" stroke="#27272A" />
+  <text x="944" y="208" fill="#A1A1AA" font-family="monospace" font-size="11">DEDUP SAVED</text>
+  <text x="944" y="246" fill="#818CF8" font-family="sans-serif" font-size="28" font-weight="800">79%</text>
+  <text x="1012" y="245" fill="#A1A1AA" font-family="monospace" font-size="11">Auto-grouped</text>
+
+  <!-- Live Telemetry Chart Card -->
+  <rect x="308" y="294" width="798" height="196" rx="16" fill="#141418" stroke="#27272A" />
+  <text x="330" y="324" fill="#F4F4F5" font-family="sans-serif" font-size="14" font-weight="700">Live Event Throughput (Events / Min)</text>
+  <rect x="968" y="308" width="116" height="26" rx="8" fill="#18181B" stroke="#27272A" />
+  <text x="1026" y="325" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11">LIVE STREAM</text>
+
+  <!-- Grid lines & Chart Path -->
+  <line x1="330" y1="360" x2="1084" y2="360" stroke="#27272A" stroke-dasharray="4 4" />
+  <line x1="330" y1="400" x2="1084" y2="400" stroke="#27272A" stroke-dasharray="4 4" />
+  <line x1="330" y1="440" x2="1084" y2="440" stroke="#27272A" stroke-dasharray="4 4" />
+
+  <path d="M330 436 C400 410, 440 370, 510 388 C580 406, 620 342, 700 356 C780 370, 820 412, 890 364 C950 324, 1020 350, 1084 334 L1084 466 L330 466 Z" fill="url(#chartArea)" />
+  <path d="M330 436 C400 410, 440 370, 510 388 C580 406, 620 342, 700 356 C780 370, 820 412, 890 364 C950 324, 1020 350, 1084 334" stroke="#38BDF8" stroke-width="3" fill="none" />
+  <path d="M330 446 C420 438, 480 418, 560 426 C640 434, 700 398, 780 412 C860 426, 940 392, 1084 388" stroke="#34D399" stroke-width="2" fill="none" stroke-opacity="0.85" />
+
+  <!-- Live Triage Queue Table -->
+  <rect x="308" y="508" width="798" height="170" rx="16" fill="#141418" stroke="#27272A" />
+  <text x="330" y="538" fill="#F4F4F5" font-family="sans-serif" font-size="14" font-weight="700">Active Dispatch Queue</text>
+
+  <rect x="328" y="556" width="758" height="34" rx="8" fill="#18181B" />
+  <text x="344" y="577" fill="#E4E4E7" font-family="monospace" font-size="12">#INC-4082</text>
+  <text x="444" y="577" fill="#FAFAFA" font-family="sans-serif" font-size="12" font-weight="600">Engineering Bldg HVAC Threshold Spike</text>
+  <rect x="786" y="563" width="68" height="20" rx="10" fill="#EF4444" fill-opacity="0.18" />
+  <text x="820" y="577" text-anchor="middle" fill="#FCA5A5" font-family="monospace" font-size="10">CRITICAL</text>
+  <rect x="872" y="563" width="90" height="20" rx="10" fill="#38BDF8" fill-opacity="0.18" />
+  <text x="917" y="577" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="10">DISPATCHED</text>
+  <text x="990" y="577" fill="#71717A" font-family="monospace" font-size="11">14s ago</text>
+
+  <rect x="328" y="598" width="758" height="34" rx="8" fill="#18181B" />
+  <text x="344" y="619" fill="#E4E4E7" font-family="monospace" font-size="12">#INC-4081</text>
+  <text x="444" y="619" fill="#FAFAFA" font-family="sans-serif" font-size="12" font-weight="600">Lab B Backup UPS Heartbeat Restored</text>
+  <rect x="786" y="605" width="68" height="20" rx="10" fill="#10B981" fill-opacity="0.18" />
+  <text x="820" y="619" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="10">RESOLVED</text>
+  <rect x="872" y="605" width="90" height="20" rx="10" fill="#10B981" fill-opacity="0.15" />
+  <text x="917" y="619" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="10">VERIFIED</text>
+  <text x="990" y="619" fill="#71717A" font-family="monospace" font-size="11">2m ago</text>
+
+  <rect x="328" y="640" width="758" height="28" rx="8" fill="#18181B" fill-opacity="0.6" />
+  <text x="344" y="658" fill="#A1A1AA" font-family="monospace" font-size="12">#INC-4080</text>
+  <text x="444" y="658" fill="#D4D4D8" font-family="sans-serif" font-size="12">North Gate Badge Reader Firmware Sync</text>
+  <text x="990" y="658" fill="#71717A" font-family="monospace" font-size="11">9m ago</text>
+</svg>

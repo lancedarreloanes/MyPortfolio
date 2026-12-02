@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none">
+  <defs>
+    <linearGradient id="p1bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#p1bg)" />
+  <circle cx="660" cy="90" r="180" fill="#38BDF8" fill-opacity="0.14" />
+  <rect x="60" y="64" width="680" height="322" rx="18" fill="#111116" stroke="#27272A" stroke-width="2" />
+  <rect x="88" y="96" width="120" height="24" rx="8" fill="#0EA5E9" fill-opacity="0.2" />
+  <text x="148" y="112" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700">DEVPULSE CLI</text>
+  <text x="88" y="156" fill="#FAFAFA" font-family="monospace" font-size="15">$ devpulse inspect --ports --env</text>
+  <text x="88" y="192" fill="#34D399" font-family="monospace" font-size="13">[OK] 5173 (vite-react)  ·  healthy 12ms</text>
+  <text x="88" y="220" fill="#34D399" font-family="monospace" font-size="13">[OK] 5432 (postgres-16) ·  healthy 4ms</text>
+  <text x="88" y="248" fill="#FBBF24" font-family="monospace" font-size="13">[WARN] .env drift detected on REDIS_URL</text>
+  <rect x="88" y="286" width="624" height="68" rx="12" fill="#18181B" stroke="#27272A" />
+  <text x="112" y="316" fill="#E4E4E7" font-family="sans-serif" font-size="14" font-weight="700">Live SSE Stream -&gt; Local React Diagnostics Console</text>
+  <text x="112" y="338" fill="#71717A" font-family="monospace" font-size="11">TypeScript · Node.js · React · Server-Sent Events</text>
+</svg>

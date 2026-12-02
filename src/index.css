@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Atmospheric ambient aura for modern aesthetic depth */
+.ambient-hero-glow {
+  background:
+    radial-gradient(650px circle at 15% 15%, rgba(37, 99, 235, 0.11), transparent 60%),
+    radial-gradient(550px circle at 85% 25%, rgba(13, 148, 136, 0.10), transparent 55%),
+    radial-gradient(500px circle at 50% 90%, rgba(99, 102, 241, 0.07), transparent 60%);
+}
+
+.dark .ambient-hero-glow {
+  background:
+    radial-gradient(700px circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(550px circle at 85% 25%, rgba(129, 140, 248, 0.14), transparent 55%),
+    radial-gradient(500px circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 60%);
+}
+
+/* Subtle glass surface helper */
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-card {
+  background-color: rgba(17, 17, 20, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
