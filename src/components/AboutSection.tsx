@@ -43,19 +43,10 @@ export function AboutSection() {
         </div>
 
         {/* Column 2: Personnel Card */}
-        <div
-          onMouseEnter={() => setNameRevealed(true)}
-          onMouseLeave={() => setNameRevealed(false)}
-          onClick={() => setNameRevealed((prev) => !prev)}
-          onFocus={() => setNameRevealed(true)}
-          onBlur={() => setNameRevealed(false)}
-          tabIndex={0}
-          aria-label="Personnel file card. Hover or tap to reveal surname Haber."
-          className="cyber-panel relative flex cursor-pointer flex-col justify-between border p-6 transition outline-none hover:border-emerald-600/60 focus-visible:ring-2 focus-visible:ring-emerald-500 lg:col-span-4 dark:hover:border-[#22C55E]/70"
-        >
+        <div className="cyber-panel relative flex flex-col justify-between border p-6 transition hover:border-emerald-600/60 lg:col-span-4 dark:hover:border-[#22C55E]/70">
           <Maximize2
             aria-hidden="true"
-            className="absolute top-3.5 right-3.5 h-3.5 w-3.5 text-emerald-700/50 transition group-hover:text-emerald-600 dark:text-green-500/45"
+            className="absolute top-3.5 right-3.5 h-3.5 w-3.5 text-emerald-700/50 dark:text-green-500/45"
           />
           <div className="space-y-5">
             <div>
@@ -63,18 +54,32 @@ export function AboutSection() {
                 [ NAME ]
               </span>
               <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xl font-extrabold tracking-tight sm:text-2xl">
-                {nameRevealed ? (
-                  <span className="text-emerald-700 transition-colors duration-200 dark:text-[#22C55E]">
-                    {PROFILE_DATA.revealedName}
-                  </span>
-                ) : (
-                  <>
-                    <span className="text-slate-950 dark:text-white">{PROFILE_DATA.firstName}</span>
-                    <span className="bg-emerald-700 px-2 py-0.5 text-white dark:bg-[#22C55E] dark:text-black">
-                      {PROFILE_DATA.badgeText}
-                    </span>
-                  </>
-                )}
+                <span
+                  className={`transition-colors duration-200 ${
+                    nameRevealed
+                      ? 'text-emerald-700 dark:text-[#22C55E]'
+                      : 'text-slate-950 dark:text-white'
+                  }`}
+                >
+                  {PROFILE_DATA.firstName}
+                </span>
+                <button
+                  type="button"
+                  onMouseEnter={() => setNameRevealed(true)}
+                  onMouseLeave={() => setNameRevealed(false)}
+                  onFocus={() => setNameRevealed(true)}
+                  onBlur={() => setNameRevealed(false)}
+                  onClick={() => setNameRevealed((prev) => !prev)}
+                  aria-pressed={nameRevealed}
+                  aria-label="Classified surname field. Hover or focus to reveal HABER."
+                  className={`inline-flex min-w-[164px] cursor-pointer items-center font-mono font-extrabold tracking-tight transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                    nameRevealed
+                      ? 'justify-start bg-transparent px-0 py-0.5 text-emerald-700 dark:text-[#22C55E]'
+                      : 'justify-center bg-emerald-700 px-2 py-0.5 text-white dark:bg-[#22C55E] dark:text-black'
+                  }`}
+                >
+                  {nameRevealed ? PROFILE_DATA.revealedLastName : PROFILE_DATA.badgeText}
+                </button>
               </div>
             </div>
 
