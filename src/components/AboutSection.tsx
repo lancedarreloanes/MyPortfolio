@@ -330,15 +330,15 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* Events & Honors Subsection */}
+      {/* Seminars, Workshops & Events Subsection */}
       <div className="section-divider my-10 text-stone-500 dark:text-zinc-500">
-        実績 // HONORS &amp; EVENTS
+        実績 // SEMINARS &amp; EVENTS
       </div>
 
       <div>
         <h2 className="mb-4 flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-red-700 dark:text-red-500">
           <span className="inline-block h-2 w-2 bg-red-700 dark:bg-red-500" />
-          COMPETITIONS, HACKATHONS &amp; EVENTS
+          SEMINARS, WORKSHOPS &amp; ADDITIONAL STUDIES
         </h2>
 
         <div className="space-y-3">

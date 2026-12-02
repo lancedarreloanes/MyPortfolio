@@ -199,7 +199,7 @@ export interface CertificationItem {
   issuer: string;
   issuedDate: string;
   credentialId: string;
-  category: 'DEVELOPMENT' | 'CLOUD & DEVOPS' | 'SYSTEMS & DATA' | 'EVENTS';
+  category: 'NETWORKING & CYBER' | 'AI & DATA' | 'SEMINARS & WORKSHOPS';
   summary: string;
   skills: string[];
   verifyUrl?: string;
@@ -238,7 +238,14 @@ export const PROFILE_DATA: ProfileData = {
   technicalStack: [
     {
       label: 'NETWORKING & INFRASTRUCTURE',
-      items: ['TCP/IP', 'Routing & Switching', 'VLANs & Subnetting', 'DNS / DHCP', 'Wi-Fi / IoT Telemetry', 'Linux Basics'],
+      items: [
+        'Cisco Packet Tracer',
+        'TCP/IP',
+        'Routing & Switching',
+        'Cyber Threat Management',
+        'VLANs & Subnetting',
+        'Wi-Fi / IoT Telemetry',
+      ],
     },
     {
       label: 'DATA ANALYTICS & DATABASES',
@@ -268,7 +275,7 @@ export const EDUCATION_DATA: EducationData = {
   highlights: [
     'Pursuing BS Information Technology with career focus in Network Engineering and Data Analytics',
     'Built telemetry pipelines, MySQL tracking, and executive analytics dashboards in CMI Careband and QuickFill',
-    'Update these bullets in src/data/portfolioData.ts with your year level, honors, and campus orgs',
+    'Completed Cisco Networking Academy (DICT-ITU DTC Initiative) training & AI Ready ASEAN (12-hour AI program)',
   ],
   capstoneTeaserTitle: 'CMI Careband — Hospital Management & Smart Telemetry System',
   capstoneTeaserSummary:
@@ -303,32 +310,52 @@ export const EDUCATION_DATA: EducationData = {
 
 export const EVENTS_DATA: EventAchievementItem[] = [
   {
-    id: 'event-1',
-    title: 'Add Hackathon, Org Event, or Seminar Here',
-    dateAndRole: '2026 // ROLE: DEVELOPER / PARTICIPANT',
-    badge: 'UPDATE_IN_DATA',
+    id: 'convergence-iii',
+    title: 'Convergence III: From Policy to People: The Governance and Human Side of Cyber Risk',
+    dateAndRole: 'JULY 18, 2026 // UNIT_DEVCON · Angeles City, Pampanga',
+    badge: 'SEMINAR',
     summary:
-      'Slot ready for your competitions, hackathons, school tech showcases, or defense milestones. Click to toggle event pictures once added.',
-    images: [
-      {
-        src: '/images/capstone/capstone-frontend-dark.svg',
-        alt: 'Event showcase placeholder',
-      },
-    ],
+      'Attended UNIT_DEVCON seminar in Angeles City, Pampanga focusing on cybersecurity governance, risk management policies, and human-centered security resilience.',
+  },
+  {
+    id: 'convergence-i',
+    title: 'Convergence I: Inside the Mind of a Penetration Tester',
+    dateAndRole: 'MAY 23, 2026 // UNIT_DEVCON · DICT Pampanga Provincial Office, Mabalacat City, Pampanga',
+    badge: 'SEMINAR',
+    summary:
+      'Participated in UNIT_DEVCON technical seminar at the DICT Pampanga Provincial Office covering penetration testing workflows, threat perspective, and vulnerability assessment.',
+  },
+  {
+    id: 'based-build-pampanga',
+    title: 'Based Build Pampanga — Base Batches Workshop Series',
+    dateAndRole: 'MARCH 29, 2026 // Base Philippines (Certificate of Participation) · Angeles City, Pampanga',
+    badge: 'WORKSHOP',
+    summary:
+      'Earned Certificate of Participation from Base Philippines during the Base Batches Workshop Series in Angeles City, Pampanga.',
   },
 ];
 
 export const WORK_EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    id: 'work-1',
+    id: 'neeco-ii-immersion',
+    title: 'Work Immersion',
+    organization: 'Nueva Ecija II Electric Cooperative, Inc. (NEECO II)',
+    timeframe: '1 MONTH',
+    badge: 'WORK IMMERSION',
+    bullets: [
+      'Completed a 1-month Work Immersion at Nueva Ecija II Electric Cooperative, Inc. (NEECO II).',
+      'Gained practical workplace exposure to operational workflows, IT/office support tasks, and team coordination.',
+    ],
+  },
+  {
+    id: 'work-projects',
     title: 'IT Systems, Telemetry & Data Analytics Projects',
-    organization: 'Independent Builds · Render, Vercel & GitHub',
+    organization: 'Capstone & Independent Builds · Render, Vercel & GitHub',
     timeframe: '2024 – PRESENT',
     badge: 'ACTIVE',
     bullets: [
       'Built CMI Careband telemetry pipelines, MySQL reporting schemas, and executive analytics charts (cmi-careband-hms.onrender.com).',
       'Designed and deployed QuickFill (refilla-quickfill.vercel.app) using React and Vite on Vercel.',
-      'Replace or add your internships, OJT, or part-time roles inside WORK_EXPERIENCE_DATA.',
     ],
   },
 ];
@@ -336,12 +363,13 @@ export const WORK_EXPERIENCE_DATA: ExperienceItem[] = [
 export const LEADERSHIP_DATA: ExperienceItem[] = [
   {
     id: 'lead-1',
-    title: 'Project Builder & Technical Contributor',
-    organization: 'CMI Careband & Academic Team Projects',
+    title: 'Capstone Developer & Active Tech Community Participant',
+    organization: 'CMI Careband · UNIT_DEVCON · Base Philippines',
     timeframe: '2025 – PRESENT',
-    badge: 'CURRENT',
+    badge: 'ACTIVE',
     bullets: [
-      'Add your student organizations, team lead roles, or community memberships here.',
+      'Co-developed and defended CMI Careband (Candaba Municipal Infirmary) with our BSIT capstone team at Pampanga State University.',
+      'Actively attends cybersecurity, networking, and developer seminars across Pampanga (UNIT_DEVCON, DICT Pampanga, Base Philippines).',
     ],
   },
 ];
@@ -888,68 +916,92 @@ GET  /public/watch/:qrCode           // Mobile Patient Portal (EHR, Bills, Sched
 
 export const CERTIFICATIONS_DATA: CertificationItem[] = [
   {
-    id: 'cert-slot-1',
-    title: 'ADD YOUR FIRST CERTIFICATE HERE',
-    issuer: 'ISSUER NAME (E.G. CISCO / COURSERA / TESDA)',
-    issuedDate: '2026',
-    credentialId: 'CERT-001',
-    category: 'DEVELOPMENT',
+    id: 'cisco-cyber-threat-mgmt',
+    title: 'Vulnerability Assessment and Risk Management (Cyber Threat Management)',
+    issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative',
+    issuedDate: 'August 21, 2026',
+    credentialId: 'CISCO // 16 HOURS',
+    category: 'NETWORKING & CYBER',
     summary:
-      'Replace with your earned certificate title, issuer, date, credential ID, and attach your certificate image in public/images/certs/.',
-    skills: ['React', 'TypeScript', 'Web Development'],
+      '16-hour Cisco Networking Academy training under the DICT-ITU DTC Initiative covering cybersecurity governance, vulnerability assessment, risk and threat management, and Cybersecurity Essentials.',
+    skills: ['Cyber Threat Management', 'Vulnerability Assessment', 'Risk Governance', 'Cybersecurity Essentials'],
     verifyUrl: '',
   },
   {
-    id: 'cert-slot-2',
-    title: 'ADD CLOUD / DEPLOYMENT CERTIFICATE',
-    issuer: 'ISSUER NAME (E.G. AWS / GOOGLE / MICROSOFT)',
-    issuedDate: '2025',
-    credentialId: 'CERT-002',
-    category: 'CLOUD & DEVOPS',
+    id: 'cisco-packet-tracer',
+    title: 'Exploring Networking with Cisco Packet Tracer',
+    issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative',
+    issuedDate: 'August 21, 2026',
+    credentialId: 'CISCO // 3 HOURS',
+    category: 'NETWORKING & CYBER',
     summary:
-      'Update this slot in CERTIFICATIONS_DATA inside src/data/portfolioData.ts with your real credential.',
-    skills: ['Cloud Fundamentals', 'Deployment', 'CI/CD'],
+      '3-hour hands-on Cisco Networking Academy course under the DICT-ITU DTC Initiative focused on setting up, managing, and monitoring a branch office network using Cisco Packet Tracer.',
+    skills: ['Cisco Packet Tracer', 'Branch Office Networking', 'Network Monitoring', 'Device Configuration'],
     verifyUrl: '',
   },
   {
-    id: 'cert-slot-3',
-    title: 'ADD SYSTEMS / NETWORKING CERTIFICATE',
-    issuer: 'ISSUER NAME',
-    issuedDate: '2025',
-    credentialId: 'CERT-003',
-    category: 'SYSTEMS & DATA',
+    id: 'ai-ready-asean',
+    title: 'AI Ready ASEAN — Certificate of Completion',
+    issuer: 'ASEAN Foundation (with support from Google.org) · AIClassASEAN.org',
+    issuedDate: 'May 11, 2026',
+    credentialId: 'ASEAN // 12 HOURS',
+    category: 'AI & DATA',
     summary:
-      'Supports clicking to open a full certificate preview modal with verification link.',
-    skills: ['Databases', 'Networking', 'APIs'],
+      'Completed all chapters of the 12-hour AI learning modules via AIClassASEAN.org, building foundational, future-ready skills in artificial intelligence.',
+    skills: ['Artificial Intelligence', 'AI Literacy', 'Data & AI Foundations', 'Responsible AI'],
     verifyUrl: '',
   },
   {
-    id: 'cert-slot-4',
-    title: 'ADD HACKATHON / SEMINAR CERTIFICATE',
-    issuer: 'EVENT OR ORGANIZATION NAME',
-    issuedDate: '2025',
-    credentialId: 'CERT-004',
-    category: 'EVENTS',
+    id: 'seminar-convergence-iii',
+    title: 'Convergence III: From Policy to People: The Governance and Human Side of Cyber Risk',
+    issuer: 'UNIT_DEVCON · Angeles City, Pampanga',
+    issuedDate: 'July 18, 2026',
+    credentialId: 'SEMINAR // UNIT_DEVCON',
+    category: 'SEMINARS & WORKSHOPS',
     summary:
-      'Add participation, recognition, or seminar certificates you earned during college or tech events.',
-    skills: ['Teamwork', 'Problem Solving', 'Presentation'],
+      'Seminar exploring cybersecurity governance, organizational policy design, and managing the human side of cyber risk.',
+    skills: ['Cyber Risk Governance', 'Security Policy', 'Human Factors'],
+    verifyUrl: '',
+  },
+  {
+    id: 'seminar-convergence-i',
+    title: 'Convergence I: Inside the Mind of a Penetration Tester',
+    issuer: 'UNIT_DEVCON · DICT Pampanga Provincial Office, Mabalacat City',
+    issuedDate: 'May 23, 2026',
+    credentialId: 'SEMINAR // DICT PAMPANGA',
+    category: 'SEMINARS & WORKSHOPS',
+    summary:
+      'Technical seminar hosted at DICT Pampanga Provincial Office diving into penetration testing methodology, adversary mindset, and vulnerability analysis.',
+    skills: ['Penetration Testing', 'Offensive Security', 'Threat Analysis'],
+    verifyUrl: '',
+  },
+  {
+    id: 'workshop-based-build-pampanga',
+    title: 'Based Build Pampanga — Base Batches Workshop Series',
+    issuer: 'Base Philippines (Certificate of Participation) · Angeles City',
+    issuedDate: 'March 29, 2026',
+    credentialId: 'WORKSHOP // BASE PH',
+    category: 'SEMINARS & WORKSHOPS',
+    summary:
+      'Certificate of Participation awarded by Base Philippines for the Based Build Pampanga — Base Batches Workshop Series in Angeles City, Pampanga.',
+    skills: ['Builder Workshop', 'Rapid Prototyping', 'Community Collaboration'],
     verifyUrl: '',
   },
 ];
 
 export const TECHNICAL_SKILLS_DETAIL: TechnicalSkillDetail[] = [
   {
-    groupTitle: 'NETWORKING & INFRASTRUCTURE (ASPIRING NETWORK ENGINEER)',
+    groupTitle: 'NETWORKING & CYBERSECURITY (ASPIRING NETWORK ENGINEER)',
     rows: [
-      { label: 'Core Networking', items: 'TCP/IP, IPv4/IPv6 Subnetting, VLANs, Routing & Switching Basics' },
-      { label: 'Services & Security', items: 'DNS, DHCP, Wi-Fi Telemetry, Network Diagnostics & Troubleshooting' },
+      { label: 'Core Networking', items: 'Cisco Packet Tracer, Branch Office Setup & Monitoring, TCP/IP, Subnetting, VLANs, Routing & Switching' },
+      { label: 'Security & Risk', items: 'Vulnerability Assessment, Cyber Threat Management, Cybersecurity Essentials, Network Diagnostics' },
     ],
   },
   {
-    groupTitle: 'DATA ANALYTICS & DATABASES (ASPIRING DATA ANALYST)',
+    groupTitle: 'DATA ANALYTICS, AI & DATABASES (ASPIRING DATA ANALYST)',
     rows: [
       { label: 'SQL & Modeling', items: 'MySQL, Relational Schemas, Telemetry History & Clinical Aggregations' },
-      { label: 'Charts & Reporting', items: 'Recharts Dashboards, Revenue & Census Trends, jsPDF Reports, Excel' },
+      { label: 'Charts, Reporting & AI', items: 'Recharts Dashboards, Revenue & Census Trends, jsPDF Reports, Excel, AI Foundations (AI Ready ASEAN)' },
     ],
   },
   {
