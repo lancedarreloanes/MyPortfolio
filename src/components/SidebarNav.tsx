@@ -6,16 +6,17 @@ import { PROFILE_DATA } from '../data/portfolioData';
 export interface NavSection {
   num: string;
   label: string;
+  jpLabel: string;
   id: string;
 }
 
 export const SIDEBAR_SECTIONS: NavSection[] = [
-  { num: '01', label: 'ABOUT ME', id: 'about' },
-  { num: '02', label: 'EXPERIENCE', id: 'experience' },
-  { num: '03', label: 'PROJECTS', id: 'projects' },
-  { num: '04', label: 'CAPSTONE DOCS', id: 'capstone-docs' },
-  { num: '05', label: 'CREDENTIALS', id: 'credentials' },
-  { num: '06', label: 'CONTACT', id: 'contact' },
+  { num: '01', label: 'ABOUT ME', jpLabel: '私について', id: 'about' },
+  { num: '02', label: 'EXPERIENCE', jpLabel: '経歴', id: 'experience' },
+  { num: '03', label: 'PROJECTS', jpLabel: '制作実績', id: 'projects' },
+  { num: '04', label: 'CAPSTONE DOCS', jpLabel: '卒業研究', id: 'capstone-docs' },
+  { num: '05', label: 'CREDENTIALS', jpLabel: '資格・認定', id: 'credentials' },
+  { num: '06', label: 'CONTACT', jpLabel: '連絡先', id: 'contact' },
 ];
 
 interface SidebarNavProps {
@@ -30,18 +31,22 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
   return (
     <>
       {/* Fixed Left Sidebar (Desktop) */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-emerald-800/20 bg-[#F4F8F5]/95 px-6 py-8 backdrop-blur-md lg:flex dark:border-green-500/20 dark:bg-[#040805]/95">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-stone-900/15 bg-[#FAF8F5]/95 px-6 py-8 backdrop-blur-md lg:flex dark:border-white/12 dark:bg-[#08080B]/95">
         <div>
-          <a href="#about" className="block group">
-            <div className="font-mono text-2xl font-extrabold italic tracking-tight text-emerald-700 transition group-hover:text-emerald-600 dark:text-[#22C55E] dark:group-hover:text-green-400">
+          <a href="#about" className="group block">
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-red-700 uppercase dark:text-red-500">
+              <span>開発者</span>
+              <span className="h-px flex-1 bg-red-700/30 dark:bg-red-500/35" />
+            </div>
+            <div className="mt-1.5 font-mono text-2xl font-extrabold italic tracking-tight text-stone-950 transition group-hover:text-red-700 dark:text-white dark:group-hover:text-red-400">
               {PROFILE_DATA.sidebarBrand}
             </div>
-            <p className="mt-1.5 font-mono text-[10px] leading-relaxed tracking-widest text-slate-600 uppercase dark:text-zinc-400">
+            <p className="mt-1.5 font-mono text-[10px] leading-relaxed tracking-widest text-stone-500 uppercase dark:text-zinc-400">
               {PROFILE_DATA.sidebarSubtitle}
             </p>
           </a>
 
-          <div className="my-6 border-t border-emerald-800/20 dark:border-green-500/20" />
+          <div className="my-6 border-t border-stone-900/12 dark:border-white/12" />
 
           <nav className="space-y-1.5" aria-label="Section Navigation">
             {SIDEBAR_SECTIONS.map((sec) => {
@@ -50,14 +55,27 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className={`flex items-center gap-3 border-l-2 py-2 pl-3 font-mono text-xs tracking-widest transition-all ${
+                  className={`group flex items-center justify-between border-l-2 py-2 pl-3 font-mono text-xs tracking-wider transition-all ${
                     isActive
-                      ? 'border-emerald-600 font-bold text-slate-950 dark:border-[#22C55E] dark:text-white'
-                      : 'border-transparent text-emerald-800/75 hover:border-emerald-600/40 hover:text-slate-950 dark:text-green-500/65 dark:hover:border-green-400/40 dark:hover:text-zinc-100'
+                      ? 'border-red-700 bg-red-700/6 font-bold text-stone-950 dark:border-red-500 dark:bg-red-600/10 dark:text-white'
+                      : 'border-transparent text-stone-600 hover:border-red-700/40 hover:text-stone-950 dark:text-zinc-400 dark:hover:border-red-500/40 dark:hover:text-white'
                   }`}
                 >
-                  <span className="text-[11px] opacity-80">{sec.num}</span>
-                  <span>{sec.label}</span>
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`text-[11px] ${
+                        isActive
+                          ? 'text-red-700 dark:text-red-500'
+                          : 'text-stone-400 group-hover:text-red-700 dark:text-zinc-500 dark:group-hover:text-red-400'
+                      }`}
+                    >
+                      {sec.num}
+                    </span>
+                    <span>{sec.label}</span>
+                  </span>
+                  <span className="text-[9px] text-stone-400 opacity-75 dark:text-zinc-600">
+                    {sec.jpLabel}
+                  </span>
                 </a>
               );
             })}
@@ -69,20 +87,20 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               aria-pressed={theme === 'dark'}
-              className="flex w-full items-center justify-between border border-emerald-800/25 bg-white px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-slate-800 transition hover:border-emerald-600 dark:border-green-500/30 dark:bg-black/60 dark:text-green-400 dark:hover:border-green-400"
+              className="flex w-full items-center justify-between border border-stone-900/20 bg-white px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-stone-800 transition hover:border-red-700 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-red-500"
             >
-              <span>{theme === 'dark' ? 'THEME // DARK' : 'THEME // LIGHT'}</span>
+              <span>{theme === 'dark' ? 'MODE // OBSIDIAN' : 'MODE // WASHI'}</span>
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-amber-400" />
               ) : (
-                <Moon className="h-3.5 w-3.5 text-emerald-700" />
+                <Moon className="h-3.5 w-3.5 text-red-700" />
               )}
             </button>
 
             <button
               type="button"
               onClick={onOpenDocsModal}
-              className="flex w-full items-center justify-between border border-emerald-800/25 bg-emerald-700/10 px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-emerald-800 transition hover:bg-emerald-700/20 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300 dark:hover:bg-green-500/20"
+              className="flex w-full items-center justify-between border border-red-700/40 bg-red-700/8 px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/40 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
             >
               <span>FULL DOCS READER</span>
               <BookOpen className="h-3.5 w-3.5" />
@@ -90,22 +108,22 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
           </div>
         </div>
 
-        <div className="border-t border-emerald-800/20 pt-4 dark:border-green-500/20">
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-emerald-800/80 dark:text-green-500/75">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600 dark:bg-[#22C55E]" />
+        <div className="border-t border-stone-900/12 pt-4 dark:border-white/12">
+          <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-stone-500 dark:text-zinc-400">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-700 shadow-[0_0_8px_#dc2626] dark:bg-red-500" />
             <span>{PROFILE_DATA.statusLine}</span>
           </div>
         </div>
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-40 border-b border-emerald-800/20 bg-[#F4F8F5]/95 backdrop-blur-md lg:hidden dark:border-green-500/20 dark:bg-[#040805]/95">
+      <header className="sticky top-0 z-40 border-b border-stone-900/15 bg-[#FAF8F5]/95 backdrop-blur-md lg:hidden dark:border-white/12 dark:bg-[#08080B]/95">
         <div className="flex h-14 items-center justify-between px-4">
           <a
             href="#about"
-            className="font-mono text-lg font-extrabold italic tracking-tight text-emerald-700 dark:text-[#22C55E]"
+            className="font-mono text-lg font-extrabold italic tracking-tight text-stone-950 dark:text-white"
           >
-            {PROFILE_DATA.sidebarBrand}
+            <span className="text-red-700 dark:text-red-500">//</span> {PROFILE_DATA.sidebarBrand}
           </a>
 
           <div className="flex items-center gap-2">
@@ -113,7 +131,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="inline-flex h-8 items-center gap-1.5 border border-emerald-800/25 bg-white px-2.5 font-mono text-[11px] font-semibold text-slate-800 dark:border-green-500/30 dark:bg-black/60 dark:text-green-400"
+              className="inline-flex h-8 items-center gap-1.5 border border-stone-900/20 bg-white px-2.5 font-mono text-[11px] font-semibold text-stone-800 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-200"
             >
               {theme === 'dark' ? (
                 <>
@@ -122,7 +140,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5 text-emerald-700" />
+                  <Moon className="h-3.5 w-3.5 text-red-700" />
                   <span>DARK</span>
                 </>
               )}
@@ -132,7 +150,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-8 w-8 items-center justify-center border border-emerald-800/25 bg-white text-slate-800 dark:border-green-500/30 dark:bg-black/60 dark:text-green-400"
+              className="inline-flex h-8 w-8 items-center justify-center border border-stone-900/20 bg-white text-stone-800 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-200"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -140,7 +158,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
         </div>
 
         {mobileOpen && (
-          <nav className="border-t border-emerald-800/20 bg-[#F4F8F5] px-4 py-3 dark:border-green-500/20 dark:bg-[#040805]">
+          <nav className="border-t border-stone-900/15 bg-[#FAF8F5] px-4 py-3 dark:border-white/12 dark:bg-[#08080B]">
             <div className="grid grid-cols-2 gap-1.5">
               {SIDEBAR_SECTIONS.map((sec) => (
                 <a
@@ -149,8 +167,8 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
                   onClick={() => setMobileOpen(false)}
                   className={`border px-2.5 py-2 font-mono text-[11px] tracking-wider ${
                     activeId === sec.id
-                      ? 'border-emerald-600 bg-emerald-600/10 font-bold text-slate-950 dark:border-[#22C55E] dark:bg-green-500/15 dark:text-white'
-                      : 'border-emerald-800/20 text-slate-700 dark:border-green-500/20 dark:text-green-400/80'
+                      ? 'border-red-700 bg-red-700/10 font-bold text-stone-950 dark:border-red-500 dark:bg-red-600/15 dark:text-white'
+                      : 'border-stone-900/15 text-stone-700 dark:border-white/15 dark:text-zinc-300'
                   }`}
                 >
                   {sec.num} {sec.label}
@@ -163,7 +181,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
                 setMobileOpen(false);
                 onOpenDocsModal();
               }}
-              className="mt-2 flex w-full items-center justify-center gap-2 border border-emerald-700 bg-emerald-700 py-2 font-mono text-xs font-bold text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black"
+              className="mt-2 flex w-full items-center justify-center gap-2 border border-red-700 bg-red-700 py-2 font-mono text-xs font-bold text-white dark:border-red-600 dark:bg-red-600"
             >
               <BookOpen className="h-3.5 w-3.5" />
               OPEN FULL DOCS READER

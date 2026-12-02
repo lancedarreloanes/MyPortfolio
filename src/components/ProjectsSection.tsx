@@ -25,23 +25,25 @@ function ProjectCard({
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   return (
-    <article className="cyber-panel border p-6 transition hover:border-emerald-600/50 dark:hover:border-green-400/55">
+    <article className="anime-panel relative border p-6 transition hover:border-red-700/50 dark:hover:border-red-500/55">
+      <span className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 border-t-2 border-l-2 border-red-700 dark:border-red-500" />
+
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h4 className="font-mono text-lg font-extrabold tracking-tight text-slate-950 uppercase sm:text-xl dark:text-white">
+          <h4 className="font-mono text-lg font-extrabold tracking-tight text-stone-950 uppercase sm:text-xl dark:text-white">
             {project.title}
           </h4>
-          <p className="mt-1 font-mono text-xs text-emerald-700 dark:text-[#22C55E]">
+          <p className="mt-1 font-mono text-xs text-red-700 dark:text-red-400">
             ROLE: {project.role}
           </p>
         </div>
 
         <div className="flex items-center gap-2 font-mono text-[11px]">
-          <span className="border border-emerald-700/30 px-2 py-0.5 text-slate-700 dark:border-green-500/30 dark:text-zinc-300">
+          <span className="border border-stone-900/20 px-2 py-0.5 text-stone-700 dark:border-white/20 dark:text-zinc-300">
             {project.year}
           </span>
           {project.statusBadge && (
-            <span className="border border-emerald-700/45 bg-emerald-500/10 px-2.5 py-0.5 font-bold text-emerald-800 dark:border-green-500/45 dark:text-[#22C55E]">
+            <span className="border border-red-700/45 bg-red-700/10 px-2.5 py-0.5 font-bold text-red-800 dark:border-red-500/45 dark:bg-red-600/15 dark:text-red-400">
               {project.statusBadge}
             </span>
           )}
@@ -51,7 +53,7 @@ function ProjectCard({
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
-        className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 hover:underline dark:text-[#22C55E]"
+        className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-red-700 hover:underline dark:text-red-400"
       >
         {expanded ? (
           <>
@@ -69,10 +71,10 @@ function ProjectCard({
       {expanded && (
         <div className="mt-4 space-y-4">
           <div>
-            <p className="font-mono text-xs italic text-slate-700 dark:text-zinc-200">
+            <p className="font-mono text-xs italic text-stone-700 dark:text-zinc-200">
               {project.subtitle}
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+            <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-zinc-400">
               {project.summary}
             </p>
           </div>
@@ -81,9 +83,9 @@ function ProjectCard({
             {project.builtHighlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-2 font-mono text-xs text-slate-700 dark:text-zinc-300"
+                className="flex items-start gap-2 font-mono text-xs text-stone-700 dark:text-zinc-300"
               >
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-[#22C55E]" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700 dark:text-red-500" />
                 <span>{highlight}</span>
               </li>
             ))}
@@ -94,7 +96,7 @@ function ProjectCard({
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="border border-emerald-700/30 bg-emerald-500/5 px-2.5 py-0.5 font-mono text-[11px] text-emerald-800 dark:border-green-500/35 dark:text-green-300"
+                className="border border-stone-900/15 bg-stone-100/80 px-2.5 py-0.5 font-mono text-[11px] text-stone-800 dark:border-white/15 dark:bg-white/5 dark:text-zinc-200"
               >
                 {tech}
               </span>
@@ -105,11 +107,9 @@ function ProjectCard({
           {project.screenshots.length > 0 && (
             <div
               className={`grid gap-3 ${
-                project.screenshots.length === 1
+                project.screenshots.length <= 2
                   ? 'sm:grid-cols-2'
-                  : project.screenshots.length === 2
-                    ? 'sm:grid-cols-2'
-                    : 'sm:grid-cols-2 lg:grid-cols-4'
+                  : 'sm:grid-cols-2 lg:grid-cols-4'
               }`}
             >
               {project.screenshots.map((shot) => (
@@ -119,15 +119,15 @@ function ProjectCard({
                   onClick={() =>
                     onZoomImage({ src: shot.src, alt: shot.alt, title: project.title })
                   }
-                  className="group relative overflow-hidden border border-emerald-800/25 bg-black text-left dark:border-green-500/30"
+                  className="group relative overflow-hidden border border-stone-900/20 bg-black text-left dark:border-white/15"
                 >
                   <img
                     src={shot.src}
                     alt={shot.alt}
                     className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute top-2 right-2 inline-flex items-center gap-1 border border-green-500/40 bg-black/75 px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition group-hover:opacity-100">
-                    <Maximize2 className="h-3 w-3" />
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-1 border border-red-500/45 bg-black/80 px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition group-hover:opacity-100">
+                    <Maximize2 className="h-3 w-3 text-red-400" />
                     ZOOM
                   </span>
                 </button>
@@ -142,7 +142,7 @@ function ProjectCard({
                 href={project.demoUrl}
                 target={project.demoUrl.startsWith('#') ? undefined : '_blank'}
                 rel={project.demoUrl.startsWith('#') ? undefined : 'noreferrer'}
-                className="inline-flex items-center gap-1.5 border border-emerald-700 bg-emerald-700 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-white transition hover:bg-emerald-800 dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black dark:hover:bg-green-400"
+                className="inline-flex items-center gap-1.5 border border-red-700 bg-red-700 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-white transition hover:bg-red-800 dark:border-red-600 dark:bg-red-600 dark:hover:bg-red-500"
               >
                 LIVE DEMO
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -151,7 +151,7 @@ function ProjectCard({
             {project.docsAnchor && (
               <a
                 href={project.docsAnchor}
-                className="inline-flex items-center gap-1.5 border border-emerald-700/45 bg-emerald-500/10 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-emerald-800 transition hover:bg-emerald-600 hover:text-white dark:border-green-500/45 dark:text-[#22C55E] dark:hover:bg-[#22C55E] dark:hover:text-black"
+                className="inline-flex items-center gap-1.5 border border-red-700/45 bg-red-700/10 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/45 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 CAPSTONE DOCS
@@ -162,9 +162,9 @@ function ProjectCard({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 border border-emerald-700/40 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-slate-800 transition hover:border-emerald-600 dark:border-green-500/35 dark:text-zinc-200 dark:hover:border-green-400"
+                className="inline-flex items-center gap-1.5 border border-stone-900/20 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-stone-800 transition hover:border-red-700 dark:border-white/20 dark:text-zinc-200 dark:hover:border-red-500"
               >
-                <FolderGit2 className="h-3.5 w-3.5 text-emerald-700 dark:text-[#22C55E]" />
+                <FolderGit2 className="h-3.5 w-3.5 text-red-700 dark:text-red-400" />
                 GITHUB REPOSITORY
               </a>
             )}
@@ -199,19 +199,22 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-emerald-800/20 py-14 sm:py-16 dark:border-green-500/20"
+      className="border-b border-stone-900/12 py-14 sm:py-16 dark:border-white/12"
     >
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <h2 className="font-mono text-3xl font-extrabold italic tracking-tight text-emerald-700 sm:text-4xl dark:text-[#22C55E]">
-            PROJECTS
+          <span className="font-mono text-[10px] tracking-[0.26em] text-red-700 uppercase dark:text-red-500">
+            制作実績 // ARCHIVE
+          </span>
+          <h2 className="mt-1 font-mono text-3xl font-extrabold italic tracking-tight text-stone-950 sm:text-4xl dark:text-white">
+            PROJECT<span className="text-red-700 dark:text-red-500">S</span>
           </h2>
-          <p className="mt-1 font-mono text-xs text-slate-600 dark:text-zinc-400">
+          <p className="mt-1 font-mono text-xs text-stone-600 dark:text-zinc-400">
             Showing {filtered.length} of {PROJECTS_DATA.length} builds (including CMI Careband &amp;
             QuickFill)
           </p>
         </div>
-        <span className="font-mono text-xs tracking-wider text-emerald-700/75 dark:text-green-500/70">
+        <span className="font-mono text-xs tracking-wider text-stone-500 dark:text-zinc-400">
           &gt;&gt; TECHNICAL_WORK_03
         </span>
       </div>
@@ -225,8 +228,8 @@ export function ProjectsSection() {
             onClick={() => setFilter(cat)}
             className={`border px-3 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase transition ${
               filter === cat
-                ? 'border-emerald-700 bg-emerald-700 text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black'
-                : 'border-emerald-800/25 bg-white text-slate-700 hover:border-emerald-600 dark:border-green-500/25 dark:bg-black/60 dark:text-green-400 dark:hover:border-green-400'
+                ? 'border-red-700 bg-red-700 text-white dark:border-red-600 dark:bg-red-600'
+                : 'border-stone-900/20 bg-white text-stone-700 hover:border-red-700 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-red-500'
             }`}
           >
             {cat}
@@ -236,8 +239,8 @@ export function ProjectsSection() {
 
       {featuredProjects.length > 0 && (
         <div className="space-y-4">
-          <h3 className="flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-emerald-700 dark:text-[#22C55E]">
-            <span className="inline-block h-2 w-2 bg-emerald-600 dark:bg-[#22C55E]" />
+          <h3 className="flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-red-700 dark:text-red-500">
+            <span className="inline-block h-2 w-2 bg-red-700 dark:bg-red-500" />
             FEATURED / CAPSTONE PROJECT
           </h3>
           {featuredProjects.map((proj) => (
@@ -253,8 +256,8 @@ export function ProjectsSection() {
 
       {otherProjects.length > 0 && (
         <>
-          <div className="section-divider my-10 text-emerald-700/70 dark:text-green-500/60">
-            OTHER PROJECTS
+          <div className="section-divider my-10 text-stone-500 dark:text-zinc-500">
+            その他 // OTHER PROJECTS
           </div>
           <div className="space-y-4">
             {otherProjects.map((proj) => (
@@ -279,15 +282,15 @@ export function ProjectsSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl border border-green-500/40 bg-[#040805]"
+            className="w-full max-w-4xl border border-white/25 bg-[#08080B]"
           >
-            <div className="flex items-center justify-between border-b border-green-500/25 px-4 py-3 font-mono text-xs text-white">
+            <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 font-mono text-xs text-white">
               <span>{zoomedShot.title}</span>
               <button
                 type="button"
                 onClick={() => setZoomedShot(null)}
                 aria-label="Close zoom modal"
-                className="inline-flex h-7 w-7 items-center justify-center border border-green-500/40 text-green-400 hover:bg-green-500/20"
+                className="inline-flex h-7 w-7 items-center justify-center border border-red-500/45 text-red-400 hover:bg-red-600 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

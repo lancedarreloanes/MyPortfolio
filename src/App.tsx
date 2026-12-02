@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import { AnimeAtmosphere } from './components/AnimeAtmosphere';
 import { SIDEBAR_SECTIONS, SidebarNav } from './components/SidebarNav';
 import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -37,12 +38,12 @@ export function App() {
 
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen bg-[#F4F8F5] bg-grid-pattern text-slate-900 transition-colors duration-300 dark:bg-[#030604] dark:text-zinc-100">
-        <div aria-hidden="true" className="ambient-hero-glow pointer-events-none fixed inset-0" />
+      <div className="relative min-h-screen bg-[#FAF8F5] bg-grid-pattern text-stone-900 transition-colors duration-300 dark:bg-[#070709] dark:text-zinc-100">
+        <AnimeAtmosphere />
 
         <SidebarNav activeId={activeSection} onOpenDocsModal={() => setDocsModalOpen(true)} />
 
-        <div className="relative lg:pl-64">
+        <div className="relative z-10 lg:pl-64">
           <main className="mx-auto max-w-6xl px-4 sm:px-8">
             <AboutSection />
             <ExperienceSection />
