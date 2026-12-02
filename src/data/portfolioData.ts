@@ -238,15 +238,15 @@ export const PROFILE_DATA: ProfileData = {
   technicalStack: [
     {
       label: 'NETWORKING & INFRASTRUCTURE',
-      items: ['TCP/IP', 'Routing & Switching', 'VLANs & Subnetting', 'DNS / DHCP', 'Network Security', 'Linux Basics'],
+      items: ['TCP/IP', 'Routing & Switching', 'VLANs & Subnetting', 'DNS / DHCP', 'Wi-Fi / IoT Telemetry', 'Linux Basics'],
     },
     {
-      label: 'WEB & DEVELOPMENT',
-      items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML/CSS', 'JavaScript'],
+      label: 'WEB & FULL-STACK DEV',
+      items: ['React 19', 'TypeScript', 'Node.js / Express', 'MySQL', 'Recharts', 'Tailwind CSS', 'Vite'],
     },
     {
-      label: 'TOOLS & DEPLOYMENT',
-      items: ['Vercel', 'Git & GitHub', 'REST APIs', 'MySQL / Databases', 'Troubleshooting'],
+      label: 'HARDWARE & DEPLOYMENT',
+      items: ['ESP32 / FreeRTOS', 'MAX30102 / OLED', 'Vercel', 'Git & GitHub', 'REST APIs'],
     },
   ],
   socials: {
@@ -270,25 +270,25 @@ export const EDUCATION_DATA: EducationData = {
     'Hands-on builder of full-stack web apps and connected systems including CMI Careband and QuickFill',
     'Update these bullets in src/data/portfolioData.ts with your year level, honors, and campus orgs',
   ],
-  capstoneTeaserTitle: 'CMI Careband (Capstone / Featured System — Full Docs Ready)',
+  capstoneTeaserTitle: 'CMI Careband — Hospital Management & Smart Telemetry System',
   capstoneTeaserSummary:
-    'Care-oriented monitoring and assistance system built to bridge patient/user safety with live web tracking. Detailed capstone documentation will be finalized here.',
+    'Integrated HMS and IoT patient telemetry platform bridging ESP32 smartwatches (MAX30102 biosensor & SSD1306 OLED) with a React 19 hospital command dashboard, Node.js/Express + MySQL backend, and ISO/IEC 18004 QR mobile patient portal.',
   teaserImages: [
     {
       src: '/images/projects/cmi-careband.svg',
-      alt: 'CMI Careband system overview preview',
+      alt: 'CMI Careband system overview',
     },
     {
-      src: '/images/capstone/capstone-frontend-dark.svg',
-      alt: 'Live frontend dark mode dashboard preview',
+      src: '/images/capstone/cmi-telemetry.svg',
+      alt: 'CMI Careband Recharts live telemetry & global SOS banner',
+    },
+    {
+      src: '/images/capstone/cmi-esp32-arch.svg',
+      alt: 'CMI Careband ESP32 FreeRTOS dual-core architecture & pinout',
     },
     {
       src: '/images/capstone/capstone-frontend-light.svg',
-      alt: 'Live frontend light mode analytics view',
-    },
-    {
-      src: '/images/capstone/capstone-architecture-visual.svg',
-      alt: 'System architecture and mobile responsive view',
+      alt: 'CMI Careband analytics & records view',
     },
   ],
   keyModules: [
@@ -349,31 +349,44 @@ export const LEADERSHIP_DATA: ExperienceItem[] = [
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'cmi-careband',
-    title: 'CMI CAREBAND',
+    title: 'CMI CAREBAND — HOSPITAL HMS & SMART TELEMETRY',
     category: 'Capstone',
     year: '2026',
-    statusBadge: 'CAPSTONE // IN PROGRESS',
-    role: 'CREATOR & DEVELOPER',
+    statusBadge: 'OPERATIONAL // IOT + HMS',
+    role: 'CREATOR & SYSTEM DEVELOPER',
     featured: true,
-    subtitle: 'Connected Care & Monitoring System (Full Capstone Docs Coming Soon)',
+    subtitle: 'ESP32 Wearable Telemetry + Node.js/Express + MySQL + React 19 Hospital Web Portal',
     summary:
-      'CMI Careband is a care-monitoring project built to deliver timely tracking, status alerts, and a responsive web interface. Full technical capstone documentation, hardware/software details, and live screenshots will be added in the next update.',
+      'CMI Careband is an integrated smart hospital management system (HMS) and IoT patient telemetry platform. It bridges ESP32 wearable smartwatches (MAX30102 @ 40Hz BPM/SpO2 + SSD1306 OLED) with a centralized React 19 dashboard and an instant-access mobile patient portal via dynamic ISO/IEC 18004 QR codes.',
     builtHighlights: [
-      'Designed the core CMI Careband concept and responsive frontend interface',
-      'Structured for real-time status visibility, alerts, and user-friendly dashboard workflows',
-      'Expand this card with your exact CMI Careband GitHub repo, live frontend link, and screenshots',
+      'Dual-core FreeRTOS ESP32 firmware: Core 0 handles Wi-Fi HTTP telemetry & SOS; Core 1 handles 40Hz MAX30102 polling & OLED UI',
+      'Dual-trigger Emergency SOS (2s Button 2 hold or 30s no-vitals alarm) linked to global React Web Audio siren banner with <4s 2-way resolve',
+      'Real-time Recharts 3.8 AreaChart BPM/SpO2 waveforms, 500mAh flash battery calibrator (126s/1%) + 2-way sync, and Mobile QR EHR + jsPDF export',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Connected System'],
+    stack: [
+      'React 19',
+      'Node.js / Express',
+      'MySQL',
+      'ESP32 / FreeRTOS',
+      'MAX30102',
+      'Recharts 3.8',
+      'ISO/IEC 18004 QR',
+    ],
     screenshots: [
       {
         src: '/images/projects/cmi-careband.svg',
-        alt: 'CMI Careband preview banner',
+        alt: 'CMI Careband system overview banner',
         caption: 'CMI Careband Overview',
       },
       {
-        src: '/images/capstone/capstone-frontend-dark.svg',
-        alt: 'CMI Careband dark dashboard concept',
-        caption: 'Live Frontend View',
+        src: '/images/capstone/cmi-telemetry.svg',
+        alt: 'CMI Careband Recharts live telemetry and EmergencySosBanner UI',
+        caption: 'Hospital Command & Recharts Telemetry',
+      },
+      {
+        src: '/images/capstone/cmi-esp32-arch.svg',
+        alt: 'CMI Careband Dual-Core ESP32 hardware pinout and gesture controls',
+        caption: 'ESP32 Hardware & Architecture',
       },
     ],
     repoUrl: 'https://github.com/lancedarreloanes',
@@ -464,230 +477,309 @@ export const PROJECTS_DATA: ProjectItem[] = [
 ];
 
 export const CAPSTONE_DATA: CapstoneData = {
-  title: 'CMI Careband — Capstone Documentation Hub',
-  codename: 'CAPSTONE_ARCHIVE_04',
+  title: 'CMI Careband — Hospital Management & Smart Telemetry System',
+  codename: 'CMI_CAREBAND // ARCHIVE_04',
   tagline:
-    'Structured technical documentation for your CMI Careband capstone — covering problem statement, what you do, what you built, live frontend screenshots, architecture, and verification.',
-  role: 'Capstone Lead / Full-Stack Developer',
+    'An integrated smart hospital management system (HMS) and IoT patient telemetry platform bridging dual-core ESP32 biosensor wearables with a React 19 dashboard, Express/MySQL API, and ISO/IEC 18004 QR mobile patient portal.',
+  role: 'System Architect · Full-Stack & IoT Developer',
   timeline: '2025 – 2026',
-  teamStructure: 'Ready for your capstone team & role breakdown',
-  status: 'READY_FOR_CAPSTONE_DETAILS',
+  teamStructure: 'End-to-End ESP32 Firmware + Node.js/MySQL Backend + React 19 Portal',
+  status: 'OPERATIONAL // CAPSTONE_READY',
   readyNotice:
-    'Capstone documentation structure is pre-built and ready. Whenever you are ready to add your full CMI Careband capstone details and screenshots, update CAPSTONE_DATA in src/data/portfolioData.ts or drop them in chat.',
+    'Populated with your CMI Careband architecture, hardware pinouts, API routes, and React 19 telemetry modules. Upload your live app photos via "Add Doc Pics" or add your separate final capstone anytime.',
   liveDemoUrl: 'https://github.com/lancedarreloanes',
   liveFrontendEmbedUrl: '',
   repoUrl: 'https://github.com/lancedarreloanes',
   visualGallery: [
     {
-      id: 'cmi-hero-visual',
-      title: 'CMI Careband — System & Capstone Banner',
+      id: 'cmi-telemetry-ui',
+      title: 'Hospital Command Dashboard & Recharts 3.8 Live Telemetry',
       category: 'Live Frontend',
       caption:
-        'Placeholder visual for CMI Careband. Use "Add Doc Pics" or replace files in public/images/capstone/ with your real frontend screenshots.',
-      imageUrl: '/images/projects/cmi-careband.svg',
-      alt: 'CMI Careband visual placeholder',
-      tags: ['CMI Careband', 'Capstone', 'Frontend'],
+        'Displays LiveTelemetryChart.jsx dual-axis AreaChart waveforms (BPM ruby red, SpO2 electric cyan), global EmergencySosBanner.jsx with Web Audio API siren, and 1-click SOS resolution.',
+      imageUrl: '/images/capstone/cmi-telemetry.svg',
+      alt: 'CMI Careband React 19 dashboard and Recharts telemetry view',
+      tags: ['React 19', 'Recharts 3.8', 'Web Audio SOS'],
     },
     {
-      id: 'live-dark-console',
-      title: 'Live Frontend — Dark Operations View (Template)',
+      id: 'cmi-hero-visual',
+      title: 'CMI Careband — Wearable Telemetry & Portal Flow',
       category: 'Live Frontend',
       caption:
-        'Sample dark-mode dashboard layout showing how live frontend screenshots and telemetry cards display inside your documentation.',
-      imageUrl: '/images/capstone/capstone-frontend-dark.svg',
-      alt: 'Dark mode live frontend sample screenshot',
-      tags: ['React', 'Dark UI', 'Live Telemetry'],
+        'Connects 40Hz MAX30102 BPM/SpO2 sampling on ESP32 to PUT /api/watches/:id/vitals, MySQL history tables, and /watch/:qrCode mobile EHR with jsPDF export.',
+      imageUrl: '/images/projects/cmi-careband.svg',
+      alt: 'CMI Careband end-to-end overview',
+      tags: ['ESP32', 'Express + MySQL', 'ISO/IEC 18004 QR'],
+    },
+    {
+      id: 'cmi-esp32-arch',
+      title: 'Dual-Core ESP32 FreeRTOS Architecture & GPIO Wiring',
+      category: 'Architecture & Mobile',
+      caption:
+        'Core 0 handles Wi-Fi HTTP sync & SOS dispatch; Core 1 drives SSD1306 OLED & MAX30102 over I2C (GPIO 21/22), with GPIO 26 Deep Sleep and GPIO 27 multi-gesture control.',
+      imageUrl: '/images/capstone/cmi-esp32-arch.svg',
+      alt: 'CMI Careband ESP32 FreeRTOS dual-core architecture and wiring guide',
+      tags: ['FreeRTOS Dual-Core', 'GPIO 21/22/26/27', '500mAh Calibrated'],
     },
     {
       id: 'live-light-console',
-      title: 'Live Frontend — Light Analytics View (Template)',
+      title: 'Clinical Records & Mobile Portal Overview (/watch/:qrCode)',
       category: 'Light / Field UI',
       caption:
-        'Sample light-mode view demonstrating high-contrast field views and audit logs.',
+        'Mobile electronic patient portal accessible via watch QR scan — showing demographics, live vitals, appointments, itemized invoices, clinical notes, and PDF export.',
       imageUrl: '/images/capstone/capstone-frontend-light.svg',
-      alt: 'Light mode analytics sample screenshot',
-      tags: ['Light Mode', 'Analytics', 'Logs'],
-    },
-    {
-      id: 'arch-mobile-view',
-      title: 'System Architecture & Mobile Companion (Template)',
-      category: 'Architecture & Mobile',
-      caption:
-        'Sample 4-tier architecture and mobile companion view ready to be customized with your capstone diagram.',
-      imageUrl: '/images/capstone/capstone-architecture-visual.svg',
-      alt: 'System architecture and mobile view template',
-      tags: ['Architecture', 'Mobile View'],
+      alt: 'CMI Careband patient clinical records and billing overview',
+      tags: ['WatchLanding.jsx', 'jsPDF + autoTable', 'EHR Portal'],
     },
   ],
   overview: {
     problemStatement:
-      'Describe the real-world problem your CMI Careband capstone addresses (who faces it, why current workflows fall short, and what risk or delay it solves).',
+      'Hospital staff need continuous, reliable visibility into inpatient vitals (Heart Rate and SpO2) and instant emergency alerting without manual charting delays or locked vendor ecosystems.',
     solutionApproach:
-      'Summarize how CMI Careband solves the problem end-to-end — combining the wearable/care interface, live frontend web app, alerts, and data persistence.',
+      'Built CMI Careband: an ESP32 + MAX30102 wearable that streams vitals every 4 seconds over Wi-Fi to a Node.js/Express + MySQL backend, renders dual-axis Recharts waveforms in React 19, triggers a global audio-visual SOS banner, and generates dynamic on-watch ISO/IEC 18004 QR codes for instant mobile EHR access.',
     targetUsers: [
-      'Primary Caregivers & Family Members monitoring status',
-      'Clinical / Facility Staff responding to care alerts',
-      'Administrators reviewing logs & device readiness',
+      'Hospital Nurses & Staff monitoring Watches.jsx & global EmergencySosBanner',
+      'Attending Physicians reviewing PatientRecord.jsx vitals & medical notes',
+      'Patients & Caregivers scanning the OLED QR code to view /watch/:qrCode',
     ],
     metrics: [
-      { label: 'Capstone Project', value: 'CMI Careband', detail: 'Featured flagship build' },
-      { label: 'Frontend Stack', value: 'React + Vite', detail: 'Dark & light mode ready' },
-      { label: 'Documentation', value: '7 Chapters', detail: 'Ready for your live specs' },
-      { label: 'Status', value: 'Add Later', detail: 'Edit CAPSTONE_DATA anytime' },
+      { label: 'Biosensor Rate', value: '40 Hz', detail: 'MAX30102 BPM & SpO2 on Core 1' },
+      { label: 'Firmware Design', value: 'Dual-Core', detail: 'FreeRTOS Core 0 Net / Core 1 UI' },
+      { label: 'Battery Calib', value: '126s / 1%', detail: '500mAh flash-persisted curve' },
+      { label: '2-Way Sync', value: '< 4 sec', detail: 'SOS resolve & 100% battery reset' },
     ],
   },
   whatIDo: {
     intro:
-      'Outline your exact responsibilities across the capstone — from UI/UX design and React frontend engineering to backend APIs, device integration, and testing.',
+      'Architected and built CMI Careband across hardware firmware, network communication, relational database persistence, and the React 19 web portal.',
     responsibilities: [
       {
-        area: 'Frontend Engineering & Live Dashboard',
+        area: 'ESP32 Firmware, FreeRTOS & Hardware Wiring',
         ownershipPercent: 90,
         summary:
-          'Built the responsive React user interface, state updates, theme switcher, and visual monitoring views.',
-        artifacts: ['React UI Components', 'Responsive Layout', 'Live Status Views'],
+          'Split networking (Core 0) and I2C sensor/OLED loops (Core 1) in sketch_sep14a.ino, added richard_qrcode ISO/IEC 18004 rendering, 500mAh Preferences.h battery calibration, brownout stability (WIFI_POWER_11dBm), and GPIO 26/27 gestures.',
+        artifacts: ['sketch_sep14a.ino', 'richard_qrcode.c/.h', 'GPIO 21/22/26/27 Wiring'],
       },
       {
-        area: 'System Integration & API Workflows',
-        ownershipPercent: 80,
+        area: 'Node.js / Express API & MySQL Schema',
+        ownershipPercent: 90,
         summary:
-          'Connected frontend views with backend endpoints, authentication, and real-time data flows.',
-        artifacts: ['API Integration', 'Data Validation', 'Alert Logic'],
+          'Implemented REST routes for vitals ingestion (PUT /api/watches/:id/vitals), SOS triggers (POST /api/watches/:id/sos), 2-way battery resets, and public mobile EHR lookup backed by MySQL tables.',
+        artifacts: ['watches.js / patients.js', 'MySQL Pool (db.js)', 'appointments & invoices'],
       },
       {
-        area: 'Testing & Deployment Documentation',
-        ownershipPercent: 85,
+        area: 'React 19 Hospital Dashboard & Mobile Portal',
+        ownershipPercent: 95,
         summary:
-          'Prepared deployment configs, test verification checklists, and technical capstone documentation.',
-        artifacts: ['Vercel Deployment', 'Test Checklist', 'Architecture Docs'],
+          'Built EmergencySosBanner.jsx (Web Audio API siren + 1-click resolve), LiveTelemetryChart.jsx (Recharts 3.8 AreaChart), Watches.jsx, PatientRecord.jsx, and WatchLanding.jsx with jsPDF clinical exports.',
+        artifacts: ['LiveTelemetryChart.jsx', 'EmergencySosBanner.jsx', 'WatchLanding.jsx + jsPDF'],
       },
     ],
   },
   whatIBuilt: {
     intro:
-      'List each major module you built for CMI Careband as you finalize your capstone writeup.',
+      'Every major subsystem delivered inside the CMI Careband Hospital Management & Smart Telemetry System.',
     modules: [
       {
-        id: 'careband-ui',
-        name: 'CMI Careband Web Monitoring Frontend',
-        category: 'Frontend',
-        status: 'Pending Capstone Input',
+        id: 'esp32-wearable',
+        name: 'Smart Wearable Telemetry (ESP32 + MAX30102 + SSD1306)',
+        category: 'Hardware / IoT',
+        status: 'Shipped',
         summary:
-          'Live frontend console displaying user/device status, alerts, and historical activity.',
+          '40Hz optical BPM & SpO2 biosensing with auto-cycling 10s Vitals/QR OLED display, brownout protection, WIFI_POWER_11dBm stability, and 500mAh flash-persisted discharge calibration.',
         keyDetails: [
-          'Add your exact features, screenshots, and live URL when ready',
-          'Supports dark and light theme modes cleanly',
+          'Core 0 runs background Wi-Fi HTTP sync; Core 1 handles I2C OLED & MAX30102 polling without bus lockups',
+          'Button 1 (GPIO 26) triggers Deep Sleep / Wakeup; Button 2 (GPIO 27) handles Mode toggle, 2s SOS hold, and 3-click battery reset',
+          'Generates dynamic ISO/IEC 18004 patient QR codes on-device via richard_qrcode.c/.h',
         ],
-        stack: ['React', 'TypeScript', 'Tailwind CSS'],
+        stack: ['ESP32', 'FreeRTOS', 'MAX30102', 'SSD1306 OLED', 'Preferences.h'],
       },
       {
-        id: 'careband-backend',
-        name: 'Alert & Telemetry Sync Service',
-        category: 'Backend',
-        status: 'Pending Capstone Input',
+        id: 'dual-sos',
+        name: 'Dual-Trigger Emergency SOS & Web Audio Siren',
+        category: 'Security',
+        status: 'Verified',
         summary:
-          'Handles incoming status events, validation, and storage for caregiver visibility.',
+          'Activates SOS via a 2-second hardware hold countdown or automatic 30-second no-vitals detection, flashing an inverted OLED strobe and raising a global hospital alert.',
         keyDetails: [
-          'Update with your actual backend runtime, database, and endpoints',
+          'EmergencySosBanner.jsx displays patient, watch ID, BPM, SpO2, and timestamp across all admin routes',
+          'Synthesizes medical alert siren via Web Audio API with sound/mute toggle',
+          '2-way resolution: Button 2 cancels on-watch, or "Resolve SOS" clears the watch over Wi-Fi within 4 seconds',
         ],
-        stack: ['API / Backend', 'Database'],
+        stack: ['Web Audio API', 'POST /api/watches/:id/sos', 'OLED Strobe'],
+      },
+      {
+        id: 'recharts-telemetry',
+        name: 'Real-Time Vitals Telemetry Graphs (Recharts 3.8)',
+        category: 'Frontend',
+        status: 'Shipped',
+        summary:
+          'LiveTelemetryChart.jsx renders dual-axis AreaChart waveforms with Ruby Red BPM and Electric Cyan SpO2 gradients plus filter controls and clinical averages.',
+        keyDetails: [
+          'Supports All Vitals, Heart Rate Only, and SpO2 Only view modes with Average, Peak, and Min metrics',
+          'Embedded in Watches.jsx modal, PatientRecord.jsx inpatient monitor, and WatchLanding.jsx public portal',
+        ],
+        stack: ['React 19', 'Recharts 3.8', 'AreaChart'],
+      },
+      {
+        id: 'battery-sync',
+        name: '2-Way Battery Calibration & Synchronization',
+        category: 'Backend',
+        status: 'Verified',
+        summary:
+          'Software-calibrated 500mAh curve (126s per 1% drop) saved to flash memory with instant two-way sync between watch hardware and hospital staff controls.',
+        keyDetails: [
+          'Clicking "Mark 100%" dispatches reset_battery: 100 on the next 4-second telemetry cycle',
+          '3 quick clicks on Button 2 resets the watch directly to 100% with OLED confirmation',
+        ],
+        stack: ['POST /api/watches/:id/reset-battery', 'Preferences.h', 'Node.js'],
+      },
+      {
+        id: 'mobile-qr-portal',
+        name: 'Mobile Electronic Patient Portal (/watch/:qrCode)',
+        category: 'Frontend',
+        status: 'Shipped',
+        summary:
+          'QR-scanned mobile EHR delivering demographics, live vitals, appointments, itemized invoices, clinical records, and official jsPDF + autoTable PDF downloads.',
+        keyDetails: [
+          'Dynamic LAN IP detection via config.js for seamless phone access over hospital Wi-Fi',
+          'Served by /public/watch/:qrCode backed by MySQL patients, medical_records, appointments & invoices tables',
+        ],
+        stack: ['React 19', 'jsPDF', 'autoTable', 'MySQL'],
       },
     ],
   },
   architecture: {
     intro:
-      'Click any tier below to inspect the planned architecture template — customize each node to match CMI Careband.',
+      'Click any tier in the CMI Careband system pipeline to inspect its exact hardware pins, REST endpoints, MySQL tables, and React components.',
     nodes: [
       {
-        id: 'client',
-        layer: '01 // CLIENT TIER',
-        title: 'React Web Dashboard',
-        subtitle: 'Vite + TypeScript + Tailwind',
-        tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-        responsibilities: [
-          'Renders live care status, alerts, and responsive dashboard views',
-          'Provides dark and light mode support across desktop and mobile',
-        ],
-        dataFlow: 'Consumes REST / real-time endpoints from the API tier.',
-      },
-      {
-        id: 'gateway',
-        layer: '02 // API & AUTH',
-        title: 'Backend Service & Access Guards',
-        subtitle: 'Validation + Auth',
-        tech: ['API Layer', 'Auth', 'Validation'],
-        responsibilities: [
-          'Authenticates caregivers and administrators',
-          'Validates incoming careband payloads and routes alerts',
-        ],
-        dataFlow: 'Processes requests and persists state to the data tier.',
-      },
-      {
         id: 'device',
-        layer: '03 // HARDWARE / SENSOR',
-        title: 'CMI Careband Device / Input',
-        subtitle: 'Wearable / Telemetry Source',
-        tech: ['Careband Module', 'Telemetry'],
+        layer: '01 // ESP32 SMARTWATCH',
+        title: 'Dual-Core FreeRTOS Wearable',
+        subtitle: 'MAX30102 + SSD1306 OLED',
+        tech: ['ESP32', 'FreeRTOS', 'MAX30102 (40Hz)', 'SSD1306', 'richard_qrcode'],
         responsibilities: [
-          'Captures core signals / safety events and transmits updates',
-          'Update this node with your exact microcontroller/sensors when ready',
+          'Core 1 polls MAX30102 over I2C (GPIO 21 SDA / GPIO 22 SCL) and renders vitals/QR/SOS strobe on OLED',
+          'Core 0 manages Wi-Fi (WIFI_POWER_11dBm) HTTP vitals sync and emergency SOS dispatch',
+          'GPIO 26 Deep Sleep / Wakeup & GPIO 27 multi-gesture control + 500mAh Preferences.h battery state',
         ],
-        dataFlow: 'Sends periodic status packets & emergency triggers to the backend.',
+        dataFlow: 'Sends Wi-Fi HTTP JSON payloads every 4s to the Express backend and receives reset/SOS ack flags.',
       },
       {
-        id: 'data',
-        layer: '04 // DATA TIER',
-        title: 'Database & Alert History',
-        subtitle: 'Persistent Storage',
-        tech: ['Database', 'Event Logs'],
+        id: 'backend',
+        layer: '02 // EXPRESS BACKEND',
+        title: 'Node.js + Express REST API',
+        subtitle: 'Telemetry, SOS & EHR Broker',
+        tech: ['Node.js', 'Express', 'watches.js', 'patients.js', 'invoices.js'],
         responsibilities: [
-          'Stores user profiles, careband pairings, and timestamped logs',
-          'Enables fast status lookup and historical reporting',
+          'Ingests live vitals via PUT /api/watches/:id/vitals and records history',
+          'Handles SOS triggers (POST /api/watches/:id/sos) and 2-way battery reset (POST /api/watches/:id/reset-battery)',
+          'Serves mobile EHR data via /public/watch/:qrCode plus appointments, medical records, and invoices',
         ],
-        dataFlow: 'Maintains durable records for caregiver dashboards and capstone defense.',
+        dataFlow: 'Validates hardware/web requests and queries the MySQL connection pool (db.js).',
+      },
+      {
+        id: 'database',
+        layer: '03 // MYSQL DATABASE',
+        title: 'HMS Relational Persistence',
+        subtitle: 'Telemetry + Clinical Records',
+        tech: ['MySQL', 'watches', 'watch_vitals_history', 'patients', 'invoices'],
+        responsibilities: [
+          'Stores watch assignments, live BPM/SpO2, battery level, and active SOS state in watches & watch_vitals_history',
+          'Persists patient demographics, medical_records, appointments, and itemized billing invoices',
+        ],
+        dataFlow: 'Provides low-latency reads for both live hospital monitoring and QR-scanned patient portals.',
+      },
+      {
+        id: 'frontend',
+        layer: '04 // REACT 19 PORTAL',
+        title: 'Hospital Admin & Mobile QR UI',
+        subtitle: 'Recharts 3.8 + Web Audio + jsPDF',
+        tech: ['React 19', 'Recharts 3.8', 'Web Audio API', 'jsPDF', 'config.js'],
+        responsibilities: [
+          'Renders global EmergencySosBanner.jsx siren alert across Dashboard.jsx, Watches.jsx, and PatientRecord.jsx',
+          'Plots dual-axis AreaChart BPM & SpO2 waveforms inside LiveTelemetryChart.jsx',
+          'Serves /watch/:qrCode (WatchLanding.jsx) with dynamic LAN IP support and 1-tap clinical PDF compilation',
+        ],
+        dataFlow: 'Polls live telemetry & SOS state and pushes 1-click Resolve SOS / Mark 100% commands back to ESP32.',
       },
     ],
-    codeSnippetTitle: 'src/data/portfolioData.ts — Update CAPSTONE_DATA when ready',
-    codeSnippet: `// Replace CAPSTONE_DATA sections with your CMI Careband code & API snippets:
-export const CAPSTONE_STATUS = {
-  project: 'CMI Careband',
-  owner: 'Lance Darrel Haber',
-  readyToCustomize: true,
-};`,
+    codeSnippetTitle: 'CAREBAND/backend/routes/watches.js — Core Endpoints & Hardware Flow',
+    codeSnippet: `// CMI Careband Watch Telemetry, Emergency SOS & 2-Way Battery Sync API
+PUT  /api/watches/:id/vitals         // Core 0 Wi-Fi sync: BPM, SpO2, battery %
+POST /api/watches/:id/sos            // Triggered by 2s Button 2 hold or 30s no-vitals
+POST /api/watches/:id/reset-battery  // 1-click dashboard reset_battery: 100 (<4s sync)
+GET  /public/watch/:qrCode           // Mobile Patient Portal (EHR, Bills, Schedules)`,
   },
   challenges: [
     {
-      title: 'Add Your Key Capstone Engineering Challenge Here',
-      problem: 'Describe a real technical bottleneck you encountered while building CMI Careband.',
-      solution: 'Explain the engineering fix or architectural decision you implemented.',
-      outcome: 'State the measurable result or improvement after the fix.',
+      title: 'Preventing I2C Sensor Lockups & UI Stalls During Wi-Fi Sync',
+      problem:
+        'Polling the MAX30102 biosensor at 40Hz and updating the SSD1306 OLED on the same loop as blocking Wi-Fi HTTP requests risked UI freezes and I2C lockups.',
+      solution:
+        'Implemented a Dual-Core FreeRTOS split in sketch_sep14a.ino: Core 0 exclusively runs Wi-Fi transmission and SOS dispatch, while Core 1 exclusively handles OLED rendering and high-frequency MAX30102 polling.',
+      outcome:
+        'Smooth, uninterrupted 40Hz vitals sampling and responsive button/OLED interaction alongside background HTTP sync.',
+    },
+    {
+      title: 'Eliminating Battery Voltage Sags & Brownouts on ESP32',
+      problem:
+        'Peak Wi-Fi transmit bursts on a 500mAh LiPo battery can trigger ESP32 brownout resets and lose battery percentage state on restart.',
+      solution:
+        'Disabled the startup brownout detector (WRITE_PERI_REG), capped Wi-Fi TX power to WIFI_POWER_11dBm with sleep disabled, calibrated a 126s/1% discharge curve, and persisted charge state in flash via Preferences.h.',
+      outcome:
+        'Reliable wireless telemetry without unexpected brownout reboots, plus instant 2-way reset via 3 clicks or the web dashboard.',
+    },
+    {
+      title: 'Detecting Unattended Detachment or Critical No-Vitals Events',
+      problem:
+        'A patient removing the band or losing pulse needs immediate nurse attention even if they cannot press the SOS hold button.',
+      solution:
+        'Added an automatic 30-second no-vitals countdown on the watch (1s/30s -> 30s/30s) that flashes an inverted OLED emergency strobe and activates EmergencySosBanner.jsx with a synthesized Web Audio API siren.',
+      outcome:
+        'Guarantees hospital-wide visibility with <4-second 2-way resolution from either the watch button or dashboard.',
     },
   ],
   buildLog: [
     {
       phase: 'PHASE 01',
-      timeframe: 'Planning',
-      title: 'CMI Careband Concept & System Design',
-      highlights: ['Add your proposal, planning, and design milestones here'],
+      timeframe: 'Hardware & Firmware',
+      title: 'ESP32 Wearable Wiring & Dual-Core FreeRTOS Sketch',
+      highlights: [
+        'Wired MAX30102 + SSD1306 OLED (GPIO 21/22), TP4056 500mAh LiPo, and GPIO 26/27 buttons',
+        'Integrated richard_qrcode ISO/IEC 18004 QR generator, Preferences.h calibration & dual-trigger SOS',
+      ],
     },
     {
       phase: 'PHASE 02',
-      timeframe: 'Development',
-      title: 'Core Build & Frontend Implementation',
-      highlights: ['Add your coding sprints and integration milestones here'],
+      timeframe: 'Backend & MySQL',
+      title: 'Express REST API & Hospital Relational Database',
+      highlights: [
+        'Built watches, patients, appointments, invoices, and medical routes with MySQL connection pool',
+        'Implemented 4-second 2-way command dispatch for Resolve SOS and Battery Reset',
+      ],
     },
     {
       phase: 'PHASE 03',
-      timeframe: 'Defense & Deploy',
-      title: 'Testing, Documentation & Live Showcase',
-      highlights: ['Add your final testing results and live deployment link here'],
+      timeframe: 'Frontend & Portal',
+      title: 'React 19 Command Dashboard, Recharts & Mobile QR Portal',
+      highlights: [
+        'Built LiveTelemetryChart.jsx, global Web Audio EmergencySosBanner.jsx, and jsPDF clinical exports',
+        'Added dynamic LAN IP detection in config.js so smartphones can scan /watch/:qrCode directly',
+      ],
     },
   ],
   verificationSummary: [
     {
-      suiteName: 'Portfolio & Capstone Docs UI Build',
-      result: 'READY',
-      notes: 'Add your CMI Careband test results & defense benchmarks here later.',
+      suiteName: 'Wearable Telemetry & SOS Loop (ESP32 Core 0 / Core 1)',
+      result: 'OPERATIONAL',
+      notes: '40Hz MAX30102 sampling, 2s SOS hold, 30s no-vitals alarm & <4s 2-way dashboard sync.',
+    },
+    {
+      suiteName: 'Hospital Web Portal (React 19 + Recharts 3.8)',
+      result: 'OPERATIONAL',
+      notes: 'Dashboard, Watches, PatientRecord, WatchLanding (/watch/:qrCode) & jsPDF export verified.',
     },
   ],
 };

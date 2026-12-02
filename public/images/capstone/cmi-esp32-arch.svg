@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="espBg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070709" />
+      <stop offset="100%" stop-color="#14090D" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#espBg)" />
+  <text x="68" y="80" fill="#EF4444" font-family="monospace" font-size="13" font-weight="700">CMI CAREBAND // DUAL-CORE ESP32 &amp; SYSTEM ARCHITECTURE</text>
+  <text x="68" y="114" fill="#FAFAFA" font-family="sans-serif" font-size="28" font-weight="800">Hardware Wiring, FreeRTOS Tasks &amp; MySQL Data Pipeline</text>
+
+  <!-- Left Architecture Flow -->
+  <rect x="68" y="152" width="664" height="534" rx="12" fill="#0B0B0F" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" />
+  <text x="98" y="190" fill="#A1A1AA" font-family="monospace" font-size="12">END-TO-END TELEMETRY &amp; SOS ARCHITECTURE</text>
+
+  <rect x="98" y="216" width="280" height="118" rx="8" fill="#111117" stroke="#EF4444" stroke-opacity="0.65" />
+  <text x="118" y="244" fill="#F87171" font-family="monospace" font-size="11" font-weight="700">01 // ESP32 SMARTWATCH</text>
+  <text x="118" y="270" fill="#FAFAFA" font-family="sans-serif" font-size="15" font-weight="700">Core 0: Wi-Fi HTTP &amp; SOS</text>
+  <text x="118" y="294" fill="#FAFAFA" font-family="sans-serif" font-size="15" font-weight="700">Core 1: MAX30102 + OLED</text>
+  <text x="118" y="318" fill="#A1A1AA" font-family="monospace" font-size="11">Preferences.h · richard_qrcode</text>
+
+  <rect x="422" y="216" width="280" height="118" rx="8" fill="#111117" stroke="#FFFFFF" stroke-opacity="0.28" />
+  <text x="442" y="244" fill="#FCA5A5" font-family="monospace" font-size="11" font-weight="700">02 // NODE.JS + EXPRESS</text>
+  <text x="442" y="270" fill="#FAFAFA" font-family="sans-serif" font-size="15" font-weight="700">REST API &amp; SOS Broker</text>
+  <text x="442" y="294" fill="#A1A1AA" font-family="monospace" font-size="11">/api/watches/:id/vitals|sos</text>
+  <text x="442" y="318" fill="#A1A1AA" font-family="monospace" font-size="11">/public/watch/:qrCode</text>
+
+  <line x1="378" y1="275" x2="422" y2="275" stroke="#EF4444" stroke-width="2.5" />
+
+  <rect x="422" y="384" width="280" height="118" rx="8" fill="#111117" stroke="#FFFFFF" stroke-opacity="0.28" />
+  <text x="442" y="412" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700">03 // MYSQL DATABASE</text>
+  <text x="442" y="438" fill="#FAFAFA" font-family="sans-serif" font-size="15" font-weight="700">HMS Relational Tables</text>
+  <text x="442" y="462" fill="#A1A1AA" font-family="monospace" font-size="11">watches · watch_vitals_history</text>
+  <text x="442" y="486" fill="#A1A1AA" font-family="monospace" font-size="11">patients · medical · invoices</text>
+
+  <line x1="562" y1="334" x2="562" y2="384" stroke="#EF4444" stroke-width="2.5" />
+
+  <rect x="98" y="384" width="280" height="118" rx="8" fill="#111117" stroke="#EF4444" stroke-opacity="0.65" />
+  <text x="118" y="412" fill="#F87171" font-family="monospace" font-size="11" font-weight="700">04 // REACT 19 PORTAL</text>
+  <text x="118" y="438" fill="#FAFAFA" font-family="sans-serif" font-size="15" font-weight="700">Hospital Admin + QR View</text>
+  <text x="118" y="462" fill="#A1A1AA" font-family="monospace" font-size="11">Recharts 3.8 · Web Audio API</text>
+  <text x="118" y="486" fill="#A1A1AA" font-family="monospace" font-size="11">jsPDF + autoTable Exports</text>
+
+  <line x1="422" y1="443" x2="378" y2="443" stroke="#38BDF8" stroke-width="2.5" />
+
+  <!-- Pinout Summary Box -->
+  <rect x="98" y="534" width="604" height="122" rx="8" fill="#070709" stroke="#EF4444" stroke-opacity="0.35" />
+  <text x="120" y="564" fill="#EF4444" font-family="monospace" font-size="11" font-weight="700">ESP32 HARDWARE PINOUT &amp; POWER STABILITY</text>
+  <text x="120" y="592" fill="#E4E4E7" font-family="monospace" font-size="12">GPIO 21 (SDA) &amp; GPIO 22 (SCL) -> SSD1306 OLED + MAX30102 (3.3V)</text>
+  <text x="120" y="616" fill="#E4E4E7" font-family="monospace" font-size="12">GPIO 26 (BTN_POWER Deep Sleep) · GPIO 27 (BTN_MODE / 2s SOS / 3-Click 100%)</text>
+  <text x="120" y="640" fill="#A1A1AA" font-family="monospace" font-size="11">TP4056 -> 3.7V LiPo (500mAh) · WIFI_POWER_11dBm · Brownout Disabled</text>
+
+  <!-- Right OLED Smartwatch Card -->
+  <rect x="780" y="152" width="352" height="534" rx="28" fill="#121218" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="3" />
+  <rect x="810" y="196" width="292" height="220" rx="12" fill="#050507" stroke="#EF4444" stroke-opacity="0.6" stroke-width="2" />
+  <text x="830" y="226" fill="#EF4444" font-family="monospace" font-size="11" font-weight="700">SSD1306 OLED (AUTO-CYCLE 10s)</text>
+  <text x="830" y="274" fill="#FAFAFA" font-family="monospace" font-size="28" font-weight="800">BPM: 78</text>
+  <text x="830" y="314" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="700">SpO2: 98%</text>
+  <text x="830" y="352" fill="#34D399" font-family="monospace" font-size="13">BAT: 96% [CAL]</text>
+  <text x="830" y="388" fill="#FCA5A5" font-family="monospace" font-size="11">HOLD BTN2 (2s) FOR SOS</text>
+
+  <!-- Physical Gestures -->
+  <rect x="810" y="438" width="292" height="218" rx="12" fill="#08080C" stroke="#FFFFFF" stroke-opacity="0.15" />
+  <text x="830" y="468" fill="#EF4444" font-family="monospace" font-size="11" font-weight="700">WATCH GESTURE CONTROLS</text>
+  <text x="830" y="498" fill="#E4E4E7" font-family="monospace" font-size="11">BTN1 Click: Deep Sleep / Wake</text>
+  <text x="830" y="524" fill="#E4E4E7" font-family="monospace" font-size="11">BTN2 Click: Vitals &lt;-&gt; QR Code</text>
+  <text x="830" y="550" fill="#FCA5A5" font-family="monospace" font-size="11">BTN2 Hold 2s: Trigger SOS</text>
+  <text x="830" y="576" fill="#67E8F9" font-family="monospace" font-size="11">BTN2 x3 Click: Reset 100% Bat</text>
+  <text x="830" y="602" fill="#A1A1AA" font-family="monospace" font-size="11">No Vitals 30s: Auto SOS Strobe</text>
+  <text x="830" y="632" fill="#34D399" font-family="monospace" font-size="10">ISO/IEC 18004 QR On-Device</text>
+</svg>
