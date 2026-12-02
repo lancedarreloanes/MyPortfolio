@@ -259,8 +259,8 @@ export const PROFILE_DATA: ProfileData = {
   socials: {
     github: 'https://github.com/lancedarreloanes',
     githubHandle: 'github.com/lancedarreloanes',
-    linkedin: '',
-    linkedinHandle: '',
+    linkedin: 'https://www.linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
+    linkedinHandle: 'linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
     email: 'lancedarreloanes27@gmail.com',
     resumeUrl: '#capstone-docs',
   },
