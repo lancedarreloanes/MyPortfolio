@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
 import { Camera, RotateCcw, Upload } from 'lucide-react';
-import { MangekyoCrest } from './AkatsukiMotifs';
 
 interface HoverPortraitProps {
   defaultPrimarySrc: string;
   defaultHoverSrc: string;
   altPrimary: string;
   altHover: string;
-  idleBadge: string;
-  hoverBadge: string;
 }
 
 export function HoverPortrait({
@@ -16,8 +13,6 @@ export function HoverPortrait({
   defaultHoverSrc,
   altPrimary,
   altHover,
-  idleBadge,
-  hoverBadge,
 }: HoverPortraitProps) {
   const [isActive, setIsActive] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -129,43 +124,13 @@ export function HoverPortrait({
           } ${isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'}`}
         />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
-        />
-
-        {/* Top-left editorial badge */}
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-xs">
-          <span
-            className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-              isActive ? 'bg-red-500 shadow-[0_0_8px_#ef4444]' : 'bg-zinc-300'
-            }`}
-          />
-          <span>{isActive ? hoverBadge : idleBadge}</span>
-        </div>
-
         {/* Subtle Sharingan crimson glint flare on hover */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-red-600/30 blur-2xl transition-opacity duration-500 ${
+          className={`pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-red-600/25 blur-2xl transition-opacity duration-500 ${
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
-
-        {/* Bottom bar */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between font-mono text-[10px] text-white/90">
-          <span className="flex items-center gap-1.5 border border-white/20 bg-black/75 px-2 py-0.5">
-            <MangekyoCrest
-              className={`h-3.5 w-3.5 text-red-500 transition-transform duration-700 ${
-                isActive ? 'rotate-180' : 'rotate-0'
-              }`}
-            />
-            {isActive ? 'FRAME_02/02' : 'FRAME_01/02'}
-          </span>
-          <span className="border border-red-500/45 bg-black/75 px-2 py-0.5 text-red-300">
-            HOVER / TAP
-          </span>
-        </div>
       </div>
 
       <div className="mt-2.5 flex items-center justify-between">

@@ -44,8 +44,6 @@ export function AboutSection() {
             defaultHoverSrc={PROFILE_DATA.portraitHover}
             altPrimary={PROFILE_DATA.portraitAltPrimary}
             altHover={PROFILE_DATA.portraitAltHover}
-            idleBadge={PROFILE_DATA.portraitBadgeIdle}
-            hoverBadge={PROFILE_DATA.portraitBadgeHover}
           />
         </div>
 
