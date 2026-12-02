@@ -79,7 +79,7 @@ export interface ExperienceItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Capstone' | 'Full-Stack' | 'Frontend' | 'Systems';
+  category: 'Capstone' | 'Web Apps' | 'Frontend' | 'Systems';
   year: string;
   statusBadge?: string;
   role: string;
@@ -213,12 +213,12 @@ export interface TechnicalSkillDetail {
 
 export const PROFILE_DATA: ProfileData = {
   sidebarBrand: 'LANCE_HABER',
-  sidebarSubtitle: 'BSIT STUDENT // ASPIRING NETWORK ENGINEER',
+  sidebarSubtitle: 'BSIT STUDENT // NETWORK ENGR & DATA ANALYST',
   firstName: 'LANCE DARREL',
   badgeText: '[CLASSIFIED]',
   revealedLastName: 'HABER',
   fullName: 'Lance Darrel Haber',
-  targetRole: 'Aspiring Network Engineer & Full-Stack Builder',
+  targetRole: 'Aspiring Network Engineer & Data Analyst',
   location: 'Pampanga, Philippines',
   statusLine: 'STATUS: ONLINE // PH_NODE_01',
   affiliations: [
@@ -228,7 +228,7 @@ export const PROFILE_DATA: ProfileData = {
     { label: 'QuickFill Web Application', tag: 'DEPLOYED' },
   ],
   professionalSummary:
-    'Information Technology student at Pampanga State University aspiring to become a Network Engineer. Combining foundational computer networking, systems troubleshooting, and modern React web development to build practical projects like CMI Careband and QuickFill.',
+    'Information Technology student at Pampanga State University aspiring to become a Network Engineer and Data Analyst. Focused on network infrastructure, SQL data analysis, and live telemetry dashboards—demonstrated in projects like CMI Careband (IoT vitals, MySQL analytics & executive reporting) and QuickFill.',
   portraitPrimary: '/images/avatar-primary.jpg',
   portraitHover: '/images/avatar-hover.jpg',
   portraitAltPrimary: 'Lance Darrel Haber primary portrait',
@@ -241,12 +241,12 @@ export const PROFILE_DATA: ProfileData = {
       items: ['TCP/IP', 'Routing & Switching', 'VLANs & Subnetting', 'DNS / DHCP', 'Wi-Fi / IoT Telemetry', 'Linux Basics'],
     },
     {
-      label: 'WEB & FULL-STACK DEV',
-      items: ['React 19', 'TypeScript', 'Node.js / Express', 'MySQL', 'Recharts', 'Tailwind CSS', 'Vite'],
+      label: 'DATA ANALYTICS & DATABASES',
+      items: ['SQL / MySQL', 'Data Visualization', 'Recharts', 'Telemetry Analytics', 'Excel / Reporting', 'jsPDF Reports'],
     },
     {
-      label: 'HARDWARE & DEPLOYMENT',
-      items: ['ESP32 / FreeRTOS', 'MAX30102 / OLED', 'Vercel', 'Git & GitHub', 'REST APIs'],
+      label: 'WEB & CONNECTED SYSTEMS',
+      items: ['React 19', 'TypeScript', 'Node.js / Express', 'ESP32 / FreeRTOS', 'Vercel', 'Git & GitHub'],
     },
   ],
   socials: {
@@ -266,8 +266,8 @@ export const EDUCATION_DATA: EducationData = {
   timeline: 'PRESENT',
   location: 'Pampanga, Philippines',
   highlights: [
-    'Pursuing a degree in Information Technology with a strong career focus on Network Engineering',
-    'Hands-on builder of full-stack web apps and connected systems including CMI Careband and QuickFill',
+    'Pursuing BS Information Technology with career focus in Network Engineering and Data Analytics',
+    'Built telemetry pipelines, MySQL tracking, and executive analytics dashboards in CMI Careband and QuickFill',
     'Update these bullets in src/data/portfolioData.ts with your year level, honors, and campus orgs',
   ],
   capstoneTeaserTitle: 'CMI Careband — Hospital Management & Smart Telemetry System',
@@ -294,9 +294,9 @@ export const EDUCATION_DATA: EducationData = {
   keyModules: [
     'Computer Networking',
     'Routing & Switching',
+    'Data Analytics & Visualization',
+    'Database Management (SQL)',
     'Information Assurance & Security',
-    'Web Development',
-    'Database Management',
     'Systems Administration',
   ],
 };
@@ -321,14 +321,14 @@ export const EVENTS_DATA: EventAchievementItem[] = [
 export const WORK_EXPERIENCE_DATA: ExperienceItem[] = [
   {
     id: 'work-1',
-    title: 'Full-Stack Web Developer (Projects & Freelance)',
-    organization: 'Independent Builds · Vercel & GitHub',
+    title: 'IT Systems, Telemetry & Data Analytics Projects',
+    organization: 'Independent Builds · Render, Vercel & GitHub',
     timeframe: '2024 – PRESENT',
     badge: 'ACTIVE',
     bullets: [
-      'Designed and shipped live React + Vite web applications including QuickFill (refilla-quickfill.vercel.app).',
-      'Engineered CMI Careband and full-stack software prototypes with responsive dark/light interfaces.',
-      'Replace or add your internships, OJT, or freelance roles inside WORK_EXPERIENCE_DATA.',
+      'Built CMI Careband telemetry pipelines, MySQL reporting schemas, and executive analytics charts (cmi-careband-hms.onrender.com).',
+      'Designed and deployed QuickFill (refilla-quickfill.vercel.app) using React and Vite on Vercel.',
+      'Replace or add your internships, OJT, or part-time roles inside WORK_EXPERIENCE_DATA.',
     ],
   },
 ];
@@ -431,7 +431,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'quickfill',
     title: 'QUICKFILL (REFILLA-QUICKFILL)',
-    category: 'Full-Stack',
+    category: 'Web Apps',
     year: '2026',
     statusBadge: 'LIVE // VERCEL',
     role: 'CREATOR & DEVELOPER',
@@ -517,7 +517,7 @@ export const CAPSTONE_DATA: CapstoneData = {
   codename: 'CMI_CAREBAND // ARCHIVE_04',
   tagline:
     'An integrated smart hospital management system (HMS) and IoT patient telemetry platform bridging dual-core ESP32 biosensor wearables with a React 19 dashboard, Express/MySQL API, and ISO/IEC 18004 QR mobile patient portal.',
-  role: 'System Architect · Full-Stack & IoT Developer',
+  role: 'System Architect · Telemetry, Data & IoT Systems',
   timeline: '2025 – 2026',
   teamStructure: 'End-to-End ESP32 Firmware + Node.js/MySQL Backend + React 19 Portal',
   status: 'LIVE // CMI-CAREBAND-HMS.ONRENDER.COM',
@@ -946,20 +946,20 @@ export const TECHNICAL_SKILLS_DETAIL: TechnicalSkillDetail[] = [
     groupTitle: 'NETWORKING & INFRASTRUCTURE (ASPIRING NETWORK ENGINEER)',
     rows: [
       { label: 'Core Networking', items: 'TCP/IP, IPv4/IPv6 Subnetting, VLANs, Routing & Switching Basics' },
-      { label: 'Services & Security', items: 'DNS, DHCP, Firewall Concepts, Network Diagnostics & Troubleshooting' },
+      { label: 'Services & Security', items: 'DNS, DHCP, Wi-Fi Telemetry, Network Diagnostics & Troubleshooting' },
     ],
   },
   {
-    groupTitle: 'FRONTEND & WEB SYSTEMS',
+    groupTitle: 'DATA ANALYTICS & DATABASES (ASPIRING DATA ANALYST)',
     rows: [
-      { label: 'Core Stack', items: 'React, TypeScript, JavaScript (ES2023+), HTML5, CSS3' },
-      { label: 'Styling & Build', items: 'Tailwind CSS, Vite, Responsive Design, Dark/Light Theme Systems' },
+      { label: 'SQL & Modeling', items: 'MySQL, Relational Schemas, Telemetry History & Clinical Aggregations' },
+      { label: 'Charts & Reporting', items: 'Recharts Dashboards, Revenue & Census Trends, jsPDF Reports, Excel' },
     ],
   },
   {
-    groupTitle: 'CLOUD, DEPLOYMENT & CONNECTED PROJECTS',
+    groupTitle: 'CONNECTED SYSTEMS & WEB DEPLOYMENT',
     rows: [
-      { label: 'Platforms & Data', items: 'Vercel, GitHub, Git CLI, MySQL / Databases, CMI Careband & QuickFill' },
+      { label: 'Platforms & Tools', items: 'React 19, TypeScript, Vite, Node.js/Express, ESP32, Vercel, GitHub' },
     ],
   },
 ];

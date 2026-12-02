@@ -46,8 +46,8 @@ export function ContactFooter() {
       {/* Intro Box */}
       <div className="anime-panel max-w-2xl border p-5">
         <p className="font-mono text-xs leading-relaxed text-stone-700 dark:text-zinc-300">
-          Open to internships and opportunities in network engineering, IT infrastructure, and
-          web/software development. Reach out through any channel below.
+          Open to internships and entry-level opportunities in network engineering, data analytics,
+          and IT infrastructure. Reach out through any channel below.
         </p>
       </div>
 

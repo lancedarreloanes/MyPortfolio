@@ -247,7 +247,7 @@ export function ProjectsSection() {
 
       {/* Category Filter Tabs */}
       <div className="mb-8 flex flex-wrap gap-2">
-        {(['ALL', 'Capstone', 'Full-Stack', 'Frontend', 'Systems'] as const).map((cat) => (
+        {(['ALL', 'Capstone', 'Web Apps', 'Frontend', 'Systems'] as const).map((cat) => (
           <button
             key={cat}
             type="button"
