@@ -270,7 +270,7 @@ export function AboutSection() {
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
+                    className="aspect-[2/1] w-full object-cover object-top transition duration-300 hover:scale-105"
                   />
                 </div>
               ))}

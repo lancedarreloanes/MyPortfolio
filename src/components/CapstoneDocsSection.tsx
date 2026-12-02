@@ -288,7 +288,7 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
                 <img
                   src={activeVisual.imageUrl}
                   alt={activeVisual.alt}
-                  className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.015]"
+                  className="aspect-[16/9] w-full bg-zinc-950 object-contain transition duration-500 group-hover:scale-[1.01]"
                 />
                 <button
                   type="button"

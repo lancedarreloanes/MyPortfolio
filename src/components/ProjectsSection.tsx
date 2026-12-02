@@ -135,7 +135,7 @@ function ProjectCard({
                   <img
                     src={shot.src}
                     alt={shot.alt}
-                    className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105"
+                    className="aspect-[2/1] w-full bg-zinc-950 object-contain transition duration-300 group-hover:scale-[1.02]"
                   />
                   {shot.caption && (
                     <span className="block truncate border-t border-white/10 bg-[#08080B] px-2 py-1 font-mono text-[10px] text-zinc-300">
