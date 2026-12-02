@@ -353,29 +353,28 @@ export const WORK_EXPERIENCE_DATA: ExperienceItem[] = [
       'Gained practical workplace exposure to operational workflows, IT/office support tasks, and team coordination.',
     ],
   },
-  {
-    id: 'work-projects',
-    title: 'IT Systems, Telemetry & Data Analytics Projects',
-    organization: 'Capstone & Independent Builds · Render, Vercel & GitHub',
-    timeframe: '2024 – PRESENT',
-    badge: 'ACTIVE',
-    bullets: [
-      'Built CMI Careband telemetry pipelines, MySQL reporting schemas, and executive analytics charts (cmi-careband-hms.onrender.com).',
-      'Designed and deployed QuickFill (refilla-quickfill.vercel.app) using React and Vite on Vercel.',
-    ],
-  },
 ];
 
 export const LEADERSHIP_DATA: ExperienceItem[] = [
   {
-    id: 'lead-1',
-    title: 'Capstone Developer & Active Tech Community Participant',
-    organization: 'CMI Careband · UNIT_DEVCON · Base Philippines',
-    timeframe: '2025 – PRESENT',
-    badge: 'ACTIVE',
+    id: 'school-projects',
+    title: 'BSIT Capstone & School IT Projects',
+    organization: 'Pampanga State University · CMI Careband & QuickFill',
+    timeframe: '2024 – PRESENT',
+    badge: 'SCHOOL ACTIVITY',
     bullets: [
-      'Co-developed and defended CMI Careband (Candaba Municipal Infirmary) with our BSIT capstone team at Pampanga State University.',
-      'Actively attends cybersecurity, networking, and developer seminars across Pampanga (UNIT_DEVCON, DICT Pampanga, Base Philippines).',
+      'Co-developed and defended CMI Careband (Hospital Management System & ESP32 IoT Telemetry) for Candaba Municipal Infirmary, covering telemetry pipelines, MySQL schemas, and executive analytics charts.',
+      'Built and deployed QuickFill (refilla-quickfill.vercel.app) as a school web application activity using React and Vite.',
+    ],
+  },
+  {
+    id: 'tech-community',
+    title: 'Tech Seminars & Builder Workshops Participant',
+    organization: 'UNIT_DEVCON · DICT Pampanga · Base Philippines',
+    timeframe: '2026',
+    badge: 'COMMUNITY',
+    bullets: [
+      'Actively participates in regional cybersecurity, penetration testing, and builder sessions across Pampanga (Convergence I & III, Based Build Pampanga).',
     ],
   },
 ];

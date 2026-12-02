@@ -59,14 +59,14 @@ export function ExperienceSection() {
       </div>
 
       <div className="section-divider my-10 text-stone-500 dark:text-zinc-500">
-        活動 // LEADERSHIP &amp; ACTIVITIES
+        活動 // ACADEMIC &amp; TECH ACTIVITIES
       </div>
 
-      {/* Leadership & Activities */}
+      {/* Academic & Tech Activities */}
       <div>
         <h3 className="mb-4 flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-red-700 dark:text-red-500">
           <span className="inline-block h-2 w-2 bg-red-700 dark:bg-red-500" />
-          LEADERSHIP &amp; ACTIVITIES
+          SCHOOL &amp; TECH ACTIVITIES
         </h3>
 
         <div className="space-y-4">
