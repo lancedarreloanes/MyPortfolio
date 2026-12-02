@@ -16,24 +16,53 @@ export function App() {
 
   useEffect(() => {
     const ids = SIDEBAR_SECTIONS.map((s) => s.id);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+
+      // If near the very bottom of the page, highlight the final section (contact)
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActiveSection(ids[ids.length - 1]);
+        return;
+      }
+
+      // Pick the last section whose top has crossed the upper third of the viewport.
+      // Works reliably for both very tall sections (#about, #projects) and short ones.
+      const triggerY = Math.max(140, window.innerHeight * 0.3);
+      let current = ids[0];
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = id;
+        } else {
+          break;
         }
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
+      }
 
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      setActiveSection(current);
+    };
 
-    return () => observer.disconnect();
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    window.addEventListener('hashchange', onScrollOrResize);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      window.removeEventListener('hashchange', onScrollOrResize);
+    };
   }, []);
 
   return (
