@@ -145,24 +145,36 @@ export function AboutSection() {
             <span className="font-mono text-[11px] tracking-wider text-red-700 dark:text-red-500">
               [ CONTACT ]
             </span>
-            <div className="mt-2 space-y-1 font-mono text-xs">
+            <div className="mt-2 space-y-1.5 font-mono text-xs">
               <div className="flex items-center gap-2 text-stone-700 dark:text-zinc-300">
-                <span className="text-red-700 dark:text-red-500">@</span>
-                <a href={`mailto:${PROFILE_DATA.socials.email}`} className="hover:underline">
+                <span className="w-6 shrink-0 text-red-700 dark:text-red-500">@</span>
+                <a
+                  href={`mailto:${PROFILE_DATA.socials.email}`}
+                  className="truncate transition hover:text-red-700 hover:underline dark:hover:text-red-400"
+                >
                   {PROFILE_DATA.socials.email}
                 </a>
               </div>
+              {PROFILE_DATA.socials.linkedin && PROFILE_DATA.socials.linkedinHandle && (
+                <div className="flex items-center gap-2 text-stone-700 dark:text-zinc-300">
+                  <span className="w-6 shrink-0 text-red-700 dark:text-red-500">IN</span>
+                  <a
+                    href={PROFILE_DATA.socials.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="truncate transition hover:text-red-700 hover:underline dark:hover:text-red-400"
+                  >
+                    {PROFILE_DATA.socials.linkedinHandle}
+                  </a>
+                </div>
+              )}
               <div className="flex items-center gap-2 text-stone-700 dark:text-zinc-300">
-                <span className="text-red-700 dark:text-red-500">IN</span>
-                <span className="truncate">{PROFILE_DATA.socials.linkedinHandle}</span>
-              </div>
-              <div className="flex items-center gap-2 text-stone-700 dark:text-zinc-300">
-                <span className="text-red-700 dark:text-red-500">GIT</span>
+                <span className="w-6 shrink-0 text-red-700 dark:text-red-500">GIT</span>
                 <a
                   href={PROFILE_DATA.socials.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:underline"
+                  className="truncate transition hover:text-red-700 hover:underline dark:hover:text-red-400"
                 >
                   {PROFILE_DATA.socials.githubHandle}
                 </a>
