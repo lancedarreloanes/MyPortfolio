@@ -230,8 +230,8 @@ export const PROFILE_DATA: ProfileData = {
   ],
   professionalSummary:
     'Information Technology student at Pampanga State University aspiring to become a Network Engineer and Data Analyst. Focused on network infrastructure, SQL data analysis, and live telemetry dashboards—demonstrated in projects like CMI Careband (IoT vitals, MySQL analytics & executive reporting) and QuickFill.',
-  portraitPrimary: '/images/avatar-primary.jpg',
-  portraitHover: '/images/avatar-hover.jpg',
+  portraitPrimary: '/images/avatar-hover.jpg',
+  portraitHover: '/images/avatar-primary.jpg',
   portraitAltPrimary: 'Lance Darrel Haber primary portrait',
   portraitAltHover: 'Lance Darrel Haber hover alternate portrait',
   portraitBadgeIdle: 'STUDIO // HOVER_PIC',

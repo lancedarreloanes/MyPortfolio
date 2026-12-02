@@ -68,7 +68,7 @@ export function HoverPortrait({
           src={defaultPrimarySrc}
           alt={altPrimary}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover object-[50%_100%] transition-all duration-500 ease-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_45%] transition-all duration-500 ease-out ${
             isActive ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
           }`}
         />
@@ -77,7 +77,7 @@ export function HoverPortrait({
           src={defaultHoverSrc}
           alt={altHover}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover object-[50%_45%] transition-all duration-500 ease-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_100%] transition-all duration-500 ease-out ${
             isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'
           }`}
         />
