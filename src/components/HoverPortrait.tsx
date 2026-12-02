@@ -115,18 +115,18 @@ export function HoverPortrait({
           src={primarySrc}
           alt={altPrimary}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 ease-out ${
-            isActive ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
+            customPrimary ? 'object-center' : 'object-[50%_100%]'
+          } ${isActive ? 'scale-105 opacity-0' : 'scale-100 opacity-100'}`}
         />
 
         <img
           src={hoverSrc}
           alt={altHover}
           loading="eager"
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 ease-out ${
-            isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'
-          }`}
+          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
+            customHover ? 'object-center' : 'object-[50%_45%]'
+          } ${isActive ? 'scale-100 opacity-100' : 'scale-[0.98] opacity-0'}`}
         />
 
         <div
