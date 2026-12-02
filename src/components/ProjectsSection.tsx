@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   FolderGit2,
   Maximize2,
@@ -13,6 +14,12 @@ import { PROJECTS_DATA, type ProjectItem } from '../data/portfolioData';
 
 type ProjectFilter = 'ALL' | ProjectItem['category'];
 
+interface LightboxPayload {
+  items: { src: string; alt: string; caption?: string }[];
+  index: number;
+  title: string;
+}
+
 function ProjectCard({
   project,
   defaultExpanded = true,
@@ -20,7 +27,7 @@ function ProjectCard({
 }: {
   project: ProjectItem;
   defaultExpanded?: boolean;
-  onZoomImage: (img: { src: string; alt: string; title: string }) => void;
+  onZoomImage: (payload: LightboxPayload) => void;
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
 
@@ -112,12 +119,16 @@ function ProjectCard({
                   : 'sm:grid-cols-2 lg:grid-cols-4'
               }`}
             >
-              {project.screenshots.map((shot) => (
+              {project.screenshots.map((shot, idx) => (
                 <button
                   key={shot.alt}
                   type="button"
                   onClick={() =>
-                    onZoomImage({ src: shot.src, alt: shot.alt, title: project.title })
+                    onZoomImage({
+                      items: project.screenshots,
+                      index: idx,
+                      title: project.title,
+                    })
                   }
                   className="group relative overflow-hidden border border-stone-900/20 bg-black text-left dark:border-white/15"
                 >
@@ -126,6 +137,11 @@ function ProjectCard({
                     alt={shot.alt}
                     className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105"
                   />
+                  {shot.caption && (
+                    <span className="block truncate border-t border-white/10 bg-[#08080B] px-2 py-1 font-mono text-[10px] text-zinc-300">
+                      {shot.caption}
+                    </span>
+                  )}
                   <span className="absolute top-2 right-2 inline-flex items-center gap-1 border border-red-500/45 bg-black/80 px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition group-hover:opacity-100">
                     <Maximize2 className="h-3 w-3 text-red-400" />
                     ZOOM
@@ -177,14 +193,24 @@ function ProjectCard({
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<ProjectFilter>('ALL');
-  const [zoomedShot, setZoomedShot] = useState<{ src: string; alt: string; title: string } | null>(
-    null
-  );
+  const [zoomedShot, setZoomedShot] = useState<LightboxPayload | null>(null);
 
   useEffect(() => {
     if (!zoomedShot) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setZoomedShot(null);
+      if (e.key === 'ArrowRight') {
+        setZoomedShot((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setZoomedShot((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+            : null
+        );
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -273,7 +299,7 @@ export function ProjectsSection() {
       )}
 
       {/* Lightbox Modal */}
-      {zoomedShot && (
+      {zoomedShot && zoomedShot.items[zoomedShot.index] && (
         <div
           role="dialog"
           aria-modal="true"
@@ -282,22 +308,64 @@ export function ProjectsSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl border border-white/25 bg-[#08080B]"
+            className="w-full max-w-5xl border border-white/25 bg-[#08080B]"
           >
-            <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 font-mono text-xs text-white">
-              <span>{zoomedShot.title}</span>
-              <button
-                type="button"
-                onClick={() => setZoomedShot(null)}
-                aria-label="Close zoom modal"
-                className="inline-flex h-7 w-7 items-center justify-center border border-red-500/45 text-red-400 hover:bg-red-600 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
+            <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-3 font-mono text-xs text-white">
+              <span className="truncate">
+                {zoomedShot.title} —{' '}
+                <span className="text-red-400">
+                  {zoomedShot.items[zoomedShot.index].caption ??
+                    zoomedShot.items[zoomedShot.index].alt}
+                </span>{' '}
+                ({zoomedShot.index + 1}/{zoomedShot.items.length})
+              </span>
+              <div className="flex items-center gap-2">
+                {zoomedShot.items.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedShot((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                              }
+                            : null
+                        )
+                      }
+                      aria-label="Previous screenshot"
+                      className="inline-flex h-7 w-7 items-center justify-center border border-white/20 text-zinc-200 hover:border-red-500"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedShot((prev) =>
+                          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                        )
+                      }
+                      aria-label="Next screenshot"
+                      className="inline-flex h-7 w-7 items-center justify-center border border-white/20 text-zinc-200 hover:border-red-500"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setZoomedShot(null)}
+                  aria-label="Close zoom modal"
+                  className="inline-flex h-7 w-7 items-center justify-center bg-red-600 text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
             <img
-              src={zoomedShot.src}
-              alt={zoomedShot.alt}
+              src={zoomedShot.items[zoomedShot.index].src}
+              alt={zoomedShot.items[zoomedShot.index].alt}
               className="max-h-[78vh] w-full object-contain"
             />
           </div>

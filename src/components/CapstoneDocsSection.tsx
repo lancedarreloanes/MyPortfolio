@@ -321,7 +321,7 @@ export function CapstoneDocsContent({ inModal = false }: { inModal?: boolean }) 
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 lg:col-span-4">
+            <div className="flex max-h-[470px] flex-col gap-2.5 overflow-y-auto pr-1 lg:col-span-4">
               {galleryItems.map((item, idx) => {
                 const isSelected = idx === selectedImageIdx;
                 return (
