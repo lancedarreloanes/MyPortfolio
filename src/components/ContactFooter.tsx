@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export function ContactFooter() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -27,183 +27,228 @@ export function ContactFooter() {
   };
 
   return (
-    <footer id="contact" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="glass-card grid gap-10 rounded-3xl border border-slate-200/90 p-6 shadow-sm sm:p-10 lg:grid-cols-12 dark:border-white/10">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-sky-400">
-              05 · Contact & Collaboration
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
-              Let&apos;s build something thoughtful.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-zinc-400">
-              Interested in discussing my capstone architecture, full-stack React roles, or
-              engineering collaborations? Reach out directly or copy my email below.
-            </p>
+    <footer id="contact" className="py-14 sm:py-16">
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-mono text-3xl font-extrabold italic tracking-tight text-emerald-700 sm:text-4xl dark:text-[#22C55E]">
+          CONTACT
+        </h2>
+        <span className="font-mono text-xs tracking-wider text-emerald-700/75 dark:text-green-500/70">
+          &gt;&gt; SECURE_CHANNEL_06
+        </span>
+      </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-[#FAF9F6] px-4 py-2.5 font-mono text-xs font-semibold text-slate-800 transition hover:border-slate-300 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white/30"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                    Copied {PROFILE_DATA.socials.email}
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
-                    {PROFILE_DATA.socials.email}
-                  </>
-                )}
-              </button>
+      {/* Intro Box */}
+      <div className="cyber-panel max-w-2xl border p-5">
+        <p className="font-mono text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
+          Open to software engineering, full-stack web development, and capstone collaborations.
+          Reach out through any channel below.
+        </p>
+      </div>
 
-              <a
-                href={`mailto:${PROFILE_DATA.socials.email}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                Open Mail App
-              </a>
-            </div>
-
-            <div className="mt-8 flex items-center gap-3">
-              <a
-                href={PROFILE_DATA.socials.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white"
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-                GitHub
-              </a>
-              <a
-                href={PROFILE_DATA.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white"
-              >
-                <LinkedinIcon className="h-3.5 w-3.5" />
-                LinkedIn
-              </a>
+      {/* Stacked Channel Cards */}
+      <div className="mt-6 max-w-2xl space-y-3">
+        <a
+          href={PROFILE_DATA.socials.github}
+          target="_blank"
+          rel="noreferrer"
+          className="cyber-panel group flex items-center justify-between border p-4 transition hover:border-emerald-600 dark:hover:border-[#22C55E]"
+        >
+          <div className="flex items-center gap-6">
+            <span className="w-16 font-mono text-xs font-bold text-emerald-700 dark:text-[#22C55E]">
+              GIT //
+            </span>
+            <div>
+              <div className="font-mono text-sm font-bold text-slate-950 dark:text-white">
+                {PROFILE_DATA.socials.githubHandle}
+              </div>
+              <div className="font-mono text-[11px] text-emerald-700/80 dark:text-green-400/75">
+                Repositories, CMI Careband &amp; live source builds
+              </div>
             </div>
           </div>
+          <ArrowUpRight className="h-4 w-4 text-emerald-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#22C55E]" />
+        </a>
 
-          <div className="lg:col-span-6">
-            {submitted ? (
-              <div className="flex h-full flex-col justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-6 text-sm text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-200">
-                <div className="flex items-center gap-2 font-bold">
-                  <Check className="h-5 w-5" />
-                  Message draft ready!
-                </div>
-                <p className="mt-2 leading-relaxed opacity-90">
-                  Thanks, {name}. Since this is a static React build, connect a backend form
-                  endpoint (Formspree, Resend, or custom API) or send directly via your mail client.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <a
-                    href={`mailto:${PROFILE_DATA.socials.email}?subject=${encodeURIComponent(
-                      `Portfolio inquiry from ${name}`
-                    )}&body=${encodeURIComponent(`${message}\n\nReply to: ${email}`)}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-400 dark:text-zinc-950"
-                  >
-                    <Mail className="h-3.5 w-3.5" />
-                    Send via Mail Client
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setEmail('');
-                      setMessage('');
-                    }}
-                    className="rounded-lg border border-emerald-700/30 px-3.5 py-2 text-xs font-semibold dark:border-emerald-300/30"
-                  >
-                    Write Another
-                  </button>
-                </div>
+        <a
+          href={PROFILE_DATA.socials.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="cyber-panel group flex items-center justify-between border p-4 transition hover:border-emerald-600 dark:hover:border-[#22C55E]"
+        >
+          <div className="flex items-center gap-6">
+            <span className="w-16 font-mono text-xs font-bold text-emerald-700 dark:text-[#22C55E]">
+              IN //
+            </span>
+            <div>
+              <div className="font-mono text-sm font-bold text-slate-950 dark:text-white">
+                {PROFILE_DATA.socials.linkedinHandle}
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-3.5">
-                <div className="grid gap-3.5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400"
-                    >
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Your name"
-                      className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-sky-400 dark:focus:ring-sky-400/15"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-sky-400 dark:focus:ring-sky-400/15"
-                    />
-                  </div>
-                </div>
+              <div className="font-mono text-[11px] text-emerald-700/80 dark:text-green-400/75">
+                Professional network &amp; endorsements
+              </div>
+            </div>
+          </div>
+          <ArrowUpRight className="h-4 w-4 text-emerald-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#22C55E]" />
+        </a>
 
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Ask about my capstone, tech stack, or open roles..."
-                    className="w-full rounded-xl border border-slate-200 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-sky-400 dark:focus:ring-sky-400/15"
-                  />
-                </div>
+        <div className="cyber-panel flex flex-wrap items-center justify-between gap-3 border p-4">
+          <a href={`mailto:${PROFILE_DATA.socials.email}`} className="flex items-center gap-6">
+            <span className="w-16 font-mono text-xs font-bold text-emerald-700 dark:text-[#22C55E]">
+              MAIL //
+            </span>
+            <div>
+              <div className="font-mono text-sm font-bold text-slate-950 dark:text-white">
+                {PROFILE_DATA.socials.email}
+              </div>
+              <div className="font-mono text-[11px] text-emerald-700/80 dark:text-green-400/75">
+                Direct correspondence
+              </div>
+            </div>
+          </a>
 
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700 dark:bg-sky-400 dark:text-zinc-950 dark:hover:bg-sky-300"
-                >
-                  <Send className="h-4 w-4" />
-                  Send Message
-                </button>
-              </form>
-            )}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-1.5 border border-emerald-700/35 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-500/10 dark:border-green-500/35 dark:text-[#22C55E]"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="h-3 w-3" />
+                  COPIED
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3 w-3" />
+                  COPY
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowForm((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 border border-emerald-700 bg-emerald-700 px-3 py-1.5 font-mono text-[11px] font-bold text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black"
+            >
+              <Mail className="h-3 w-3" />
+              {showForm ? 'CLOSE' : 'MESSAGE'}
+            </button>
           </div>
         </div>
+      </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-white/10 dark:text-zinc-500">
-          <p>
-            © {new Date().getFullYear()} {PROFILE_DATA.name}. Built with React 19, TypeScript,
-            Tailwind CSS & Vite.
-          </p>
-          <p className="font-mono text-[11px]">
-            Edit content in <span className="text-slate-700 dark:text-zinc-300">src/data/portfolioData.ts</span>
-          </p>
+      {showForm && (
+        <div className="cyber-panel mt-4 max-w-2xl border p-5">
+          {submitted ? (
+            <div className="space-y-3 font-mono text-xs text-emerald-800 dark:text-green-300">
+              <p className="font-bold">&gt;&gt; MESSAGE DRAFT PREPARED FOR {name.toUpperCase()}</p>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={`mailto:${PROFILE_DATA.socials.email}?subject=${encodeURIComponent(
+                    `Portfolio message from ${name}`
+                  )}&body=${encodeURIComponent(`${message}\n\nReply to: ${email}`)}`}
+                  className="inline-flex items-center gap-1.5 border border-emerald-700 bg-emerald-700 px-3.5 py-2 font-bold text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black"
+                >
+                  OPEN IN MAIL APP
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setName('');
+                    setEmail('');
+                    setMessage('');
+                  }}
+                  className="border border-emerald-700/35 px-3 py-2 text-slate-700 dark:border-green-500/35 dark:text-zinc-300"
+                >
+                  RESET
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your Name"
+                  className="border border-emerald-800/25 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none focus:border-emerald-600 dark:border-green-500/30 dark:bg-black/70 dark:text-white dark:focus:border-[#22C55E]"
+                />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your Email"
+                  className="border border-emerald-800/25 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none focus:border-emerald-600 dark:border-green-500/30 dark:bg-black/70 dark:text-white dark:focus:border-[#22C55E]"
+                />
+              </div>
+              <textarea
+                rows={3}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write a message about a project, CMI Careband, or role..."
+                className="w-full border border-emerald-800/25 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none focus:border-emerald-600 dark:border-green-500/30 dark:bg-black/70 dark:text-white dark:focus:border-[#22C55E]"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 border border-emerald-700 bg-emerald-700 px-4 py-2 font-mono text-xs font-bold text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black"
+              >
+                <Send className="h-3.5 w-3.5" />
+                PREPARE MESSAGE
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+
+      <div className="section-divider my-10 text-emerald-700/60 dark:text-green-500/45" />
+
+      <p className="font-mono text-[11px] tracking-widest text-emerald-700/75 uppercase dark:text-green-500/60">
+        {PROFILE_DATA.fullName} // {PROFILE_DATA.location} // {new Date().getFullYear()}
+      </p>
+
+      {/* Bottom Persistent Status Bar */}
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-emerald-800/20 pt-5 font-mono text-[11px] tracking-wider dark:border-green-500/20">
+        <span className="text-slate-600 dark:text-zinc-400">
+          © {new Date().getFullYear()} {PROFILE_DATA.fullName.toUpperCase()} // ALL RIGHTS RESERVED
+        </span>
+
+        <div className="flex flex-wrap items-center gap-4 text-emerald-700 dark:text-[#22C55E]">
+          <a
+            href={PROFILE_DATA.socials.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
+            GITHUB
+          </a>
+          <a
+            href={PROFILE_DATA.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
+            LINKEDIN
+          </a>
+          <a href={`mailto:${PROFILE_DATA.socials.email}`} className="hover:underline">
+            EMAIL
+          </a>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="text-emerald-700/80 dark:text-green-500/75">
+            STATUS: ONLINE // PH_MODE
+          </span>
+          <a
+            href="#about"
+            className="inline-flex items-center gap-1 border border-emerald-700/35 px-2.5 py-1 text-emerald-800 hover:bg-emerald-500/10 dark:border-green-500/40 dark:text-[#22C55E]"
+          >
+            <ArrowUp className="h-3 w-3" />
+            TOP
+          </a>
         </div>
       </div>
     </footer>

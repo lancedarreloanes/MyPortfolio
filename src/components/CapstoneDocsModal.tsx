@@ -33,13 +33,13 @@ export function CapstoneDocsModal({ open, onClose }: CapstoneDocsModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Capstone Full Documentation Reader"
-      className="fixed inset-0 z-50 flex flex-col bg-[#FAF9F6] dark:bg-[#09090B]"
+      className="fixed inset-0 z-50 flex flex-col bg-[#F4F8F5] dark:bg-[#030604]"
     >
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md sm:px-6 dark:border-white/10 dark:bg-zinc-950/85">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-emerald-800/20 bg-white/90 px-4 backdrop-blur-md sm:px-6 dark:border-green-500/25 dark:bg-[#040805]/90">
         <div className="flex items-center gap-2.5 truncate">
-          <BookOpen className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-          <span className="truncate font-mono text-xs font-semibold text-slate-800 dark:text-zinc-200">
-            {CAPSTONE_DATA.codename} · Documentation Reader
+          <BookOpen className="h-4 w-4 shrink-0 text-emerald-700 dark:text-[#22C55E]" />
+          <span className="truncate font-mono text-xs font-bold tracking-wider text-slate-900 dark:text-white">
+            {CAPSTONE_DATA.codename} // DOCUMENTATION READER
           </span>
         </div>
 
@@ -48,23 +48,23 @@ export function CapstoneDocsModal({ open, onClose }: CapstoneDocsModalProps) {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex h-8 items-center gap-1.5 border border-emerald-800/25 bg-white px-2.5 font-mono text-[11px] font-semibold text-slate-800 dark:border-green-500/35 dark:bg-black/60 dark:text-green-400"
           >
             {theme === 'dark' ? (
               <Sun className="h-3.5 w-3.5 text-amber-400" />
             ) : (
-              <Moon className="h-3.5 w-3.5 text-indigo-600" />
+              <Moon className="h-3.5 w-3.5 text-emerald-700" />
             )}
-            <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            <span className="hidden sm:inline">{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-slate-950 px-3 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-1.5 border border-emerald-700 bg-emerald-700 px-3 font-mono text-xs font-bold text-white dark:border-[#22C55E] dark:bg-[#22C55E] dark:text-black"
           >
             <X className="h-3.5 w-3.5" />
-            Close
+            CLOSE
           </button>
         </div>
       </div>

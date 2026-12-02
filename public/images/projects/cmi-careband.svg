@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none">
+  <defs>
+    <linearGradient id="cmiBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#030704" />
+      <stop offset="100%" stop-color="#062111" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cmiBg)" />
+  <circle cx="640" cy="110" r="170" fill="#22C55E" fill-opacity="0.12" />
+  <rect x="44" y="42" width="712" height="366" rx="12" fill="#060E09" stroke="#22C55E" stroke-opacity="0.35" stroke-width="2" />
+  <text x="72" y="84" fill="#22C55E" font-family="monospace" font-size="12" font-weight="700">CAPSTONE // CMI CAREBAND</text>
+  <text x="72" y="116" fill="#F8FAFC" font-family="sans-serif" font-size="22" font-weight="800">CMI Careband Monitoring &amp; Care System</text>
+  <text x="72" y="140" fill="#94A3B8" font-family="monospace" font-size="12">Replace with your live CMI Careband frontend &amp; device screenshots</text>
+
+  <rect x="72" y="168" width="210" height="140" rx="8" fill="#030704" stroke="#22C55E" stroke-opacity="0.28" />
+  <text x="92" y="198" fill="#4ADE80" font-family="monospace" font-size="11">DEVICE TELEMETRY</text>
+  <text x="92" y="236" fill="#F8FAFC" font-family="sans-serif" font-size="26" font-weight="800">ACTIVE</text>
+  <text x="92" y="266" fill="#22C55E" font-family="monospace" font-size="11">REAL-TIME SYNC</text>
+
+  <rect x="300" y="168" width="428" height="140" rx="8" fill="#030704" stroke="#22C55E" stroke-opacity="0.28" />
+  <text x="322" y="198" fill="#4ADE80" font-family="monospace" font-size="11">LIVE HEALTH &amp; ALERT STREAM</text>
+  <path d="M322 262 L380 262 L404 220 L428 282 L452 242 L480 262 L696 262" stroke="#22C55E" stroke-width="3" fill="none" />
+
+  <rect x="72" y="328" width="656" height="50" rx="8" fill="#08160D" stroke="#22C55E" stroke-opacity="0.25" />
+  <text x="94" y="358" fill="#CBD5E1" font-family="monospace" font-size="12">STATUS: READY FOR FULL CAPSTONE DOCS &amp; SCREENSHOTS</text>
+</svg>

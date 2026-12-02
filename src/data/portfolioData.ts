@@ -1,52 +1,96 @@
 /**
- * Centralized Portfolio, Projects, Certifications & Capstone Documentation Data
- * -----------------------------------------------------------------------------
- * Edit this file to update all personal info, capstone documentation, visual
- * screenshots, projects, and earned certifications.
+ * Centralized Portfolio Configuration (Inspired by Terminal-Bento Layout)
+ * -----------------------------------------------------------------------
+ * All personal details, education, experience, projects (CMI Careband, QuickFill,
+ * and additional builds), Capstone Documentation, and Credentials are structured here.
  *
  * Portrait hover swap files:
  *   - Primary photo: public/images/avatar-primary.jpg
  *   - Hover photo:   public/images/avatar-hover.jpg
- *
- * Capstone visual gallery files:
- *   - public/images/capstone/capstone-frontend-dark.svg
- *   - public/images/capstone/capstone-frontend-light.svg
- *   - public/images/capstone/capstone-architecture-visual.svg
  */
 
 export interface SocialLinks {
   github: string;
+  githubHandle: string;
   linkedin: string;
+  linkedinHandle: string;
   email: string;
-  website?: string;
-  resume?: string;
+  resumeUrl?: string;
+}
+
+export interface StackCategory {
+  label: string;
+  items: string[];
 }
 
 export interface ProfileData {
-  name: string;
-  brandMark: string;
-  role: string;
-  availability: string;
+  sidebarBrand: string;
+  sidebarSubtitle: string;
+  firstName: string;
+  badgeText: string;
+  fullName: string;
+  targetRole: string;
   location: string;
-  headline: string;
-  subheadline: string;
+  statusLine: string;
+  affiliations: { label: string; tag?: string }[];
+  professionalSummary: string;
   portraitPrimary: string;
   portraitHover: string;
   portraitAltPrimary: string;
   portraitAltHover: string;
   portraitBadgeIdle: string;
   portraitBadgeHover: string;
-  quickFacts: { label: string; value: string }[];
+  technicalStack: StackCategory[];
   socials: SocialLinks;
 }
 
-export interface CapabilityItem {
+export interface EducationData {
+  degree: string;
+  institution: string;
+  statusBadge: string;
+  timeline: string;
+  location: string;
+  highlights: string[];
+  capstoneTeaserTitle: string;
+  capstoneTeaserSummary: string;
+  teaserImages: { src: string; alt: string }[];
+  keyModules: string[];
+}
+
+export interface EventAchievementItem {
   id: string;
   title: string;
+  dateAndRole: string;
+  badge: string;
   summary: string;
-  deliverables: string[];
-  tools: string[];
-  icon: 'layout' | 'server' | 'database' | 'workflow';
+  images?: { src: string; alt: string }[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  title: string;
+  organization: string;
+  timeframe: string;
+  badge: string;
+  bullets: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: 'Capstone' | 'Full-Stack' | 'Frontend' | 'Systems';
+  year: string;
+  statusBadge?: string;
+  role: string;
+  featured?: boolean;
+  subtitle: string;
+  summary: string;
+  builtHighlights: string[];
+  stack: string[];
+  screenshots: { src: string; alt: string; caption?: string }[];
+  repoUrl?: string;
+  demoUrl?: string;
+  docsAnchor?: string;
 }
 
 export interface CapstoneMetric {
@@ -65,8 +109,8 @@ export interface CapstoneResponsibility {
 export interface CapstoneModule {
   id: string;
   name: string;
-  category: 'Frontend' | 'Backend' | 'Infrastructure' | 'Security';
-  status: 'Shipped' | 'Verified';
+  category: 'Frontend' | 'Backend' | 'Hardware / IoT' | 'Security';
+  status: 'Pending Capstone Input' | 'Shipped' | 'Verified';
   summary: string;
   keyDetails: string[];
   stack: string[];
@@ -114,10 +158,10 @@ export interface CapstoneData {
   timeline: string;
   teamStructure: string;
   status: string;
+  readyNotice: string;
   liveDemoUrl: string;
   liveFrontendEmbedUrl?: string;
   repoUrl: string;
-  paperUrl: string;
   visualGallery: CapstoneGalleryItem[];
   overview: {
     problemStatement: string;
@@ -148,590 +192,573 @@ export interface CapstoneData {
   }[];
 }
 
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: 'Full-Stack' | 'Frontend' | 'Systems';
-  year: string;
-  role: string;
-  featured?: boolean;
-  thumbnailUrl: string;
-  summary: string;
-  builtHighlights: string[];
-  stack: string[];
-  repoUrl: string;
-  demoUrl?: string;
-}
-
 export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
   issuedDate: string;
   credentialId: string;
-  category: 'Frontend & Web' | 'Cloud & DevOps' | 'Backend & Data' | 'Security & Systems';
+  category: 'DEVELOPMENT' | 'CLOUD & DEVOPS' | 'SYSTEMS & DATA' | 'EVENTS';
   summary: string;
   skills: string[];
-  verifyUrl: string;
+  verifyUrl?: string;
   imageUrl?: string;
 }
 
-export interface SkillGroup {
-  category: string;
-  items: string[];
+export interface TechnicalSkillDetail {
+  groupTitle: string;
+  rows: { label: string; items: string }[];
 }
 
 export const PROFILE_DATA: ProfileData = {
-  name: 'Your Name',
-  brandMark: 'DEV.IO',
-  role: 'Full-Stack & Systems Engineer',
-  availability: 'Open to Software Engineering Roles',
-  location: 'Philippines / Remote',
-  headline: 'Crafting modern React experiences and full-stack systems built to scale.',
-  subheadline:
-    'I design aesthetic, high-performance web applications, document end-to-end capstone architectures, and ship clean production builds ready for the cloud.',
+  sidebarBrand: 'LANCE_OANES',
+  sidebarSubtitle: 'CS STUDENT // FULL-STACK DEVELOPER',
+  firstName: 'LANCE',
+  badgeText: '[DARREL_OANES]',
+  fullName: 'Lance Darrel Oanes',
+  targetRole: 'Full-Stack Developer & Systems Builder',
+  location: 'Philippines',
+  statusLine: 'STATUS: ONLINE // PH_NODE_01',
+  affiliations: [
+    { label: 'Bachelor of Science in Computer Science', tag: 'ACTIVE_STUDENT' },
+    { label: 'CMI Careband Development', tag: 'CREATOR' },
+    { label: 'QuickFill Web Application', tag: 'DEPLOYED' },
+  ],
+  professionalSummary:
+    'Computer Science student and builder focused on modern React interfaces, full-stack web applications, and practical connected systems like CMI Careband and QuickFill. Passionate about clean architecture, dark/light responsive UIs, and shipping live builds to Vercel.',
   portraitPrimary: '/images/avatar-primary.jpg',
   portraitHover: '/images/avatar-hover.jpg',
-  portraitAltPrimary: 'Primary studio portrait',
-  portraitAltHover: 'Hover alternate smiling studio portrait with glasses',
-  portraitBadgeIdle: 'Studio Mode · Hover me',
-  portraitBadgeHover: 'Builder Mode · Active',
-  quickFacts: [
-    { label: 'Capstone Role', value: 'Lead Architect & Full-Stack' },
-    { label: 'Core Stack', value: 'React 19 · TypeScript · Node' },
-    { label: 'Deployment', value: 'Vercel Edge · Vite · CI/CD' },
+  portraitAltPrimary: 'Lance Darrel Oanes primary portrait',
+  portraitAltHover: 'Lance Darrel Oanes hover alternate portrait',
+  portraitBadgeIdle: 'STUDIO // HOVER_PIC',
+  portraitBadgeHover: 'ACTIVE // FRAME_02',
+  technicalStack: [
+    {
+      label: 'FRONTEND & UI',
+      items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML/CSS', 'JavaScript'],
+    },
+    {
+      label: 'BACKEND & DATA',
+      items: ['Node.js', 'REST APIs', 'MySQL', 'PostgreSQL', 'Firebase / Auth'],
+    },
+    {
+      label: 'DEPLOYMENT & TOOLS',
+      items: ['Vercel', 'Git & GitHub', 'Docker', 'Figma', 'CI/CD'],
+    },
   ],
   socials: {
-    github: 'https://github.com/your-username',
-    linkedin: 'https://linkedin.com/in/your-username',
-    email: 'hello@yourdomain.com',
-    website: '',
-    resume: '#capstone-docs',
+    github: 'https://github.com/lancedarreloanes',
+    githubHandle: 'github.com/lancedarreloanes',
+    linkedin: 'https://linkedin.com/in/',
+    linkedinHandle: 'Add your LinkedIn handle in portfolioData.ts',
+    email: 'lancedarreloanes27@gmail.com',
+    resumeUrl: '#capstone-docs',
   },
 };
 
-export const CAPABILITIES_DATA: CapabilityItem[] = [
+export const EDUCATION_DATA: EducationData = {
+  degree: 'Bachelor of Science in Computer Science',
+  institution: 'Add Your College / University Name',
+  statusBadge: 'STATUS: ACTIVE_STUDENT',
+  timeline: 'PRESENT',
+  location: 'Philippines',
+  highlights: [
+    'Focused on full-stack web engineering, software architecture, and embedded/connected applications',
+    'Built multiple live React + Vite web builds and connected system prototypes including CMI Careband',
+    'Update these lines in src/data/portfolioData.ts with your school honors, awards, and org roles',
+  ],
+  capstoneTeaserTitle: 'CMI Careband (Capstone / Featured System — Full Docs Ready)',
+  capstoneTeaserSummary:
+    'Care-oriented monitoring and assistance system built to bridge patient/user safety with live web tracking. Detailed capstone documentation will be finalized here.',
+  teaserImages: [
+    {
+      src: '/images/projects/cmi-careband.svg',
+      alt: 'CMI Careband system overview preview',
+    },
+    {
+      src: '/images/capstone/capstone-frontend-dark.svg',
+      alt: 'Live frontend dark mode dashboard preview',
+    },
+    {
+      src: '/images/capstone/capstone-frontend-light.svg',
+      alt: 'Live frontend light mode analytics view',
+    },
+    {
+      src: '/images/capstone/capstone-architecture-visual.svg',
+      alt: 'System architecture and mobile responsive view',
+    },
+  ],
+  keyModules: [
+    'Data Structures',
+    'Algorithms',
+    'Web Development',
+    'Software Engineering',
+    'Database Systems',
+    'Networking & IoT',
+  ],
+};
+
+export const EVENTS_DATA: EventAchievementItem[] = [
   {
-    id: 'frontend-systems',
-    title: 'Modern React & Interface Craft',
+    id: 'event-1',
+    title: 'Add Hackathon, Org Event, or Seminar Here',
+    dateAndRole: '2026 // ROLE: DEVELOPER / PARTICIPANT',
+    badge: 'UPDATE_IN_DATA',
     summary:
-      'Building aesthetic, accessible React & TypeScript interfaces with fluid light/dark theming, zero layout shift, and responsive polish.',
-    deliverables: [
-      'Bento & editorial UI systems (Light / Dark mode)',
-      'Type-safe state, optimistic updates & live streams',
-      'Core Web Vitals & Vite bundle optimization',
+      'Slot ready for your competitions, hackathons, school tech showcases, or defense milestones. Click to toggle event pictures once added.',
+    images: [
+      {
+        src: '/images/capstone/capstone-frontend-dark.svg',
+        alt: 'Event showcase placeholder',
+      },
     ],
-    tools: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    icon: 'layout',
+  },
+];
+
+export const WORK_EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    id: 'work-1',
+    title: 'Full-Stack Web Developer (Projects & Freelance)',
+    organization: 'Independent Builds · Vercel & GitHub',
+    timeframe: '2024 – PRESENT',
+    badge: 'ACTIVE',
+    bullets: [
+      'Designed and shipped live React + Vite web applications including QuickFill (refilla-quickfill.vercel.app).',
+      'Engineered CMI Careband and full-stack software prototypes with responsive dark/light interfaces.',
+      'Replace or add your internships, OJT, or freelance roles inside WORK_EXPERIENCE_DATA.',
+    ],
+  },
+];
+
+export const LEADERSHIP_DATA: ExperienceItem[] = [
+  {
+    id: 'lead-1',
+    title: 'Project Builder & Technical Contributor',
+    organization: 'CMI Careband & Academic Team Projects',
+    timeframe: '2025 – PRESENT',
+    badge: 'CURRENT',
+    bullets: [
+      'Add your student organizations, team lead roles, or community memberships here.',
+    ],
+  },
+];
+
+export const PROJECTS_DATA: ProjectItem[] = [
+  {
+    id: 'cmi-careband',
+    title: 'CMI CAREBAND',
+    category: 'Capstone',
+    year: '2026',
+    statusBadge: 'CAPSTONE // IN PROGRESS',
+    role: 'CREATOR & DEVELOPER',
+    featured: true,
+    subtitle: 'Connected Care & Monitoring System (Full Capstone Docs Coming Soon)',
+    summary:
+      'CMI Careband is a care-monitoring project built to deliver timely tracking, status alerts, and a responsive web interface. Full technical capstone documentation, hardware/software details, and live screenshots will be added in the next update.',
+    builtHighlights: [
+      'Designed the core CMI Careband concept and responsive frontend interface',
+      'Structured for real-time status visibility, alerts, and user-friendly dashboard workflows',
+      'Expand this card with your exact CMI Careband GitHub repo, live frontend link, and screenshots',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Connected System'],
+    screenshots: [
+      {
+        src: '/images/projects/cmi-careband.svg',
+        alt: 'CMI Careband preview banner',
+        caption: 'CMI Careband Overview',
+      },
+      {
+        src: '/images/capstone/capstone-frontend-dark.svg',
+        alt: 'CMI Careband dark dashboard concept',
+        caption: 'Live Frontend View',
+      },
+    ],
+    repoUrl: 'https://github.com/lancedarreloanes',
+    docsAnchor: '#capstone-docs',
   },
   {
-    id: 'backend-apis',
-    title: 'API Design & Real-Time Services',
+    id: 'quickfill',
+    title: 'QUICKFILL (REFILLA-QUICKFILL)',
+    category: 'Full-Stack',
+    year: '2026',
+    statusBadge: 'LIVE // VERCEL',
+    role: 'CREATOR & DEVELOPER',
+    featured: false,
+    subtitle: 'Live Vite + React web application deployed on Vercel',
     summary:
-      'Architecting clean REST and WebSocket services with strict validation, role-based access control, and resilient reconnect behavior.',
-    deliverables: [
-      'Auth & session pipelines (JWT / RBAC)',
-      'Event-driven WebSocket telemetry streams',
-      'Idempotent webhooks & rate-limited endpoints',
+      'Modern Vite-powered web application deployed to production on Vercel at refilla-quickfill.vercel.app. Built for fast, streamlined user workflows with a responsive React frontend.',
+    builtHighlights: [
+      'Built and bundled with Vite + React for fast load performance',
+      'Deployed live to production on Vercel (refilla-quickfill.vercel.app)',
     ],
-    tools: ['Node.js', 'Express / Fastify', 'WebSockets', 'Zod'],
-    icon: 'server',
+    stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    screenshots: [
+      {
+        src: '/images/projects/quickfill.svg',
+        alt: 'QuickFill deployed web app banner',
+        caption: 'QuickFill Live Production Build',
+      },
+    ],
+    demoUrl: 'https://refilla-quickfill.vercel.app',
+    repoUrl: 'https://github.com/lancedarreloanes',
   },
   {
-    id: 'data-architecture',
-    title: 'Database Modeling & Query Speed',
+    id: 'my-portfolio',
+    title: 'LIVE PORTFOLIO & CAPSTONE DOCS PLATFORM',
+    category: 'Frontend',
+    year: '2026',
+    statusBadge: 'DEPLOY_READY',
+    role: 'CREATOR & ARCHITECT',
+    subtitle: 'Modern React portfolio with dark/light theme, hover portrait & docs reader',
     summary:
-      'Designing normalized PostgreSQL schemas, targeted indexes, and Redis caching layers built to stay responsive under concurrent usage.',
-    deliverables: [
-      'Normalized PostgreSQL schemas & migrations',
-      'Redis pub/sub & low-latency event routing',
-      'Immutable audit logs & compliance reporting',
+      'Custom React 19 + TypeScript portfolio inspired by cyber-terminal editorial layouts, featuring an interactive dual-photo hover portrait, dark/light mode toggle, project showcase, credentials gallery, and Capstone Documentation reader.',
+    builtHighlights: [
+      'Zero-flash dark & light mode persisted in localStorage',
+      'Interactive hover portrait swap + live browser screenshot/photo tester',
+      'Built-in 7-chapter Capstone Documentation viewer and architecture explorer',
     ],
-    tools: ['PostgreSQL', 'Prisma / Drizzle', 'Redis', 'SQL'],
-    icon: 'database',
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite 8', 'Vercel'],
+    screenshots: [
+      {
+        src: '/images/capstone/capstone-frontend-dark.svg',
+        alt: 'Portfolio and docs dark mode view',
+      },
+      {
+        src: '/images/capstone/capstone-frontend-light.svg',
+        alt: 'Portfolio and docs light mode view',
+      },
+    ],
+    repoUrl: 'https://github.com/lancedarreloanes/MyPortfolio',
+    demoUrl: '#top',
   },
   {
-    id: 'devops-docs',
-    title: 'Vercel Delivery & Technical Docs',
+    id: 'additional-project-slot',
+    title: 'ADD MORE PROJECTS HERE',
+    category: 'Systems',
+    year: '2025',
+    statusBadge: 'TEMPLATE_SLOT',
+    role: 'YOUR ROLE',
+    subtitle: 'Slot ready for your other school, freelance, or GitHub projects',
     summary:
-      'Turning complex capstone requirements into tested, continuously deployed apps backed by visual documentation and architecture diagrams.',
-    deliverables: [
-      'Vercel production deployments & GitHub CI',
-      'Automated unit, API & E2E browser suites',
-      'Interactive system docs & UI walkthroughs',
+      'Duplicate or edit this entry in src/data/portfolioData.ts to showcase any other web apps, mobile apps, APIs, or class projects you built along with their screenshots.',
+    builtHighlights: [
+      'Supports multi-image screenshot galleries with full-screen zoom lightbox',
+      'Includes direct GitHub Repository and Live Demo action buttons',
     ],
-    tools: ['Vercel', 'Docker', 'GitHub Actions', 'Playwright'],
-    icon: 'workflow',
+    stack: ['React', 'Node.js', 'MySQL / PostgreSQL', 'GitHub'],
+    screenshots: [
+      {
+        src: '/images/projects/project-devpulse.svg',
+        alt: 'Project template preview',
+      },
+      {
+        src: '/images/projects/project-lattice.svg',
+        alt: 'Project template secondary preview',
+      },
+    ],
+    repoUrl: 'https://github.com/lancedarreloanes',
   },
 ];
 
 export const CAPSTONE_DATA: CapstoneData = {
-  title: 'PulseOps — Real-Time Operations & Telemetry Capstone Platform',
-  codename: 'CAPSTONE-2026',
+  title: 'CMI Careband — Capstone Documentation Hub',
+  codename: 'CAPSTONE_ARCHIVE_04',
   tagline:
-    'An end-to-end incident triage, live telemetry, and dispatch platform built to replace fragmented spreadsheets and manual handoffs.',
-  role: 'Lead Full-Stack Architect & Frontend Engineer',
-  timeline: 'Aug 2025 – Apr 2026 (2 Semesters)',
-  teamStructure: 'Capstone Engineering Lead (Owned Frontend Console, Architecture & Real-Time Sync)',
-  status: 'Live Build · Capstone Defended',
-  liveDemoUrl: 'https://github.com/your-username/pulseops-capstone',
+    'Structured technical documentation for your CMI Careband capstone — covering problem statement, what you do, what you built, live frontend screenshots, architecture, and verification.',
+  role: 'Capstone Lead / Full-Stack Developer',
+  timeline: '2025 – 2026',
+  teamStructure: 'Ready for your capstone team & role breakdown',
+  status: 'READY_FOR_CAPSTONE_DETAILS',
+  readyNotice:
+    'Capstone documentation structure is pre-built and ready. Whenever you are ready to add your full CMI Careband capstone details and screenshots, update CAPSTONE_DATA in src/data/portfolioData.ts or drop them in chat.',
+  liveDemoUrl: 'https://github.com/lancedarreloanes',
   liveFrontendEmbedUrl: '',
-  repoUrl: 'https://github.com/your-username/pulseops-capstone',
-  paperUrl: '#capstone-verification',
+  repoUrl: 'https://github.com/lancedarreloanes',
   visualGallery: [
     {
-      id: 'live-dark-console',
-      title: 'Live Frontend — Dark Operations Console',
+      id: 'cmi-hero-visual',
+      title: 'CMI Careband — System & Capstone Banner',
       category: 'Live Frontend',
       caption:
-        'Primary dispatcher workspace featuring real-time WebSocket incident streaming, KPI telemetry cards, and live throughput charts.',
+        'Placeholder visual for CMI Careband. Use "Add Doc Pics" or replace files in public/images/capstone/ with your real frontend screenshots.',
+      imageUrl: '/images/projects/cmi-careband.svg',
+      alt: 'CMI Careband visual placeholder',
+      tags: ['CMI Careband', 'Capstone', 'Frontend'],
+    },
+    {
+      id: 'live-dark-console',
+      title: 'Live Frontend — Dark Operations View (Template)',
+      category: 'Live Frontend',
+      caption:
+        'Sample dark-mode dashboard layout showing how live frontend screenshots and telemetry cards display inside your documentation.',
       imageUrl: '/images/capstone/capstone-frontend-dark.svg',
-      alt: 'Dark mode live frontend operations console dashboard screenshot',
-      tags: ['React 19', 'WebSockets', 'Dark UI'],
+      alt: 'Dark mode live frontend sample screenshot',
+      tags: ['React', 'Dark UI', 'Live Telemetry'],
     },
     {
       id: 'live-light-console',
-      title: 'Live Frontend — Light Field & Analytics View',
+      title: 'Live Frontend — Light Analytics View (Template)',
       category: 'Light / Field UI',
       caption:
-        'High-contrast daylight UI engineered for field tablets, SLA trend inspection, and immutable audit trail verification.',
+        'Sample light-mode view demonstrating high-contrast field views and audit logs.',
       imageUrl: '/images/capstone/capstone-frontend-light.svg',
-      alt: 'Light mode analytics and immutable audit log frontend screenshot',
-      tags: ['Light Mode', 'SLA Analytics', 'Audit Logs'],
+      alt: 'Light mode analytics sample screenshot',
+      tags: ['Light Mode', 'Analytics', 'Logs'],
     },
     {
       id: 'arch-mobile-view',
-      title: 'System Architecture & Mobile Field Client',
+      title: 'System Architecture & Mobile Companion (Template)',
       category: 'Architecture & Mobile',
       caption:
-        'End-to-end tier data flow paired with the responsive mobile technician view supporting offline draft queuing and delta catch-up.',
+        'Sample 4-tier architecture and mobile companion view ready to be customized with your capstone diagram.',
       imageUrl: '/images/capstone/capstone-architecture-visual.svg',
-      alt: 'Capstone four-tier architecture diagram alongside mobile field technician UI',
-      tags: ['4-Tier Architecture', 'Mobile Responsive', 'CI/CD'],
+      alt: 'System architecture and mobile view template',
+      tags: ['Architecture', 'Mobile View'],
     },
   ],
   overview: {
     problemStatement:
-      'Operations teams relied on disconnected chat threads, manual paper logs, and static spreadsheets to track maintenance incidents and equipment health. Critical alerts lacked priority routing, causing delayed response times and zero audit visibility.',
+      'Describe the real-world problem your CMI Careband capstone addresses (who faces it, why current workflows fall short, and what risk or delay it solves).',
     solutionApproach:
-      'Engineered a unified real-time web platform combining a modern React operator console, automated severity triage rules, WebSocket live updates, and immutable audit trails backed by PostgreSQL and Redis.',
+      'Summarize how CMI Careband solves the problem end-to-end — combining the wearable/care interface, live frontend web app, alerts, and data persistence.',
     targetUsers: [
-      'Operations Dispatchers managing live incident queues',
-      'Field Technicians updating repair status from mobile browsers',
-      'Administrators reviewing SLA metrics & compliance audit logs',
+      'Primary Caregivers & Family Members monitoring status',
+      'Clinical / Facility Staff responding to care alerts',
+      'Administrators reviewing logs & device readiness',
     ],
     metrics: [
-      {
-        label: 'Mean Alert-to-Acknowledge',
-        value: '42 sec',
-        detail: 'Down from ~6.5 min manual handoff baseline in pilot testing',
-      },
-      {
-        label: 'Live Event Latency',
-        value: '< 120 ms',
-        detail: 'WebSocket broadcast round-trip across connected dashboards',
-      },
-      {
-        label: 'Client Bundle Footprint',
-        value: '148 KB',
-        detail: 'Gzipped initial route payload via Vite code-splitting',
-      },
-      {
-        label: 'Automated Checks',
-        value: '94% Pass',
-        detail: 'Unit, API contract, and E2E critical-path verification',
-      },
+      { label: 'Capstone Project', value: 'CMI Careband', detail: 'Featured flagship build' },
+      { label: 'Frontend Stack', value: 'React + Vite', detail: 'Dark & light mode ready' },
+      { label: 'Documentation', value: '7 Chapters', detail: 'Ready for your live specs' },
+      { label: 'Status', value: 'Add Later', detail: 'Edit CAPSTONE_DATA anytime' },
     ],
   },
   whatIDo: {
     intro:
-      'Across the capstone lifecycle, I acted as Lead Architect and primary full-stack implementer—translating stakeholder workflows into clean schemas, interactive UI modules, and automated deployments.',
+      'Outline your exact responsibilities across the capstone — from UI/UX design and React frontend engineering to backend APIs, device integration, and testing.',
     responsibilities: [
       {
-        area: 'Frontend Architecture & Live Console UI',
+        area: 'Frontend Engineering & Live Dashboard',
         ownershipPercent: 90,
         summary:
-          'Built the React + TypeScript operator dashboard, theme system, optimistic incident updates, filterable dispatch tables, and mobile technician view.',
-        artifacts: ['Component Library', 'WebSocket State Sync Hook', 'Dual Light/Dark Theme'],
+          'Built the responsive React user interface, state updates, theme switcher, and visual monitoring views.',
+        artifacts: ['React UI Components', 'Responsive Layout', 'Live Status Views'],
       },
       {
-        area: 'Backend API & Real-Time Event Broker',
-        ownershipPercent: 75,
-        summary:
-          'Designed REST endpoints, JWT/RBAC middleware, validation schemas, and the Redis-backed WebSocket broadcaster for instant multi-client updates.',
-        artifacts: ['REST API Spec', 'RBAC Policy Layer', 'WS Pub/Sub Dispatcher'],
-      },
-      {
-        area: 'Database Schema & Audit Pipeline',
+        area: 'System Integration & API Workflows',
         ownershipPercent: 80,
         summary:
-          'Authored the relational PostgreSQL schema, foreign-key constraints, composite indexes for queue filtering, and append-only history logs.',
-        artifacts: ['ERD & Migrations', 'Audit Trigger Strategy', 'Seed & Benchmark Scripts'],
+          'Connected frontend views with backend endpoints, authentication, and real-time data flows.',
+        artifacts: ['API Integration', 'Data Validation', 'Alert Logic'],
       },
       {
-        area: 'Testing, Vercel CI/CD & Documentation',
+        area: 'Testing & Deployment Documentation',
         ownershipPercent: 85,
         summary:
-          'Configured GitHub Actions CI pipelines, Playwright smoke tests, Docker environments, and authored the visual system documentation.',
-        artifacts: ['CI Pipeline Config', 'Dockerized Stack', 'Technical Defense Docs'],
+          'Prepared deployment configs, test verification checklists, and technical capstone documentation.',
+        artifacts: ['Vercel Deployment', 'Test Checklist', 'Architecture Docs'],
       },
     ],
   },
   whatIBuilt: {
     intro:
-      'Core production subsystems designed and implemented inside the capstone build, organized by engineering layer.',
+      'List each major module you built for CMI Careband as you finalize your capstone writeup.',
     modules: [
       {
-        id: 'triage-console',
-        name: 'Real-Time Incident Triage Board',
+        id: 'careband-ui',
+        name: 'CMI Careband Web Monitoring Frontend',
         category: 'Frontend',
-        status: 'Shipped',
+        status: 'Pending Capstone Input',
         summary:
-          'Keyboard-navigable dispatch console supporting instant severity filtering, live assignee updates, and zero-reload state synchronization across browsers.',
+          'Live frontend console displaying user/device status, alerts, and historical activity.',
         keyDetails: [
-          'Built optimistic mutation queue with automatic rollback on network failure',
-          'Implemented responsive dark & light modes for control rooms and field tablets',
-          'Virtual scrolling for high-volume historical incident logs',
+          'Add your exact features, screenshots, and live URL when ready',
+          'Supports dark and light theme modes cleanly',
         ],
-        stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'WebSockets'],
+        stack: ['React', 'TypeScript', 'Tailwind CSS'],
       },
       {
-        id: 'ws-sync-engine',
-        name: 'Event-Driven State Sync & Delta Catch-Up',
+        id: 'careband-backend',
+        name: 'Alert & Telemetry Sync Service',
         category: 'Backend',
-        status: 'Shipped',
+        status: 'Pending Capstone Input',
         summary:
-          'Lightweight WebSocket fan-out layer powered by Redis channels that keeps dispatchers, supervisors, and mobile units aligned in real time.',
+          'Handles incoming status events, validation, and storage for caregiver visibility.',
         keyDetails: [
-          'Exponential-backoff reconnection with missed-event delta replay',
-          'Channel-scoped room authorization mapped to user RBAC permissions',
-          'Structured JSON event envelopes validated with TypeScript & Zod',
+          'Update with your actual backend runtime, database, and endpoints',
         ],
-        stack: ['Node.js', 'WebSocket (ws)', 'Redis Pub/Sub', 'Zod'],
-      },
-      {
-        id: 'rbac-audit',
-        name: 'Role-Based Access & Immutable Audit Trail',
-        category: 'Security',
-        status: 'Verified',
-        summary:
-          'Granular permission model separating Viewers, Field Technicians, Dispatchers, and Admins, paired with tamper-evident state transition records.',
-        keyDetails: [
-          'Short-lived access tokens + secure HTTP-only refresh rotation',
-          'Every status change writes a timestamped actor-action-diff record',
-          'Exportable CSV/JSON compliance summaries for thesis evaluation',
-        ],
-        stack: ['PostgreSQL', 'JWT', 'Bcrypt', 'Middleware Guards'],
-      },
-      {
-        id: 'telemetry-ingest',
-        name: 'Sensor & Webhook Ingestion Pipeline',
-        category: 'Infrastructure',
-        status: 'Verified',
-        summary:
-          'Automated rule engine converting incoming threshold alerts or form reports into deduplicated, prioritized work orders.',
-        keyDetails: [
-          'Deduplication window prevents duplicate tickets during sensor spikes',
-          'Signature-verified webhook endpoint with rate limiting',
-          'Docker Compose & Vercel preview pipelines for rapid testing',
-        ],
-        stack: ['Docker', 'PostgreSQL', 'Express', 'GitHub Actions'],
+        stack: ['API / Backend', 'Database'],
       },
     ],
   },
   architecture: {
     intro:
-      'Click any tier below to inspect what runs inside it, how data moves across boundaries, and which technologies power the system.',
+      'Click any tier below to inspect the planned architecture template — customize each node to match CMI Careband.',
     nodes: [
       {
         id: 'client',
-        layer: '01 · Client Tier',
-        title: 'React 19 SPA & Mobile Field View',
+        layer: '01 // CLIENT TIER',
+        title: 'React Web Dashboard',
         subtitle: 'Vite + TypeScript + Tailwind',
-        tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS'],
+        tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
         responsibilities: [
-          'Renders live dispatch queue, SLA gauges, and dual-theme UI',
-          'Maintains optimistic local cache synchronized with server deltas',
-          'Supports offline draft queuing for field technicians',
+          'Renders live care status, alerts, and responsive dashboard views',
+          'Provides dark and light mode support across desktop and mobile',
         ],
-        dataFlow: 'HTTPS JSON requests for mutations + persistent WSS stream for live board updates.',
+        dataFlow: 'Consumes REST / real-time endpoints from the API tier.',
       },
       {
         id: 'gateway',
-        layer: '02 · Edge & Auth',
-        title: 'API Gateway & RBAC Middleware',
-        subtitle: 'Schema Validation + Auth Guards',
-        tech: ['Node.js', 'Zod Validation', 'JWT Rotation', 'Rate Limiter'],
+        layer: '02 // API & AUTH',
+        title: 'Backend Service & Access Guards',
+        subtitle: 'Validation + Auth',
+        tech: ['API Layer', 'Auth', 'Validation'],
         responsibilities: [
-          'Verifies access tokens and enforces role-scoped endpoint permissions',
-          'Validates request payloads before reaching domain handlers',
-          'Normalizes error envelopes with trace IDs for fast debugging',
+          'Authenticates caregivers and administrators',
+          'Validates incoming careband payloads and routes alerts',
         ],
-        dataFlow: 'Forwards authenticated commands to Domain Services; rejects invalid schemas at the edge.',
+        dataFlow: 'Processes requests and persists state to the data tier.',
       },
       {
-        id: 'services',
-        layer: '03 · Core Engine',
-        title: 'Triage Service & WS Broadcaster',
-        subtitle: 'Business Rules + Real-Time Fan-Out',
-        tech: ['TypeScript Services', 'ws Server', 'Rule Engine'],
+        id: 'device',
+        layer: '03 // HARDWARE / SENSOR',
+        title: 'CMI Careband Device / Input',
+        subtitle: 'Wearable / Telemetry Source',
+        tech: ['Careband Module', 'Telemetry'],
         responsibilities: [
-          'Computes incident priority scores and auto-assigns standby teams',
-          'Deduplicates repetitive sensor alerts within configurable windows',
-          'Emits typed domain events to connected workspace rooms',
+          'Captures core signals / safety events and transmits updates',
+          'Update this node with your exact microcontroller/sensors when ready',
         ],
-        dataFlow: 'Commits transactional changes to PostgreSQL, then publishes event IDs through Redis.',
+        dataFlow: 'Sends periodic status packets & emergency triggers to the backend.',
       },
       {
         id: 'data',
-        layer: '04 · Data Layer',
-        title: 'PostgreSQL + Redis Cache/Broker',
-        subtitle: 'ACID Storage + Low-Latency Pub/Sub',
-        tech: ['PostgreSQL 16', 'Redis 7', 'Indexed Audit Logs'],
+        layer: '04 // DATA TIER',
+        title: 'Database & Alert History',
+        subtitle: 'Persistent Storage',
+        tech: ['Database', 'Event Logs'],
         responsibilities: [
-          'Persists incidents, users, assets, and immutable transition logs',
-          'Indexes hot queue queries by status, severity, and building zone',
-          'Coordinates multi-instance WebSocket broadcasts via Redis Pub/Sub',
+          'Stores user profiles, careband pairings, and timestamped logs',
+          'Enables fast status lookup and historical reporting',
         ],
-        dataFlow: 'Serves relational reads under 15ms and distributes live state updates across workers.',
+        dataFlow: 'Maintains durable records for caregiver dashboards and capstone defense.',
       },
     ],
-    codeSnippetTitle: 'src/hooks/useRealtimeSync.ts — Delta Catch-Up Pattern Built for Capstone',
-    codeSnippet: `// Ensures field clients never miss updates during brief Wi-Fi drops
-export function useRealtimeSync(workspaceId: string, lastEventCursor: string) {
-  useEffect(() => {
-    const socket = new WebSocket(\`\${WS_URL}/rooms/\${workspaceId}?since=\${lastEventCursor}\`);
-
-    socket.onmessage = (event) => {
-      const envelope = IncidentEventSchema.parse(JSON.parse(event.data));
-      dispatchOptimisticMerge(envelope);
-    };
-
-    return () => socket.close();
-  }, [workspaceId, lastEventCursor]);
-}`,
+    codeSnippetTitle: 'src/data/portfolioData.ts — Update CAPSTONE_DATA when ready',
+    codeSnippet: `// Replace CAPSTONE_DATA sections with your CMI Careband code & API snippets:
+export const CAPSTONE_STATUS = {
+  project: 'CMI Careband',
+  owner: 'Lance Darrel Oanes',
+  readyToCustomize: true,
+};`,
   },
   challenges: [
     {
-      title: 'Stale Board State After Brief Mobile Disconnects',
-      problem:
-        'Field technicians moving between concrete basements frequently dropped WebSocket connections for 10–30 seconds and returned to stale ticket assignments.',
-      solution:
-        'Added monotonic event cursors to every mutation. Upon reconnect, the client passes its last-seen cursor in the handshake query so the server replays only missed deltas instead of reloading the full board.',
-      outcome:
-        'Eliminated duplicate dispatch actions during hallway handoffs and cut reconnect payload size by ~88%.',
-    },
-    {
-      title: 'Alert Storms From Noisy Hardware Thresholds',
-      problem:
-        'Simulated sensors flickering near threshold boundaries spawned dozens of identical high-priority tickets within two minutes.',
-      solution:
-        'Implemented an idempotent fingerprint key (assetId + metricRule + activeWindow) inside the ingestion service that groups repeated triggers onto the active ticket timeline.',
-      outcome:
-        'Reduced noise tickets by 79% during stress benchmarks while keeping every raw spike recorded in the audit log.',
-    },
-    {
-      title: 'Maintaining Readability Across Bright Field & Dark Control Rooms',
-      problem:
-        'Operators in dark control rooms needed low-glare dark surfaces, while technicians outdoors needed high-contrast sunlight-legible light mode.',
-      solution:
-        'Designed a semantic token system persisted in localStorage with pre-hydration class injection to avoid theme flash.',
-      outcome:
-        'Consistent contrast ratios and instant zero-flicker toggling across every chart, table, and doc view.',
+      title: 'Add Your Key Capstone Engineering Challenge Here',
+      problem: 'Describe a real technical bottleneck you encountered while building CMI Careband.',
+      solution: 'Explain the engineering fix or architectural decision you implemented.',
+      outcome: 'State the measurable result or improvement after the fix.',
     },
   ],
   buildLog: [
     {
-      phase: 'Phase 01',
-      timeframe: 'Aug – Sep 2025',
-      title: 'Discovery, Stakeholder Interviews & System RFC',
-      highlights: [
-        'Mapped operational workflows and documented 14 manual bottlenecks',
-        'Authored relational ERD, API contract draft, and security threat model',
-      ],
+      phase: 'PHASE 01',
+      timeframe: 'Planning',
+      title: 'CMI Careband Concept & System Design',
+      highlights: ['Add your proposal, planning, and design milestones here'],
     },
     {
-      phase: 'Phase 02',
-      timeframe: 'Oct – Dec 2025',
-      title: 'Core API, Auth Pipeline & Database Foundation',
-      highlights: [
-        'Built PostgreSQL migrations, RBAC guards, and incident lifecycle API',
-        'Delivered Docker Compose stack enabling repeatable team onboarding',
-      ],
+      phase: 'PHASE 02',
+      timeframe: 'Development',
+      title: 'Core Build & Frontend Implementation',
+      highlights: ['Add your coding sprints and integration milestones here'],
     },
     {
-      phase: 'Phase 03',
-      timeframe: 'Jan – Feb 2026',
-      title: 'React Operator Console & Real-Time WebSockets',
-      highlights: [
-        'Implemented live triage board, delta catch-up sync, and dark/light theme',
-        'Integrated sensor deduplication rules and SLA compliance dashboards',
-      ],
-    },
-    {
-      phase: 'Phase 04',
-      timeframe: 'Mar – Apr 2026',
-      title: 'Load Testing, Pilot Simulation & Thesis Defense',
-      highlights: [
-        'Ran end-to-end Playwright flows & 200-concurrent-client WebSocket tests',
-        'Published visual technical documentation and successfully defended capstone',
-      ],
+      phase: 'PHASE 03',
+      timeframe: 'Defense & Deploy',
+      title: 'Testing, Documentation & Live Showcase',
+      highlights: ['Add your final testing results and live deployment link here'],
     },
   ],
   verificationSummary: [
     {
-      suiteName: 'Domain & Triage Unit Tests (Vitest)',
-      result: '48 / 48 Passing',
-      notes: 'Covers severity scoring, deduplication windows, and RBAC guards.',
-    },
-    {
-      suiteName: 'API Contract & Migration Checks',
-      result: '24 / 24 Passing',
-      notes: 'Runs against ephemeral PostgreSQL + Redis test containers.',
-    },
-    {
-      suiteName: 'Critical-Path E2E Flows (Playwright)',
-      result: '12 / 12 Passing',
-      notes: 'Verifies login, live ticket dispatch, WebSocket sync, and theme switch.',
+      suiteName: 'Portfolio & Capstone Docs UI Build',
+      result: 'READY',
+      notes: 'Add your CMI Careband test results & defense benchmarks here later.',
     },
   ],
 };
 
-export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'pulseops-capstone',
-    title: 'PulseOps — Real-Time Operations & Telemetry Console',
-    category: 'Full-Stack',
-    year: '2026',
-    role: 'Lead Architect',
-    featured: true,
-    thumbnailUrl: '/images/capstone/capstone-frontend-dark.svg',
-    summary:
-      'Flagship capstone platform unifying WebSocket incident triage, SLA analytics, RBAC security, and immutable PostgreSQL audit logs.',
-    builtHighlights: [
-      'Sub-120ms live WebSocket event broadcast with delta cursor recovery',
-      'Full dual-theme React 19 UI + automated Playwright verification',
-    ],
-    stack: ['React 19', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis'],
-    repoUrl: 'https://github.com/your-username/pulseops-capstone',
-    demoUrl: '#capstone-docs',
-  },
-  {
-    id: 'devpulse-cli',
-    title: 'DevPulse — Local Environment Diagnostics CLI & Web UI',
-    category: 'Systems',
-    year: '2026',
-    role: 'Sole Creator',
-    featured: true,
-    thumbnailUrl: '/images/projects/project-devpulse.svg',
-    summary:
-      'Cross-platform developer tool inspecting port bindings, service health, and env drift, streaming live status into a local React dashboard.',
-    builtHighlights: [
-      'Zero-dependency Node diagnostics daemon + SSE live log viewer',
-      'Exportable Markdown diagnostic reports for rapid bug triage',
-    ],
-    stack: ['TypeScript', 'Node.js', 'React', 'Server-Sent Events'],
-    repoUrl: 'https://github.com/your-username/devpulse',
-    demoUrl: 'https://github.com/your-username/devpulse',
-  },
-  {
-    id: 'canvas-notes',
-    title: 'Lattice — Local-First Markdown & Diagram Workspace',
-    category: 'Frontend',
-    year: '2025',
-    role: 'Frontend Architect',
-    featured: true,
-    thumbnailUrl: '/images/projects/project-lattice.svg',
-    summary:
-      'Keyboard-first technical notebook combining split Markdown editing, IndexedDB persistence, and instant command-palette navigation.',
-    builtHighlights: [
-      'Sub-16ms live search across 2,000+ indexed notes via Web Worker',
-      'Full dark/light theme parity with custom syntax highlighting',
-    ],
-    stack: ['React', 'TypeScript', 'IndexedDB', 'Web Workers', 'Tailwind'],
-    repoUrl: 'https://github.com/your-username/lattice-notes',
-    demoUrl: 'https://github.com/your-username/lattice-notes',
-  },
-  {
-    id: 'ledgerflow-api',
-    title: 'LedgerFlow — Idempotent Billing & Webhook Sandbox',
-    category: 'Full-Stack',
-    year: '2025',
-    role: 'Backend & UI Developer',
-    thumbnailUrl: '/images/projects/project-ledgerflow.svg',
-    summary:
-      'Multi-tenant invoice and webhook replay engine built to practice atomic ledger transactions and HMAC signature verification.',
-    builtHighlights: [
-      'Double-entry transaction safety with PostgreSQL serializable isolation',
-      'Interactive React event inspector for replaying failed deliveries',
-    ],
-    stack: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
-    repoUrl: 'https://github.com/your-username/ledgerflow',
-  },
-];
-
 export const CERTIFICATIONS_DATA: CertificationItem[] = [
   {
-    id: 'meta-frontend',
-    title: 'Meta Front-End Developer Professional Certificate',
-    issuer: 'Meta · Coursera',
-    issuedDate: '2025',
-    credentialId: 'META-FE-2025-01',
-    category: 'Frontend & Web',
+    id: 'cert-slot-1',
+    title: 'ADD YOUR FIRST CERTIFICATE HERE',
+    issuer: 'ISSUER NAME (E.G. CISCO / COURSERA / TESDA)',
+    issuedDate: '2026',
+    credentialId: 'CERT-001',
+    category: 'DEVELOPMENT',
     summary:
-      'Covered component architecture in React, responsive design systems, semantic accessibility, and version-controlled UI delivery.',
-    skills: ['React', 'JavaScript / TS', 'UI/UX Craft', 'Accessibility'],
-    verifyUrl: 'https://coursera.org/',
+      'Replace with your earned certificate title, issuer, date, credential ID, and attach your certificate image in public/images/certs/.',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    verifyUrl: '',
   },
   {
-    id: 'aws-cloud-practitioner',
-    title: 'AWS Certified Cloud Practitioner (Foundational)',
-    issuer: 'Amazon Web Services',
+    id: 'cert-slot-2',
+    title: 'ADD CLOUD / DEPLOYMENT CERTIFICATE',
+    issuer: 'ISSUER NAME (E.G. AWS / GOOGLE / MICROSOFT)',
     issuedDate: '2025',
-    credentialId: 'AWS-CCP-2025-02',
-    category: 'Cloud & DevOps',
+    credentialId: 'CERT-002',
+    category: 'CLOUD & DEVOPS',
     summary:
-      'Validated cloud architecture concepts, IAM security boundaries, serverless edge networking, and cost-aware deployment workflows.',
-    skills: ['Cloud Architecture', 'IAM & Security', 'Edge CDN', 'CI/CD'],
-    verifyUrl: 'https://aws.amazon.com/certification/',
+      'Update this slot in CERTIFICATIONS_DATA inside src/data/portfolioData.ts with your real credential.',
+    skills: ['Cloud Fundamentals', 'Deployment', 'CI/CD'],
+    verifyUrl: '',
   },
   {
-    id: 'freecodecamp-backend',
-    title: 'Back End Development and APIs Certification',
-    issuer: 'freeCodeCamp',
-    issuedDate: '2024',
-    credentialId: 'FCC-API-2024-03',
-    category: 'Backend & Data',
+    id: 'cert-slot-3',
+    title: 'ADD SYSTEMS / NETWORKING CERTIFICATE',
+    issuer: 'ISSUER NAME',
+    issuedDate: '2025',
+    credentialId: 'CERT-003',
+    category: 'SYSTEMS & DATA',
     summary:
-      'Built and tested RESTful microservices, schema validation middleware, and persistent database integrations with Node.js.',
-    skills: ['Node.js', 'Express', 'REST APIs', 'Database Modeling'],
-    verifyUrl: 'https://www.freecodecamp.org/',
+      'Supports clicking to open a full certificate preview modal with verification link.',
+    skills: ['Databases', 'Networking', 'APIs'],
+    verifyUrl: '',
   },
   {
-    id: 'google-cybersecurity',
-    title: 'Foundations of Cybersecurity & Web App Hardening',
-    issuer: 'Google · Coursera',
+    id: 'cert-slot-4',
+    title: 'ADD HACKATHON / SEMINAR CERTIFICATE',
+    issuer: 'EVENT OR ORGANIZATION NAME',
     issuedDate: '2025',
-    credentialId: 'GOOG-SEC-2025-04',
-    category: 'Security & Systems',
+    credentialId: 'CERT-004',
+    category: 'EVENTS',
     summary:
-      'Applied threat modeling, least-privilege RBAC design, audit logging practices, and OWASP input validation.',
-    skills: ['RBAC', 'Threat Modeling', 'Audit Logging', 'OWASP'],
-    verifyUrl: 'https://coursera.org/',
+      'Add participation, recognition, or seminar certificates you earned during college or tech events.',
+    skills: ['Teamwork', 'Problem Solving', 'Presentation'],
+    verifyUrl: '',
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const TECHNICAL_SKILLS_DETAIL: TechnicalSkillDetail[] = [
   {
-    category: 'Frontend & UI Build',
-    items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Next.js', 'Accessibility (WCAG)'],
+    groupTitle: 'FRONTEND & INTERFACE ENGINEERING',
+    rows: [
+      { label: 'Core Stack', items: 'React, TypeScript, JavaScript (ES2023+), HTML5, CSS3' },
+      { label: 'Styling & Build', items: 'Tailwind CSS, Vite, Responsive Design, Dark/Light Theme Systems' },
+    ],
   },
   {
-    category: 'Backend & Real-Time',
-    items: ['Node.js', 'Express / Fastify', 'REST APIs', 'WebSockets', 'JWT / RBAC', 'Zod'],
+    groupTitle: 'BACKEND, DATA & CONNECTED SYSTEMS',
+    rows: [
+      { label: 'APIs & Runtime', items: 'Node.js, RESTful APIs, Authentication & Role Guards' },
+      { label: 'Storage & Hardware', items: 'MySQL, PostgreSQL, CMI Careband Telemetry Concepts' },
+    ],
   },
   {
-    category: 'Data, Cloud & QA',
-    items: ['PostgreSQL', 'Redis', 'Vercel', 'Docker', 'GitHub Actions', 'Playwright / Vitest'],
+    groupTitle: 'CLOUD, DEPLOYMENT & WORKFLOW',
+    rows: [
+      { label: 'Platforms', items: 'Vercel, GitHub, Git CLI, Automated Production Builds' },
+    ],
   },
 ];

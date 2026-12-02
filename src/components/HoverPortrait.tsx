@@ -44,8 +44,8 @@ export function HoverPortrait({
     const xRatio = (event.clientX - rect.left) / rect.width - 0.5;
     const yRatio = (event.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      x: Number((-yRatio * 6).toFixed(2)),
-      y: Number((xRatio * 6).toFixed(2)),
+      x: Number((-yRatio * 5).toFixed(2)),
+      y: Number((xRatio * 5).toFixed(2)),
     });
   };
 
@@ -79,18 +79,7 @@ export function HoverPortrait({
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[380px]">
-      {/* Subtle ambient glow behind portrait */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-3 rounded-3xl blur-2xl transition-opacity duration-500 ${
-          isActive
-            ? 'bg-gradient-to-tr from-blue-500/30 via-teal-400/20 to-indigo-500/30 opacity-100 dark:from-sky-400/25 dark:via-indigo-500/20 dark:to-emerald-400/20'
-            : 'bg-gradient-to-tr from-slate-400/20 via-transparent to-blue-500/15 opacity-70 dark:from-sky-500/10 dark:to-indigo-500/10'
-        }`}
-      />
-
-      {/* Interactive hover frame */}
+    <div className="relative h-full flex flex-col justify-between">
       <div
         role="button"
         tabIndex={0}
@@ -111,9 +100,12 @@ export function HoverPortrait({
         style={{
           transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         }}
-        className="group relative aspect-square w-full cursor-pointer overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-900 shadow-2xl shadow-slate-900/10 transition-[transform,border-color,box-shadow] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-white/15 dark:shadow-black/60 dark:focus-visible:ring-sky-400"
+        className={`group relative aspect-[4/4.4] w-full cursor-pointer overflow-hidden border bg-zinc-950 transition-all duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+          isActive
+            ? 'border-emerald-500 shadow-[0_0_24px_rgba(34,197,94,0.28)] dark:border-[#22C55E]'
+            : 'border-emerald-700/45 shadow-lg dark:border-green-500/40'
+        }`}
       >
-        {/* Primary portrait */}
         <img
           src={primarySrc}
           alt={altPrimary}
@@ -123,7 +115,6 @@ export function HoverPortrait({
           }`}
         />
 
-        {/* Hover alternate portrait */}
         <img
           src={hoverSrc}
           alt={altHover}
@@ -133,73 +124,63 @@ export function HoverPortrait({
           }`}
         />
 
-        {/* Subtle bottom vignette for crisp badge legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
         />
 
-        {/* Top-left state pill */}
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md transition-all duration-300">
+        {/* Top-left terminal badge */}
+        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 border border-green-500/40 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white backdrop-blur-xs">
           <span
-            className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-              isActive ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-sky-400'
+            className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+              isActive ? 'bg-[#22C55E] shadow-[0_0_8px_#22C55E]' : 'bg-emerald-400/70'
             }`}
           />
-          <span className="font-mono tracking-tight">{isActive ? hoverBadge : idleBadge}</span>
+          <span>{isActive ? hoverBadge : idleBadge}</span>
         </div>
 
-        {/* Bottom bar inside portrait */}
-        <div className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 text-xs text-white/90">
-          <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-sky-300" />
-            <span className="font-mono text-[11px]">
-              {isActive ? 'Frame 02 / 02' : 'Frame 01 / 02'}
-            </span>
-          </div>
-          <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[11px] text-white/80 backdrop-blur-md">
-            Hover or tap
+        {/* Bottom bar */}
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between font-mono text-[10px] text-white/90">
+          <span className="flex items-center gap-1 border border-green-500/30 bg-black/70 px-2 py-0.5">
+            <Sparkles className="h-3 w-3 text-[#22C55E]" />
+            {isActive ? 'IMG_02/02' : 'IMG_01/02'}
+          </span>
+          <span className="border border-green-500/30 bg-black/70 px-2 py-0.5 text-green-300">
+            HOVER / TAP
           </span>
         </div>
       </div>
 
-      {/* Live local photo preview bar */}
-      <div className="mt-3 flex items-center justify-between px-1">
-        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500">
-          SYS.PORTRAIT // DUAL-FRAME
+      <div className="mt-2.5 flex items-center justify-between">
+        <span className="font-mono text-[10px] tracking-wider text-slate-500 dark:text-green-500/60">
+          PORTRAIT // DUAL_FRAME
         </span>
         <button
           type="button"
           onClick={() => setShowCustomizer((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-blue-600 transition hover:bg-blue-50 dark:text-sky-400 dark:hover:bg-sky-400/10"
+          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 hover:underline dark:text-[#22C55E]"
         >
-          <Camera className="h-3.5 w-3.5" />
-          {showCustomizer ? 'Hide photo tester' : 'Test your own photos'}
+          <Camera className="h-3 w-3" />
+          {showCustomizer ? 'CLOSE TESTER' : 'SWAP YOUR PHOTOS'}
         </button>
       </div>
 
       {showCustomizer && (
-        <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3.5 text-xs shadow-lg dark:border-white/10 dark:bg-zinc-900">
-          <p className="mb-2.5 text-slate-600 dark:text-zinc-400">
-            Select two local photos to preview your hover swap instantly. To save permanently, replace{' '}
-            <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-slate-800 dark:bg-zinc-800 dark:text-zinc-200">
-              public/images/avatar-primary.jpg
-            </code>{' '}
-            and{' '}
-            <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-slate-800 dark:bg-zinc-800 dark:text-zinc-200">
-              avatar-hover.jpg
-            </code>
-            .
+        <div className="cyber-panel mt-2 border p-3 font-mono text-[11px]">
+          <p className="mb-2 text-slate-600 dark:text-zinc-400">
+            Test your 2 photos live, or save permanently to{' '}
+            <code className="text-emerald-700 dark:text-[#22C55E]">public/images/avatar-primary.jpg</code> &amp;{' '}
+            <code className="text-emerald-700 dark:text-[#22C55E]">avatar-hover.jpg</code>.
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-2.5 py-2 font-medium text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-sky-400 dark:hover:text-sky-300">
-              <Upload className="h-3.5 w-3.5" />
-              <span>Primary Pic</span>
+            <label className="flex cursor-pointer items-center justify-center gap-1.5 border border-dashed border-emerald-700/40 bg-emerald-500/5 px-2 py-1.5 font-semibold text-emerald-800 hover:border-emerald-600 dark:border-green-500/40 dark:text-green-300">
+              <Upload className="h-3 w-3" />
+              <span>PRIMARY</span>
               <input type="file" accept="image/*" className="sr-only" onChange={handleUpload('primary')} />
             </label>
-            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-2.5 py-2 font-medium text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-sky-400 dark:hover:text-sky-300">
-              <Upload className="h-3.5 w-3.5" />
-              <span>Hover Pic</span>
+            <label className="flex cursor-pointer items-center justify-center gap-1.5 border border-dashed border-emerald-700/40 bg-emerald-500/5 px-2 py-1.5 font-semibold text-emerald-800 hover:border-emerald-600 dark:border-green-500/40 dark:text-green-300">
+              <Upload className="h-3 w-3" />
+              <span>HOVER</span>
               <input type="file" accept="image/*" className="sr-only" onChange={handleUpload('hover')} />
             </label>
           </div>
@@ -207,10 +188,10 @@ export function HoverPortrait({
             <button
               type="button"
               onClick={resetCustomPhotos}
-              className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-1.5 text-[11px] font-medium text-slate-600 hover:bg-slate-100 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              className="mt-2 flex w-full items-center justify-center gap-1 border border-emerald-800/20 py-1 text-[10px] text-slate-600 dark:border-green-500/25 dark:text-zinc-400"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset to default studio portraits
+              RESET DEFAULT
             </button>
           )}
         </div>
