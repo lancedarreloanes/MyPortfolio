@@ -88,11 +88,20 @@ export function CertificationsSection() {
                 }`}
               >
                 {cert.imageUrl ? (
-                  <img
-                    src={cert.imageUrl}
-                    alt={cert.title}
-                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
-                  />
+                  <>
+                    <img
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+                    />
+                    {cert.badgeImageUrl && (
+                      <img
+                        src={cert.badgeImageUrl}
+                        alt={`${cert.title} Verified Badge`}
+                        className="absolute right-1.5 bottom-1.5 h-11 w-11 rounded-md border border-stone-900/20 bg-white p-0.5 shadow-md"
+                      />
+                    )}
+                  </>
                 ) : (
                   <div className="flex h-full flex-col justify-between">
                     <div className="flex items-center justify-between">
@@ -195,6 +204,27 @@ export function CertificationsSection() {
                   <p className="mt-2 font-mono text-xs text-stone-600 dark:text-zinc-400">
                     Awarded to {PROFILE_DATA.fullName} · {selectedCert.issuedDate}
                   </p>
+                </div>
+              )}
+
+              {selectedCert.badgeImageUrl && (
+                <div className="mb-4 flex items-center gap-3.5 border border-stone-900/15 bg-stone-100/70 p-3 dark:border-white/15 dark:bg-white/5">
+                  <img
+                    src={selectedCert.badgeImageUrl}
+                    alt={`${selectedCert.title} Verified Digital Badge`}
+                    className="h-16 w-16 shrink-0 rounded-md bg-white p-0.5 shadow-sm"
+                  />
+                  <div>
+                    <div className="font-mono text-[10px] font-bold tracking-wider text-red-700 dark:text-red-400">
+                      VERIFIED DIGITAL BADGE
+                    </div>
+                    <div className="mt-0.5 text-sm font-bold text-stone-950 dark:text-white">
+                      {selectedCert.title}
+                    </div>
+                    <div className="font-mono text-[11px] text-stone-600 dark:text-zinc-400">
+                      {selectedCert.issuer} · {selectedCert.issuedDate}
+                    </div>
+                  </div>
                 </div>
               )}
 

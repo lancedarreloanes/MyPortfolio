@@ -204,6 +204,7 @@ export interface CertificationItem {
   skills: string[];
   verifyUrl?: string;
   imageUrl?: string;
+  badgeImageUrl?: string;
 }
 
 export interface TechnicalSkillDetail {
@@ -888,14 +889,16 @@ GET  /public/watch/:qrCode           // Mobile Patient Portal (EHR, Bills, Sched
 export const CERTIFICATIONS_DATA: CertificationItem[] = [
   {
     id: 'cisco-cyber-threat-mgmt',
-    title: 'Vulnerability Assessment and Risk Management (Cyber Threat Management)',
+    title: 'Cyber Threat Management (Vulnerability Assessment & Risk Management)',
     issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative',
-    issuedDate: 'August 21, 2026',
-    credentialId: 'CISCO // 16 HOURS',
+    issuedDate: 'December 2, 2026',
+    credentialId: 'b1c2108e-95e9-4914-b904-db5a2e536351',
     category: 'NETWORKING & CYBER',
     summary:
-      '16-hour Cisco Networking Academy training under the DICT-ITU DTC Initiative covering cybersecurity governance, vulnerability assessment, risk and threat management, and Cybersecurity Essentials.',
+      '16-hour Cisco Networking Academy training under the DICT-ITU DTC Initiative (Instructor: Faith Canales) covering cybersecurity governance, vulnerability assessment, risk and threat management, and Cybersecurity Essentials.',
     skills: ['Cyber Threat Management', 'Vulnerability Assessment', 'Risk Governance', 'Cybersecurity Essentials'],
+    imageUrl: '/images/certs/cisco-cyber-threat-management.jpg',
+    badgeImageUrl: '/images/certs/cisco-ctm-badge.png',
     verifyUrl: '',
   },
   {
