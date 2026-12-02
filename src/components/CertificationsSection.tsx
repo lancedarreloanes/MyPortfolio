@@ -80,12 +80,18 @@ export function CertificationsSection() {
             className="group anime-panel flex flex-col justify-between border p-4 text-left transition hover:-translate-y-0.5 hover:border-red-700 hover:shadow-[0_0_20px_rgba(220,38,38,0.16)] dark:hover:border-red-500"
           >
             <div>
-              <div className="relative mb-3 aspect-[4/2.7] overflow-hidden border border-stone-900/15 bg-gradient-to-br from-stone-100 to-red-50/60 p-3 dark:border-white/15 dark:from-zinc-950 dark:to-red-950/20">
+              <div
+                className={`relative mb-3 aspect-[4/2.8] overflow-hidden border border-stone-900/15 dark:border-white/15 ${
+                  cert.imageUrl
+                    ? 'bg-white'
+                    : 'bg-gradient-to-br from-stone-100 to-red-50/60 p-3 dark:from-zinc-950 dark:to-red-950/20'
+                }`}
+              >
                 {cert.imageUrl ? (
                   <img
                     src={cert.imageUrl}
                     alt={cert.title}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full flex-col justify-between">
@@ -173,7 +179,7 @@ export function CertificationsSection() {
                 <img
                   src={selectedCert.imageUrl}
                   alt={selectedCert.title}
-                  className="mb-4 max-h-80 w-full border border-stone-900/20 object-contain dark:border-white/15"
+                  className="mb-4 max-h-[62vh] w-full border border-stone-900/20 bg-white object-contain dark:border-white/15"
                 />
               ) : (
                 <div className="mb-4 border border-stone-900/20 bg-red-700/5 p-6 dark:border-white/15 dark:bg-red-600/8">

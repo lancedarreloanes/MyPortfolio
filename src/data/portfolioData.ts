@@ -328,10 +328,16 @@ export const EVENTS_DATA: EventAchievementItem[] = [
   {
     id: 'based-build-pampanga',
     title: 'Based Build Pampanga — Base Batches Workshop Series',
-    dateAndRole: 'MARCH 29, 2026 // Base Philippines (Certificate of Participation) · Angeles City, Pampanga',
+    dateAndRole: 'MARCH 29, 2026 // Base Philippines (CERT #BASE-1753) · MUG & MAGIC, Angeles City, Pampanga',
     badge: 'WORKSHOP',
     summary:
-      'Earned Certificate of Participation from Base Philippines during the Base Batches Workshop Series in Angeles City, Pampanga.',
+      'Earned Certificate of Participation from Base Philippines during the Base Batches Workshop Series at MUG & MAGIC, Angeles City, Pampanga.',
+    images: [
+      {
+        src: '/images/certs/based-build-pampanga.jpg',
+        alt: 'Based Build Pampanga Certificate of Participation',
+      },
+    ],
   },
 ];
 
@@ -932,11 +938,12 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Exploring Networking with Cisco Packet Tracer',
     issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative',
     issuedDate: 'August 21, 2026',
-    credentialId: 'CISCO // 3 HOURS',
+    credentialId: 'ed2dd712-e229-4ab6-a963-fd99bf5fde60',
     category: 'NETWORKING & CYBER',
     summary:
-      '3-hour hands-on Cisco Networking Academy course under the DICT-ITU DTC Initiative focused on setting up, managing, and monitoring a branch office network using Cisco Packet Tracer.',
+      '3-hour hands-on Cisco Networking Academy course under the DICT-ITU DTC Initiative (Instructor: Ofelia Borral) focused on setting up, managing, and monitoring a branch office network using Cisco Packet Tracer.',
     skills: ['Cisco Packet Tracer', 'Branch Office Networking', 'Network Monitoring', 'Device Configuration'],
+    imageUrl: '/images/certs/cisco-packet-tracer.jpg',
     verifyUrl: '',
   },
   {
@@ -947,8 +954,9 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     credentialId: 'ASEAN // 12 HOURS',
     category: 'AI & DATA',
     summary:
-      'Completed all chapters of the 12-hour AI learning modules via AIClassASEAN.org, building foundational, future-ready skills in artificial intelligence.',
+      'Completed all chapters of the 12-hour AI learning modules via www.AIClassASEAN.org, demonstrating a strong commitment to building future-ready skills in artificial intelligence.',
     skills: ['Artificial Intelligence', 'AI Literacy', 'Data & AI Foundations', 'Responsible AI'],
+    imageUrl: '/images/certs/ai-ready-asean.jpg',
     verifyUrl: '',
   },
   {
@@ -980,11 +988,12 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Based Build Pampanga — Base Batches Workshop Series',
     issuer: 'Base Philippines (Certificate of Participation) · Angeles City',
     issuedDate: 'March 29, 2026',
-    credentialId: 'WORKSHOP // BASE PH',
+    credentialId: 'CERT #BASE-1753 // EVENT: O5EWEA',
     category: 'SEMINARS & WORKSHOPS',
     summary:
-      'Certificate of Participation awarded by Base Philippines for the Based Build Pampanga — Base Batches Workshop Series in Angeles City, Pampanga.',
+      'Certificate of Participation awarded by Base Philippines for the Based Build Pampanga — Base Batches Workshop Series held at MUG & MAGIC, Angeles City, Pampanga.',
     skills: ['Builder Workshop', 'Rapid Prototyping', 'Community Collaboration'],
+    imageUrl: '/images/certs/based-build-pampanga.jpg',
     verifyUrl: '',
   },
 ];
