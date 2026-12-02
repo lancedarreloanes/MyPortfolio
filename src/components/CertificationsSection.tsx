@@ -48,7 +48,7 @@ export function CertificationsSection() {
 
       {/* Category Filter Tabs */}
       <div className="flex flex-wrap gap-2">
-        {(['ALL', 'NETWORKING & CYBER', 'AI & DATA', 'SEMINARS & WORKSHOPS'] as const).map(
+        {(['ALL', 'NETWORKING & CYBER', 'AI & DATA', 'WORKSHOP'] as const).map(
           (cat) => (
             <button
               key={cat}
@@ -70,8 +70,8 @@ export function CertificationsSection() {
         [ SHOWING {certs.length} OF {CERTIFICATIONS_DATA.length} RECORDS ]
       </p>
 
-      {/* 3-Column Certificate Grid */}
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* 4-Column Certificate Grid */}
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {certs.map((cert) => (
           <button
             key={cert.id}

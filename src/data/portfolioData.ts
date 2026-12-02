@@ -199,7 +199,7 @@ export interface CertificationItem {
   issuer: string;
   issuedDate: string;
   credentialId: string;
-  category: 'NETWORKING & CYBER' | 'AI & DATA' | 'SEMINARS & WORKSHOPS';
+  category: 'NETWORKING & CYBER' | 'AI & DATA' | 'WORKSHOP';
   summary: string;
   skills: string[];
   verifyUrl?: string;
@@ -959,36 +959,12 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     verifyUrl: '',
   },
   {
-    id: 'seminar-convergence-iii',
-    title: 'Convergence III: From Policy to People: The Governance and Human Side of Cyber Risk',
-    issuer: 'UNIT_DEVCON · Angeles City, Pampanga',
-    issuedDate: 'July 18, 2026',
-    credentialId: 'SEMINAR // UNIT_DEVCON',
-    category: 'SEMINARS & WORKSHOPS',
-    summary:
-      'Seminar exploring cybersecurity governance, organizational policy design, and managing the human side of cyber risk.',
-    skills: ['Cyber Risk Governance', 'Security Policy', 'Human Factors'],
-    verifyUrl: '',
-  },
-  {
-    id: 'seminar-convergence-i',
-    title: 'Convergence I: Inside the Mind of a Penetration Tester',
-    issuer: 'UNIT_DEVCON · DICT Pampanga Provincial Office, Mabalacat City',
-    issuedDate: 'May 23, 2026',
-    credentialId: 'SEMINAR // DICT PAMPANGA',
-    category: 'SEMINARS & WORKSHOPS',
-    summary:
-      'Technical seminar hosted at DICT Pampanga Provincial Office diving into penetration testing methodology, adversary mindset, and vulnerability analysis.',
-    skills: ['Penetration Testing', 'Offensive Security', 'Threat Analysis'],
-    verifyUrl: '',
-  },
-  {
     id: 'workshop-based-build-pampanga',
     title: 'Based Build Pampanga — Base Batches Workshop Series',
     issuer: 'Base Philippines (Certificate of Participation) · Angeles City',
     issuedDate: 'March 29, 2026',
     credentialId: 'CERT #BASE-1753 // EVENT: O5EWEA',
-    category: 'SEMINARS & WORKSHOPS',
+    category: 'WORKSHOP',
     summary:
       'Certificate of Participation awarded by Base Philippines for the Based Build Pampanga — Base Batches Workshop Series held at MUG & MAGIC, Angeles City, Pampanga.',
     skills: ['Builder Workshop', 'Rapid Prototyping', 'Community Collaboration'],
