@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowDownToLine,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
   Maximize2,
+  X,
 } from 'lucide-react';
 import { EDUCATION_DATA, EVENTS_DATA, PROFILE_DATA } from '../data/portfolioData';
 import { AkatsukiCloudIcon } from './AkatsukiMotifs';
@@ -13,6 +15,23 @@ import { HoverPortrait } from './HoverPortrait';
 export function AboutSection() {
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
   const [nameRevealed, setNameRevealed] = useState(false);
+  const [defenseLightboxIdx, setDefenseLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (defenseLightboxIdx === null) return;
+    const total = EDUCATION_DATA.teaserImages.length;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDefenseLightboxIdx(null);
+      if (e.key === 'ArrowRight') {
+        setDefenseLightboxIdx((prev) => (prev === null ? null : (prev + 1) % total));
+      }
+      if (e.key === 'ArrowLeft') {
+        setDefenseLightboxIdx((prev) => (prev === null ? null : (prev - 1 + total) % total));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [defenseLightboxIdx]);
 
   return (
     <section
@@ -262,17 +281,24 @@ export function AboutSection() {
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {EDUCATION_DATA.teaserImages.map((img) => (
-                <div
+              {EDUCATION_DATA.teaserImages.map((img, idx) => (
+                <button
                   key={img.alt}
-                  className="overflow-hidden border border-stone-900/20 bg-black/90 dark:border-white/15"
+                  type="button"
+                  onClick={() => setDefenseLightboxIdx(idx)}
+                  aria-label={`Zoom ${img.alt}`}
+                  className="group relative overflow-hidden border border-stone-900/20 bg-black/90 text-left transition hover:border-red-700/60 dark:border-white/15 dark:hover:border-red-500/60"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[2/1] w-full object-cover object-top transition duration-300 hover:scale-105"
+                    className="aspect-[4/3] w-full object-cover object-center transition duration-300 group-hover:scale-105"
                   />
-                </div>
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-1 border border-red-500/45 bg-black/80 px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition group-hover:opacity-100">
+                    <Maximize2 className="h-3 w-3 text-red-400" />
+                    ZOOM
+                  </span>
+                </button>
               ))}
             </div>
 
@@ -372,6 +398,74 @@ export function AboutSection() {
           })}
         </div>
       </div>
+
+      {/* Capstone Defense Photos Lightbox */}
+      {defenseLightboxIdx !== null && EDUCATION_DATA.teaserImages[defenseLightboxIdx] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setDefenseLightboxIdx(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl border border-red-500/40 bg-[#070709]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-2.5 font-mono text-xs text-white">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="shrink-0 text-red-500">&gt;&gt;</span>
+                <span className="truncate font-bold">
+                  {EDUCATION_DATA.teaserImages[defenseLightboxIdx].alt}
+                </span>
+                <span className="shrink-0 text-zinc-400">
+                  ({defenseLightboxIdx + 1} / {EDUCATION_DATA.teaserImages.length})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDefenseLightboxIdx(null)}
+                className="inline-flex items-center gap-1 border border-white/20 px-2.5 py-1 text-[11px] hover:border-red-500 hover:text-red-400"
+              >
+                <X className="h-3.5 w-3.5" />
+                ESC
+              </button>
+            </div>
+
+            <div className="relative flex items-center justify-center bg-black">
+              <img
+                src={EDUCATION_DATA.teaserImages[defenseLightboxIdx].src}
+                alt={EDUCATION_DATA.teaserImages[defenseLightboxIdx].alt}
+                className="max-h-[78vh] w-full object-contain"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setDefenseLightboxIdx(
+                    (defenseLightboxIdx - 1 + EDUCATION_DATA.teaserImages.length) %
+                      EDUCATION_DATA.teaserImages.length
+                  )
+                }
+                aria-label="Previous photo"
+                className="absolute left-3 border border-white/25 bg-black/80 p-2 text-white hover:border-red-500 hover:text-red-400"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDefenseLightboxIdx(
+                    (defenseLightboxIdx + 1) % EDUCATION_DATA.teaserImages.length
+                  )
+                }
+                aria-label="Next photo"
+                className="absolute right-3 border border-white/25 bg-black/80 p-2 text-white hover:border-red-500 hover:text-red-400"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

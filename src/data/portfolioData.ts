@@ -275,20 +275,20 @@ export const EDUCATION_DATA: EducationData = {
     'Live Hospital Management System and ESP32 IoT patient telemetry portal built for Candaba Municipal Infirmary, unifying patient records, triage, pharmacy, QR scanning, billing, and analytics.',
   teaserImages: [
     {
-      src: '/images/cmi/01-login.png',
-      alt: 'CMI Careband Login Splash',
+      src: '/images/defense/defense-01.jpg',
+      alt: 'CareBand Capstone Defense with Panelists (Group Photo 1)',
     },
     {
-      src: '/images/cmi/02-dashboard.jpg',
-      alt: 'CMI Careband Hospital Command Dashboard',
+      src: '/images/defense/defense-02.jpg',
+      alt: 'CareBand Capstone Defense with Panelists (Group Photo 2)',
     },
     {
-      src: '/images/cmi/07-watches.jpg',
-      alt: 'CMI Careband IoT Telemetry & Watch Management',
+      src: '/images/defense/defense-03.jpg',
+      alt: 'CareBand Capstone Team & Adviser Presentation Photo',
     },
     {
-      src: '/images/cmi/09-reports.jpg',
-      alt: 'CMI Careband Reports & Executive Analytics',
+      src: '/images/defense/defense-04.jpg',
+      alt: 'CareBand Capstone Development Team Portrait',
     },
   ],
   keyModules: [
