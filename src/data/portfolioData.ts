@@ -233,7 +233,7 @@ export const PROFILE_DATA: ProfileData = {
   portraitAltPrimary: 'Lance Darrel Haber primary portrait',
   portraitAltHover: 'Lance Darrel Haber hover alternate portrait',
   portraitBadgeIdle: 'STUDIO // HOVER_PIC',
-  portraitBadgeHover: 'ACTIVE // FRAME_02',
+  portraitBadgeHover: 'SHARINGAN // FRAME_02',
   technicalStack: [
     {
       label: 'FRONTEND & UI',

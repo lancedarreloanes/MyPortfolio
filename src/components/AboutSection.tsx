@@ -7,6 +7,7 @@ import {
   Maximize2,
 } from 'lucide-react';
 import { EDUCATION_DATA, EVENTS_DATA, PROFILE_DATA } from '../data/portfolioData';
+import { AkatsukiCloudIcon } from './AkatsukiMotifs';
 import { HoverPortrait } from './HoverPortrait';
 
 export function AboutSection() {
@@ -21,8 +22,9 @@ export function AboutSection() {
       {/* Top Section Heading */}
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <span className="font-mono text-[10px] tracking-[0.26em] text-red-700 uppercase dark:text-red-500">
-            私について // PROFILE_DOSSIER
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.26em] text-red-700 uppercase dark:text-red-500">
+            <AkatsukiCloudIcon className="h-3.5 w-6" />
+            <span>暁 // PROFILE_DOSSIER</span>
           </span>
           <h1 className="mt-1 font-mono text-3xl font-extrabold italic tracking-tight text-stone-950 sm:text-4xl dark:text-white">
             ABOUT_<span className="text-red-700 dark:text-red-500">ME</span>

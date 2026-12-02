@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
-import { Camera, RotateCcw, Sparkles, Upload } from 'lucide-react';
+import { Camera, RotateCcw, Upload } from 'lucide-react';
+import { MangekyoCrest } from './AkatsukiMotifs';
 
 interface HoverPortraitProps {
   defaultPrimarySrc: string;
@@ -143,10 +144,22 @@ export function HoverPortrait({
           <span>{isActive ? hoverBadge : idleBadge}</span>
         </div>
 
+        {/* Subtle Sharingan crimson glint flare on hover */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-red-600/30 blur-2xl transition-opacity duration-500 ${
+            isActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
         {/* Bottom bar */}
         <div className="absolute inset-x-3 bottom-3 flex items-center justify-between font-mono text-[10px] text-white/90">
-          <span className="flex items-center gap-1 border border-white/20 bg-black/75 px-2 py-0.5">
-            <Sparkles className="h-3 w-3 text-red-500" />
+          <span className="flex items-center gap-1.5 border border-white/20 bg-black/75 px-2 py-0.5">
+            <MangekyoCrest
+              className={`h-3.5 w-3.5 text-red-500 transition-transform duration-700 ${
+                isActive ? 'rotate-180' : 'rotate-0'
+              }`}
+            />
             {isActive ? 'FRAME_02/02' : 'FRAME_01/02'}
           </span>
           <span className="border border-red-500/45 bg-black/75 px-2 py-0.5 text-red-300">

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
+import { AkatsukiCloudIcon } from './AkatsukiMotifs';
 
 export function ContactFooter() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -211,8 +212,9 @@ export function ContactFooter() {
         </div>
       )}
 
-      {/* Framed Japanese Thank You Sign-off inspired by anime editorial reference */}
+      {/* Framed Japanese Thank You Sign-off inspired by Itachi Akatsuki reference */}
       <div className="mt-12 flex flex-col items-center justify-center py-6 text-center">
+        <AkatsukiCloudIcon className="mb-3 h-7 w-12 opacity-90" />
         <div className="relative border border-stone-900/30 px-10 py-4 dark:border-white/30">
           <span className="pointer-events-none absolute -top-0.5 -left-0.5 h-3 w-3 border-t-2 border-l-2 border-red-700 dark:border-red-500" />
           <span className="pointer-events-none absolute -right-0.5 -bottom-0.5 h-3 w-3 border-r-2 border-b-2 border-red-700 dark:border-red-500" />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BookOpen, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE_DATA } from '../data/portfolioData';
+import { AkatsukiCloudIcon, MangekyoCrest } from './AkatsukiMotifs';
 
 export interface NavSection {
   num: string;
@@ -34,11 +35,14 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-stone-900/15 bg-[#FAF8F5]/95 px-6 py-8 backdrop-blur-md lg:flex dark:border-white/12 dark:bg-[#08080B]/95">
         <div>
           <a href="#about" className="group block">
-            <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-red-700 uppercase dark:text-red-500">
-              <span>開発者</span>
-              <span className="h-px flex-1 bg-red-700/30 dark:bg-red-500/35" />
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.22em] text-red-700 uppercase dark:text-red-500">
+              <span className="flex items-center gap-1.5">
+                <MangekyoCrest className="h-4 w-4 transition-transform duration-700 group-hover:rotate-180" />
+                <span>暁 // 朱</span>
+              </span>
+              <AkatsukiCloudIcon className="h-5 w-8 opacity-90" />
             </div>
-            <div className="mt-1.5 font-mono text-2xl font-extrabold italic tracking-tight text-stone-950 transition group-hover:text-red-700 dark:text-white dark:group-hover:text-red-400">
+            <div className="mt-2 font-mono text-2xl font-extrabold italic tracking-tight text-stone-950 transition group-hover:text-red-700 dark:text-white dark:group-hover:text-red-400">
               {PROFILE_DATA.sidebarBrand}
             </div>
             <p className="mt-1.5 font-mono text-[10px] leading-relaxed tracking-widest text-stone-500 uppercase dark:text-zinc-400">
@@ -89,7 +93,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               aria-pressed={theme === 'dark'}
               className="flex w-full items-center justify-between border border-stone-900/20 bg-white px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-stone-800 transition hover:border-red-700 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-red-500"
             >
-              <span>{theme === 'dark' ? 'MODE // OBSIDIAN' : 'MODE // WASHI'}</span>
+              <span>{theme === 'dark' ? 'THEME // AKATSUKI' : 'THEME // WASHI'}</span>
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-amber-400" />
               ) : (
