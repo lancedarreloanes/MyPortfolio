@@ -213,21 +213,22 @@ export interface TechnicalSkillDetail {
 
 export const PROFILE_DATA: ProfileData = {
   sidebarBrand: 'LANCE_HABER',
-  sidebarSubtitle: 'CS STUDENT // FULL-STACK DEVELOPER',
+  sidebarSubtitle: 'BSIT STUDENT // ASPIRING NETWORK ENGINEER',
   firstName: 'LANCE DARREL',
   badgeText: '[CLASSIFIED]',
   revealedLastName: 'HABER',
   fullName: 'Lance Darrel Haber',
-  targetRole: 'Full-Stack Developer & Systems Builder',
-  location: 'Philippines',
+  targetRole: 'Aspiring Network Engineer & Full-Stack Builder',
+  location: 'Pampanga, Philippines',
   statusLine: 'STATUS: ONLINE // PH_NODE_01',
   affiliations: [
-    { label: 'Bachelor of Science in Computer Science', tag: 'ACTIVE_STUDENT' },
+    { label: 'Pampanga State University', tag: 'ACTIVE_STUDENT' },
+    { label: 'BS Information Technology', tag: 'BSIT' },
     { label: 'CMI Careband Development', tag: 'CREATOR' },
     { label: 'QuickFill Web Application', tag: 'DEPLOYED' },
   ],
   professionalSummary:
-    'Computer Science student and builder focused on modern React interfaces, full-stack web applications, and practical connected systems like CMI Careband and QuickFill. Passionate about clean architecture, dark/light responsive UIs, and shipping live builds to Vercel.',
+    'Information Technology student at Pampanga State University aspiring to become a Network Engineer. Combining foundational computer networking, systems troubleshooting, and modern React web development to build practical projects like CMI Careband and QuickFill.',
   portraitPrimary: '/images/avatar-primary.jpg',
   portraitHover: '/images/avatar-hover.jpg',
   portraitAltPrimary: 'Lance Darrel Haber primary portrait',
@@ -236,16 +237,16 @@ export const PROFILE_DATA: ProfileData = {
   portraitBadgeHover: 'SHARINGAN // FRAME_02',
   technicalStack: [
     {
-      label: 'FRONTEND & UI',
+      label: 'NETWORKING & INFRASTRUCTURE',
+      items: ['TCP/IP', 'Routing & Switching', 'VLANs & Subnetting', 'DNS / DHCP', 'Network Security', 'Linux Basics'],
+    },
+    {
+      label: 'WEB & DEVELOPMENT',
       items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML/CSS', 'JavaScript'],
     },
     {
-      label: 'BACKEND & DATA',
-      items: ['Node.js', 'REST APIs', 'MySQL', 'PostgreSQL', 'Firebase / Auth'],
-    },
-    {
-      label: 'DEPLOYMENT & TOOLS',
-      items: ['Vercel', 'Git & GitHub', 'Docker', 'Figma', 'CI/CD'],
+      label: 'TOOLS & DEPLOYMENT',
+      items: ['Vercel', 'Git & GitHub', 'REST APIs', 'MySQL / Databases', 'Troubleshooting'],
     },
   ],
   socials: {
@@ -259,15 +260,15 @@ export const PROFILE_DATA: ProfileData = {
 };
 
 export const EDUCATION_DATA: EducationData = {
-  degree: 'Bachelor of Science in Computer Science',
-  institution: 'Add Your College / University Name',
+  degree: 'Bachelor of Science in Information Technology',
+  institution: 'Pampanga State University',
   statusBadge: 'STATUS: ACTIVE_STUDENT',
   timeline: 'PRESENT',
-  location: 'Philippines',
+  location: 'Pampanga, Philippines',
   highlights: [
-    'Focused on full-stack web engineering, software architecture, and embedded/connected applications',
-    'Built multiple live React + Vite web builds and connected system prototypes including CMI Careband',
-    'Update these lines in src/data/portfolioData.ts with your school honors, awards, and org roles',
+    'Pursuing a degree in Information Technology with a strong career focus on Network Engineering',
+    'Hands-on builder of full-stack web apps and connected systems including CMI Careband and QuickFill',
+    'Update these bullets in src/data/portfolioData.ts with your year level, honors, and campus orgs',
   ],
   capstoneTeaserTitle: 'CMI Careband (Capstone / Featured System — Full Docs Ready)',
   capstoneTeaserSummary:
@@ -291,12 +292,12 @@ export const EDUCATION_DATA: EducationData = {
     },
   ],
   keyModules: [
-    'Data Structures',
-    'Algorithms',
+    'Computer Networking',
+    'Routing & Switching',
+    'Information Assurance & Security',
     'Web Development',
-    'Software Engineering',
-    'Database Systems',
-    'Networking & IoT',
+    'Database Management',
+    'Systems Administration',
   ],
 };
 
@@ -744,23 +745,23 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
 
 export const TECHNICAL_SKILLS_DETAIL: TechnicalSkillDetail[] = [
   {
-    groupTitle: 'FRONTEND & INTERFACE ENGINEERING',
+    groupTitle: 'NETWORKING & INFRASTRUCTURE (ASPIRING NETWORK ENGINEER)',
+    rows: [
+      { label: 'Core Networking', items: 'TCP/IP, IPv4/IPv6 Subnetting, VLANs, Routing & Switching Basics' },
+      { label: 'Services & Security', items: 'DNS, DHCP, Firewall Concepts, Network Diagnostics & Troubleshooting' },
+    ],
+  },
+  {
+    groupTitle: 'FRONTEND & WEB SYSTEMS',
     rows: [
       { label: 'Core Stack', items: 'React, TypeScript, JavaScript (ES2023+), HTML5, CSS3' },
       { label: 'Styling & Build', items: 'Tailwind CSS, Vite, Responsive Design, Dark/Light Theme Systems' },
     ],
   },
   {
-    groupTitle: 'BACKEND, DATA & CONNECTED SYSTEMS',
+    groupTitle: 'CLOUD, DEPLOYMENT & CONNECTED PROJECTS',
     rows: [
-      { label: 'APIs & Runtime', items: 'Node.js, RESTful APIs, Authentication & Role Guards' },
-      { label: 'Storage & Hardware', items: 'MySQL, PostgreSQL, CMI Careband Telemetry Concepts' },
-    ],
-  },
-  {
-    groupTitle: 'CLOUD, DEPLOYMENT & WORKFLOW',
-    rows: [
-      { label: 'Platforms', items: 'Vercel, GitHub, Git CLI, Automated Production Builds' },
+      { label: 'Platforms & Data', items: 'Vercel, GitHub, Git CLI, MySQL / Databases, CMI Careband & QuickFill' },
     ],
   },
 ];
