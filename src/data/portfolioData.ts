@@ -28,6 +28,7 @@ export interface ProfileData {
   sidebarSubtitle: string;
   firstName: string;
   badgeText: string;
+  revealedName: string;
   fullName: string;
   targetRole: string;
   location: string;
@@ -211,11 +212,12 @@ export interface TechnicalSkillDetail {
 }
 
 export const PROFILE_DATA: ProfileData = {
-  sidebarBrand: 'LANCE_OANES',
+  sidebarBrand: 'LANCE_HABER',
   sidebarSubtitle: 'CS STUDENT // FULL-STACK DEVELOPER',
   firstName: 'LANCE',
-  badgeText: '[DARREL_OANES]',
-  fullName: 'Lance Darrel Oanes',
+  badgeText: '[CLASSIFIED]',
+  revealedName: 'LANCE DARREL HABER',
+  fullName: 'Lance Darrel Haber',
   targetRole: 'Full-Stack Developer & Systems Builder',
   location: 'Philippines',
   statusLine: 'STATUS: ONLINE // PH_NODE_01',
@@ -228,8 +230,8 @@ export const PROFILE_DATA: ProfileData = {
     'Computer Science student and builder focused on modern React interfaces, full-stack web applications, and practical connected systems like CMI Careband and QuickFill. Passionate about clean architecture, dark/light responsive UIs, and shipping live builds to Vercel.',
   portraitPrimary: '/images/avatar-primary.jpg',
   portraitHover: '/images/avatar-hover.jpg',
-  portraitAltPrimary: 'Lance Darrel Oanes primary portrait',
-  portraitAltHover: 'Lance Darrel Oanes hover alternate portrait',
+  portraitAltPrimary: 'Lance Darrel Haber primary portrait',
+  portraitAltHover: 'Lance Darrel Haber hover alternate portrait',
   portraitBadgeIdle: 'STUDIO // HOVER_PIC',
   portraitBadgeHover: 'ACTIVE // FRAME_02',
   technicalStack: [
@@ -648,7 +650,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     codeSnippet: `// Replace CAPSTONE_DATA sections with your CMI Careband code & API snippets:
 export const CAPSTONE_STATUS = {
   project: 'CMI Careband',
-  owner: 'Lance Darrel Oanes',
+  owner: 'Lance Darrel Haber',
   readyToCustomize: true,
 };`,
   },

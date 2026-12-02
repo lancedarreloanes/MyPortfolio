@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { ArrowDownToLine, ChevronDown, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import {
+  ArrowDownToLine,
+  ChevronDown,
+  ChevronRight,
+  Image as ImageIcon,
+  Maximize2,
+} from 'lucide-react';
 import { EDUCATION_DATA, EVENTS_DATA, PROFILE_DATA } from '../data/portfolioData';
 import { HoverPortrait } from './HoverPortrait';
 
 export function AboutSection() {
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
+  const [nameRevealed, setNameRevealed] = useState(false);
 
   return (
     <section
@@ -36,17 +43,38 @@ export function AboutSection() {
         </div>
 
         {/* Column 2: Personnel Card */}
-        <div className="cyber-panel flex flex-col justify-between border p-6 lg:col-span-4">
+        <div
+          onMouseEnter={() => setNameRevealed(true)}
+          onMouseLeave={() => setNameRevealed(false)}
+          onClick={() => setNameRevealed((prev) => !prev)}
+          onFocus={() => setNameRevealed(true)}
+          onBlur={() => setNameRevealed(false)}
+          tabIndex={0}
+          aria-label="Personnel file card. Hover or tap to reveal surname Haber."
+          className="cyber-panel relative flex cursor-pointer flex-col justify-between border p-6 transition outline-none hover:border-emerald-600/60 focus-visible:ring-2 focus-visible:ring-emerald-500 lg:col-span-4 dark:hover:border-[#22C55E]/70"
+        >
+          <Maximize2
+            aria-hidden="true"
+            className="absolute top-3.5 right-3.5 h-3.5 w-3.5 text-emerald-700/50 transition group-hover:text-emerald-600 dark:text-green-500/45"
+          />
           <div className="space-y-5">
             <div>
               <span className="font-mono text-[11px] tracking-wider text-emerald-700/80 dark:text-green-500/75">
                 [ NAME ]
               </span>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-2xl font-extrabold tracking-tight">
-                <span className="text-slate-950 dark:text-white">{PROFILE_DATA.firstName}</span>
-                <span className="bg-emerald-700 px-2 py-0.5 text-white dark:bg-[#22C55E] dark:text-black">
-                  {PROFILE_DATA.badgeText}
-                </span>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xl font-extrabold tracking-tight sm:text-2xl">
+                {nameRevealed ? (
+                  <span className="text-emerald-700 transition-colors duration-200 dark:text-[#22C55E]">
+                    {PROFILE_DATA.revealedName}
+                  </span>
+                ) : (
+                  <>
+                    <span className="text-slate-950 dark:text-white">{PROFILE_DATA.firstName}</span>
+                    <span className="bg-emerald-700 px-2 py-0.5 text-white dark:bg-[#22C55E] dark:text-black">
+                      {PROFILE_DATA.badgeText}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
