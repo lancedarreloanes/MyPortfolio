@@ -212,6 +212,17 @@ export interface TechnicalSkillDetail {
   rows: { label: string; items: string }[];
 }
 
+export interface WritingItem {
+  id: string;
+  title: string;
+  platform: 'LINKEDIN' | 'ARTICLE' | 'NOTES';
+  publishedDate: string;
+  readTime?: string;
+  summary: string;
+  tags: string[];
+  url: string;
+}
+
 export const PROFILE_DATA: ProfileData = {
   sidebarBrand: 'LANCE_HABER',
   sidebarSubtitle: 'BSIT STUDENT // NETWORK ENGR & DATA ANALYST',
@@ -263,7 +274,7 @@ export const PROFILE_DATA: ProfileData = {
     linkedin: 'https://www.linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
     linkedinHandle: 'linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
     email: 'lancedarreloanes27@gmail.com',
-    resumeUrl: '#capstone-docs',
+    resumeUrl: '#projects',
   },
 };
 
@@ -885,6 +896,8 @@ GET  /public/watch/:qrCode           // Mobile Patient Portal (EHR, Bills, Sched
     },
   ],
 };
+
+export const WRITINGS_DATA: WritingItem[] = [];
 
 export const CERTIFICATIONS_DATA: CertificationItem[] = [
   {

@@ -5,7 +5,7 @@ import { SIDEBAR_SECTIONS, SidebarNav } from './components/SidebarNav';
 import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { CapstoneDocsSection } from './components/CapstoneDocsSection';
+import { WritingsSection } from './components/WritingsSection';
 import { CapstoneDocsModal } from './components/CapstoneDocsModal';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactFooter } from './components/ContactFooter';
@@ -74,10 +74,10 @@ export function App() {
 
         <div className="relative z-10 lg:pl-64">
           <main className="mx-auto max-w-6xl px-4 sm:px-8">
-            <AboutSection />
+            <AboutSection onOpenDocsModal={() => setDocsModalOpen(true)} />
             <ExperienceSection />
-            <ProjectsSection />
-            <CapstoneDocsSection onOpenDocsModal={() => setDocsModalOpen(true)} />
+            <ProjectsSection onOpenDocsModal={() => setDocsModalOpen(true)} />
+            <WritingsSection />
             <CertificationsSection />
             <ContactFooter />
           </main>

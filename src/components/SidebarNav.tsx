@@ -15,7 +15,7 @@ export const SIDEBAR_SECTIONS: NavSection[] = [
   { num: '01', label: 'ABOUT ME', jpLabel: '私について', id: 'about' },
   { num: '02', label: 'EXPERIENCE', jpLabel: '経歴', id: 'experience' },
   { num: '03', label: 'PROJECTS', jpLabel: '制作実績', id: 'projects' },
-  { num: '04', label: 'CAPSTONE DOCS', jpLabel: '卒業研究', id: 'capstone-docs' },
+  { num: '04', label: 'WRITINGS', jpLabel: '記事', id: 'writings' },
   { num: '05', label: 'CREDENTIALS', jpLabel: '資格・認定', id: 'credentials' },
   { num: '06', label: 'CONTACT', jpLabel: '連絡先', id: 'contact' },
 ];
@@ -106,7 +106,7 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               onClick={onOpenDocsModal}
               className="flex w-full items-center justify-between border border-red-700/40 bg-red-700/8 px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/40 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
             >
-              <span>FULL DOCS READER</span>
+              <span>CMI CAPSTONE DOCS</span>
               <BookOpen className="h-3.5 w-3.5" />
             </button>
           </div>

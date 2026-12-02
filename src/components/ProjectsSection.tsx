@@ -24,10 +24,12 @@ function ProjectCard({
   project,
   defaultExpanded = true,
   onZoomImage,
+  onOpenDocsModal,
 }: {
   project: ProjectItem;
   defaultExpanded?: boolean;
   onZoomImage: (payload: LightboxPayload) => void;
+  onOpenDocsModal?: () => void;
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
 
@@ -174,14 +176,15 @@ function ProjectCard({
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}
-            {project.docsAnchor && (
-              <a
-                href={project.docsAnchor}
+            {project.docsAnchor && onOpenDocsModal && (
+              <button
+                type="button"
+                onClick={onOpenDocsModal}
                 className="inline-flex items-center gap-1.5 border border-red-700/45 bg-red-700/10 px-3.5 py-2 font-mono text-[11px] font-bold tracking-wider text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/45 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 CAPSTONE DOCS
-              </a>
+              </button>
             )}
             {project.repoUrl && (
               <a
@@ -201,7 +204,7 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ onOpenDocsModal }: { onOpenDocsModal: () => void }) {
   const [filter, setFilter] = useState<ProjectFilter>('ALL');
   const [zoomedShot, setZoomedShot] = useState<LightboxPayload | null>(null);
 
@@ -285,6 +288,7 @@ export function ProjectsSection() {
               project={proj}
               defaultExpanded
               onZoomImage={setZoomedShot}
+              onOpenDocsModal={onOpenDocsModal}
             />
           ))}
         </div>
@@ -302,6 +306,7 @@ export function ProjectsSection() {
                 project={proj}
                 defaultExpanded
                 onZoomImage={setZoomedShot}
+                onOpenDocsModal={onOpenDocsModal}
               />
             ))}
           </div>

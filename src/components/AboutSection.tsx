@@ -12,7 +12,7 @@ import { EDUCATION_DATA, EVENTS_DATA, PROFILE_DATA } from '../data/portfolioData
 import { AkatsukiCloudIcon } from './AkatsukiMotifs';
 import { HoverPortrait } from './HoverPortrait';
 
-export function AboutSection() {
+export function AboutSection({ onOpenDocsModal }: { onOpenDocsModal: () => void }) {
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
   const [nameRevealed, setNameRevealed] = useState(false);
   const [defenseLightboxIdx, setDefenseLightboxIdx] = useState<number | null>(null);
@@ -200,13 +200,14 @@ export function AboutSection() {
               >
                 &gt;&gt; VIEW CREDENTIALS
               </a>
-              <a
-                href="#capstone-docs"
+              <button
+                type="button"
+                onClick={onOpenDocsModal}
                 className="inline-flex items-center gap-1.5 border border-stone-900/20 px-3 py-2 font-mono text-[11px] font-bold tracking-wider text-stone-800 transition hover:border-red-700 dark:border-white/20 dark:text-zinc-200 dark:hover:border-red-500"
               >
                 <ArrowDownToLine className="h-3.5 w-3.5 text-red-700 dark:text-red-500" />
                 CAPSTONE DOCS
-              </a>
+              </button>
             </div>
           </div>
 
