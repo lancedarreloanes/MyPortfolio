@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowDownToLine, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE_DATA } from '../data/portfolioData';
 import { AkatsukiCloudIcon, MangekyoCrest } from './AkatsukiMotifs';
@@ -22,10 +22,9 @@ export const SIDEBAR_SECTIONS: NavSection[] = [
 
 interface SidebarNavProps {
   activeId: string;
-  onOpenDocsModal: () => void;
 }
 
-export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
+export function SidebarNav({ activeId }: SidebarNavProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -101,14 +100,14 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={onOpenDocsModal}
+            <a
+              href={PROFILE_DATA.socials.resumeUrl ?? '/Lance_Darrel_Haber_Resume.pdf'}
+              download="Lance_Darrel_Haber_Resume.pdf"
               className="flex w-full items-center justify-between border border-red-700/40 bg-red-700/8 px-3 py-2 font-mono text-[11px] font-semibold tracking-wider text-red-800 transition hover:bg-red-700 hover:text-white dark:border-red-500/40 dark:bg-red-600/12 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
             >
-              <span>CMI CAPSTONE DOCS</span>
-              <BookOpen className="h-3.5 w-3.5" />
-            </button>
+              <span>DOWNLOAD RESUME</span>
+              <ArrowDownToLine className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 
@@ -179,17 +178,15 @@ export function SidebarNav({ activeId, onOpenDocsModal }: SidebarNavProps) {
                 </a>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenDocsModal();
-              }}
+            <a
+              href={PROFILE_DATA.socials.resumeUrl ?? '/Lance_Darrel_Haber_Resume.pdf'}
+              download="Lance_Darrel_Haber_Resume.pdf"
+              onClick={() => setMobileOpen(false)}
               className="mt-2 flex w-full items-center justify-center gap-2 border border-red-700 bg-red-700 py-2 font-mono text-xs font-bold text-white dark:border-red-600 dark:bg-red-600"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              OPEN FULL DOCS READER
-            </button>
+              <ArrowDownToLine className="h-3.5 w-3.5" />
+              DOWNLOAD RESUME
+            </a>
           </nav>
         )}
       </header>

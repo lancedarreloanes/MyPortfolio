@@ -274,7 +274,7 @@ export const PROFILE_DATA: ProfileData = {
     linkedin: 'https://www.linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
     linkedinHandle: 'linkedin.com/in/lancedarreloanes-haber-9b19a63a4',
     email: 'lancedarreloanes27@gmail.com',
-    resumeUrl: '#projects',
+    resumeUrl: '/Lance_Darrel_Haber_Resume.pdf',
   },
 };
 
@@ -466,7 +466,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
     ],
     demoUrl: 'https://cmi-careband-hms.onrender.com',
-    repoUrl: 'https://github.com/lancedarreloanes',
+    repoUrl: 'https://github.com/lancedarreloanes/CAREBAND',
     docsAnchor: '#capstone-docs',
   },
   {
@@ -532,7 +532,7 @@ export const CAPSTONE_DATA: CapstoneData = {
     'Live screenshots and architecture for CMI Careband (Candaba Municipal Infirmary) are now loaded below. Click any screenshot to zoom or switch to the Live Embed tab.',
   liveDemoUrl: 'https://cmi-careband-hms.onrender.com',
   liveFrontendEmbedUrl: 'https://cmi-careband-hms.onrender.com',
-  repoUrl: 'https://github.com/lancedarreloanes',
+  repoUrl: 'https://github.com/lancedarreloanes/CAREBAND',
   visualGallery: [
     {
       id: 'cmi-login-live',

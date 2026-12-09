@@ -70,11 +70,11 @@ export function App() {
       <div className="relative min-h-screen bg-[#FAF8F5] bg-grid-pattern text-stone-900 transition-colors duration-300 dark:bg-[#070709] dark:text-zinc-100">
         <AnimeAtmosphere />
 
-        <SidebarNav activeId={activeSection} onOpenDocsModal={() => setDocsModalOpen(true)} />
+        <SidebarNav activeId={activeSection} />
 
         <div className="relative z-10 lg:pl-64">
           <main className="mx-auto max-w-6xl px-4 sm:px-8">
-            <AboutSection onOpenDocsModal={() => setDocsModalOpen(true)} />
+            <AboutSection />
             <ExperienceSection />
             <ProjectsSection onOpenDocsModal={() => setDocsModalOpen(true)} />
             <WritingsSection />
